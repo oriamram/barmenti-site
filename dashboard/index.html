@@ -464,6 +464,8 @@
           platforms: { ios: 'iPhone', android: 'Android', web: 'דפדפן', none: 'לא ידוע' },
           providers: { google: 'Google', apple: 'Apple', email: 'מייל וסיסמה', none: 'אחר' },
           strengthens: { true: 'כן', false: 'לא', none: 'בלי תשובה' },
+          // "איך הגעת אלינו?": the same list as `heardFromSources` in the app.
+          heardFrom: { friend: 'חברים', facebook_ad: 'מודעה בפייסבוק', ad: 'פרסומת', other: 'אחר' },
           bases: { gin: 'ג׳ין', vodka: 'וודקה', rum: 'רום', tequila: 'טקילה', mezcal: 'מזקל', whiskey: 'ויסקי', brandy: 'ברנדי וקוניאק', pisco: 'פיסקו', cachaca: 'קשאסה', arak: 'ערק', wine: 'יין ובועות', liqueur: 'ליקר ואפריטיף' },
           days: ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ש׳'],
         };
@@ -875,7 +877,38 @@
               '<div class="m">' + esc(ago(m.created_at)) + ' · ' + esc(L.platforms[m.first_platform || 'none']) + ' · ' + esc(L.providers[m.provider] || m.provider) + '</div></div>';
           }).join('') + '</div></section>';
 
+          // "איך הגעת אלינו?" is asked of new accounts only, so the ones who answered are what counts.
+          // Under the bars, what people wrote for themselves under "אחר".
+          // Guests answer it too, on the way in: theirs come from PostHog (`admin-installs`), without
+          // the ones who opened an account since (those are counted by their profile).
+          var heard = {}, heardCount = 0, heardGuests = 0;
+          Object.keys(u.heard_from || {}).forEach(function (k) {
+            if (k !== 'none') { heard[k] = u.heard_from[k]; heardCount += u.heard_from[k]; }
+          });
+          var heardWritten = (u.heard_from_other || []).slice();
+          var guestsHeard = state.installs && !state.installs.error && state.installs.heard_from_guests;
+          if (guestsHeard) {
+            Object.keys(guestsHeard.counts || {}).forEach(function (k) {
+              if (!L.heardFrom[k]) return;
+              heard[k] = (heard[k] || 0) + guestsHeard.counts[k];
+              heardCount += guestsHeard.counts[k]; heardGuests += guestsHeard.counts[k];
+            });
+            (guestsHeard.written || []).forEach(function (o) {
+              var same = heardWritten.filter(function (w) { return w.text.trim().toLowerCase() === o.text.trim().toLowerCase(); })[0];
+              if (same) heardWritten[heardWritten.indexOf(same)] = { text: same.text, count: same.count + o.count };
+              else heardWritten.push(o);
+            });
+            heardWritten.sort(function (a, b) { return b.count - a.count; });
+          }
+
           html += '<div class="grid three">';
+          html += '<section class="card reveal"><h2 class="t">איך הגיעו אלינו <small>' + heardCount + ' ענו' + (heardGuests ? ' · ' + heardGuests + ' מהם בלי חשבון' : '') + '</small></h2>' + (heardCount
+            ? barList(heard, L.heardFrom, ['friend', 'facebook_ad', 'ad', 'other'])
+            : '<div class="empty">אין עדיין תשובות. השאלה מוצגת למי שנכנס לראשונה, עם חשבון או בלי.</div>') + (heardWritten.length
+            ? '<div class="muted" style="margin:14px 0 4px">מה כתבו ב״אחר״</div><table><tbody>' + heardWritten.map(function (o) {
+                return '<tr><td>' + esc(o.text) + '</td><td class="n">' + o.count + '</td></tr>';
+              }).join('') + '</tbody></table>'
+            : '') + '</section>';
           html += '<section class="card reveal"><h2 class="t">איך משתמשים</h2>' + barList(u.roles, L.roles, ['bartender', 'bar_manager', 'school', 'hobby', 'none']) + '</section>';
           html += '<section class="card reveal"><h2 class="t">שיטת התחברות</h2>' + barList(u.providers, L.providers) + '</section>';
           html += '<section class="card reveal"><h2 class="t">מכשיר ראשון</h2>' + barList(u.platforms, L.platforms, ['ios', 'android', 'web', 'none']) + '</section>';
