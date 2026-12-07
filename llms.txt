@@ -26,7 +26,7 @@
 - [בלאדי מרי (Bloody Mary)](https://barmenti.com/cocktail/bloody-mary/): מיץ עגבניות מתובל עם וודקה: חריף, מלוח ומשביע. הקוקטייל של הבראנץ׳ ושל הבוקר שאחרי.
 - [טומיז מרגריטה (Tommy's Margarita)](https://barmenti.com/cocktail/tommys-margarita/): טקילה, ליים וסירופ אגבה, בלי ליקר תפוזים: נקייה, חמוצה ומבליטה את הטקילה. המרגריטה של הברמנים.
 - [אמריקנו (Americano)](https://barmenti.com/cocktail/americano/): קמפרי וורמוט עם סודה: מריר, מבעבע ודל באלכוהול. האח הקליל של הנגרוני, מצוין כאפריטיף.
-- [וייט ראשן (White Russian)](https://barmenti.com/cocktail/white-russian/): בלאק ראשן עם שמנת מעל: קטיפתי, מתוק ובטעם קפה עם חלב. המשקה מהסרט "ביג ליבובסקי".
+- [וייט ראשן (White Russian)](https://barmenti.com/cocktail/white-russian/): בלאק ראשן עם שמנת מעל: קטיפתי, מתוק ובטעם קפה עם חלב. המשקה מהסרט "ביג לבובסקי".
 - [הוגו שפריץ (Hugo Spritz)](https://barmenti.com/cocktail/hugo-spritz/): פרוסקו, סירופ סמבוק, נענע וליים: פרחוני, מבעבע וקליל. האח הירוק של האפרול שפריץ.
 - [מוסקו מיול (Moscow Mule)](https://barmenti.com/cocktail/moscow-mule/): וודקה, ליים וג׳ינג׳ר ביר חריף: מרענן עם עקיצה. מוגש בספל נחושת קר, וקל מאוד לשתייה.
 - [במבו (Bamboo)](https://barmenti.com/cocktail/bamboo/): שרי יבש וורמוט יבש: עדין, יבש ודל באלכוהול. אפריטיף אלגנטי למי שרוצה טעם בלי הרבה אלכוהול.
@@ -100,7 +100,7 @@
 - [בליני (Bellini)](https://barmenti.com/cocktail/bellini/): פירה אפרסק לבן עם פרוסקו: פירותי, עדין ומבעבע. קליל, ומתאים לבראנץ׳ ולחגיגות.
 - [סיידקאר (Sidecar)](https://barmenti.com/cocktail/sidecar/): קוניאק, ליקר תפוזים ולימון: חמוץ-מתוק, הדרי ואלגנטי. קלאסיקה לאוהבי ברנדי.
 - [מידורי סאוור (Midori Sour)](https://barmenti.com/cocktail/midori-sour/): ליקר מלון ירוק עם וודקה, לימון וליים: מתוק-חמוץ וירוק זוהר.
-- [סאות׳סייד (Southside)](https://barmenti.com/cocktail/southside/): ג׳ין, לימון ונענע: כמו מוחיטו עם ג׳ין, שמוגש בכוס קופה בלי קרח. רענן ונקי.
+- [סאות׳סייד (Southside)](https://barmenti.com/cocktail/southside/): ג׳ין, לימון ונענע: כמו מוחיטו עם ג׳ין, שמוגש בכוס קופ בלי קרח. רענן ונקי.
 - [פיינקילר (Painkiller)](https://barmenti.com/cocktail/painkiller/): רום נייבי, אננס, תפוזים וקרם קוקוס על קרח כתוש: טרופי, קרמי ומתוק. הקוקטייל של איי הבתולה הבריטיים.
 - [קנטאקי מיול (Kentucky Mule)](https://barmenti.com/cocktail/kentucky-mule/): מוסקו מיול עם בורבון במקום וודקה: ג׳ינג׳ר ביר חריף, ליים וויסקי. מרענן וחמים יותר.
 - [ראסטי נייל (Rusty Nail)](https://barmenti.com/cocktail/rusty-nail/): סקוץ׳ ודרמבוי על קרח: מתוק, דבשי וחזק. שני מרכיבים ללגימה איטית.
