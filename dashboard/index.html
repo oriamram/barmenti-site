@@ -290,6 +290,9 @@
       .device { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
       .device .dname { font-weight: 700; }
       .device .meta { color: var(--muted); font-size: 13px; }
+      .device .batt { color: var(--soft); font-size: 13px; white-space: nowrap; }
+      .device .batt b { color: var(--cream); }
+      .device .batt.low, .device .batt.low b { color: #ec6a55; font-weight: 800; }
       .device .actions { margin: 0 auto 0 0; }
       .newdevice { display: flex; gap: 8px; margin-top: 4px; max-width: 420px; }
       .newdevice button { white-space: nowrap; }
@@ -368,6 +371,89 @@
         .wall { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 84px; }
         .week { grid-template-columns: repeat(3, 1fr); }
         .tile .n { font-size: 34px; }
+      }
+      /*
+        A phone (up to 640px): the tabs sit at the bottom under the thumb, each with its mark;
+        everything is one column, rows are tall enough to tap, long rows of chips and the week's
+        cocktails scroll sideways, and a question rises from the bottom. Wider screens get none
+        of this.
+      */
+      @media (max-width: 640px) {
+        .wrap { padding: 14px 14px calc(96px + env(safe-area-inset-bottom)); }
+        header { gap: 10px; margin-bottom: 14px; }
+        header img { width: 36px; height: 36px; border-radius: 10px; }
+        header h1 { font-size: 27px; white-space: nowrap; }
+        .tools { gap: 6px; }
+        .ghost { min-height: 38px; padding: 0 12px; font-size: 13px; }
+        #refresh { width: 38px; padding: 0; }
+        .hero { gap: 12px; margin-bottom: 16px; }
+        .panel { border-radius: 22px; }
+        .welcome { padding: 20px 18px; }
+        .big { font-size: 88px; }
+        .side { grid-template-columns: 1fr; gap: 12px; }
+        .milestone { padding: 14px 16px; gap: 14px; }
+        .ring { width: 72px; height: 72px; }
+        .today { padding: 12px 14px; gap: 14px; }
+        .today .ph { width: 68px; height: 68px; border-radius: 16px; }
+        .pill { min-height: 34px; }
+
+        nav { position: fixed; top: auto; bottom: 0; inset-inline: 0; z-index: 40; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; margin: 0; padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); border-bottom: 0; border-top: 1px solid var(--edge); background: rgba(12, 9, 7, 0.95); backdrop-filter: blur(16px); }
+        nav button, nav button:hover { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 54px; padding: 0 2px; border-radius: 14px; background: none; color: var(--muted); font-size: 12.5px; -webkit-tap-highlight-color: transparent; }
+        nav button::before { content: ''; width: 22px; height: 22px; background: currentColor; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
+        nav button[aria-selected='true'] { background: none; color: var(--cream); }
+        nav button[aria-selected='true']::before { background: var(--brass); }
+        nav button[aria-selected='true']::after { content: ''; position: absolute; top: -7px; left: 50%; width: 30px; height: 3px; margin-left: -15px; border-radius: 0 0 3px 3px; background: var(--brass); box-shadow: 0 0 12px var(--brass); }
+        nav .badge { position: absolute; top: 1px; left: 50%; min-width: 18px; margin: 0 0 0 5px; padding: 0 5px; font-size: 11px; line-height: 18px; box-shadow: 0 0 0 2px #0c0907; }
+        nav [data-tab='inbox'] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0'/%3E%3C/svg%3E"); }
+        nav [data-tab='users'] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8'/%3E%3C/svg%3E"); }
+        nav [data-tab='catalog'] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 3h14l-7 9zM12 12v9M8 21h8'/%3E%3C/svg%3E"); }
+        nav [data-tab='clients'] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6'/%3E%3C/svg%3E"); }
+        nav [data-tab='bottles'] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 2h4v4l2 3v11a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V9l2-3zM8 13h8'/%3E%3C/svg%3E"); }
+        .tabpanel { scroll-margin-top: 12px; }
+        .toast { bottom: calc(84px + env(safe-area-inset-bottom)); max-width: calc(100vw - 28px); border-radius: 18px; text-align: center; white-space: normal; }
+
+        section { margin-bottom: 22px; }
+        .grid { gap: 12px; }
+        .two, .three { grid-template-columns: minmax(0, 1fr); }
+        .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 16px; }
+        .tiles > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+        .card { padding: 16px; border-radius: 18px; }
+        h2.t { font-size: 18px; margin-bottom: 12px; }
+        .chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: -14px; padding-inline: 14px; scrollbar-width: none; }
+        .chips::-webkit-scrollbar { display: none; }
+        .chip { display: inline-flex; align-items: center; flex: none; min-height: 38px; padding: 0 16px; }
+        .act, a.act { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 16px; font-size: 15px; }
+        .item { gap: 12px; }
+        .thumb { width: 50px; height: 50px; border-radius: 12px; }
+        .msg { font-size: 16px; }
+        .people { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+        .member { padding: 12px; }
+        .member .no { font-size: 34px; }
+        .step { grid-template-columns: 96px 1fr; gap: 10px; }
+        .week { display: flex; gap: 10px; overflow-x: auto; margin-inline: -14px; padding: 4px 14px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+        .week::-webkit-scrollbar { display: none; }
+        .day { flex: 0 0 38%; scroll-snap-align: start; scroll-margin-inline: 14px; }
+        .heat-wrap > .heat { min-width: 0; grid-template-columns: 20px repeat(24, minmax(0, 1fr)); gap: 2px; }
+        .heat .x { border-radius: 3px; }
+        .heat .h { font-size: 9px; }
+        .barcode { height: 96px; }
+        .finder { padding: 2px 16px; }
+        .finder input { padding: 12px 0; font-size: 16px; }
+        .form input, .form textarea, .newdevice input { padding: 11px 12px; font-size: 16px; }
+        .client .name { font-size: 21px; }
+        .client .head .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+        .client .head .actions .act { white-space: nowrap; }
+        .device { padding-top: 10px; }
+        .device .actions { width: 100%; margin: 0; }
+        .device .actions .act { flex: 1; }
+        .devices > div + div .device { border-top: 1px solid var(--edge); }
+        .newdevice { max-width: none; flex-wrap: wrap; }
+        .newdevice input { flex: 1 1 180px; }
+        .codebox { padding: 14px 10px; }
+        .codebox .code { font-size: 34px; letter-spacing: 0.16em; }
+        .ask { place-items: end stretch; padding: 0; }
+        .ask .box { width: 100%; padding: 22px 18px calc(22px + env(safe-area-inset-bottom)); border-radius: 24px 24px 0 0; }
+        .ask .row button { flex: 1; min-height: 48px; }
       }
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -613,6 +699,11 @@
             el.hidden = t !== tab;
             if (t === tab && changed && !quiet) { el.style.animation = 'none'; el.offsetHeight; el.style.animation = ''; }
           });
+          // On a phone the tabs are at the bottom: a tab picked deep in another one opens at its top.
+          if (changed && !quiet && window.matchMedia('(max-width: 640px)').matches) {
+            var panel = $('tab-' + tab);
+            if (panel.getBoundingClientRect().top < 0) panel.scrollIntoView({ block: 'start', behavior: 'instant' });
+          }
           revealAll();
         }
         document.addEventListener('keydown', function (e) {
@@ -701,6 +792,7 @@
             (state.installs && !state.installs.error ? '<span class="pill">הורדות <b class="num">' + state.installs.total + '</b></span>' : '') +
             '<span class="pill">ברמנים <b class="num">' + u.bartenders + '</b></span>' +
             '<span class="pill">ברים ובתי ספר <b class="num">' + u.workplace_count + '</b></span>' +
+            (lowDevices().length ? '<span class="pill cta" data-go="clients">🪫 סוללה חלשה: ' + esc(lowDevices().map(function (l) { return l.bar + ' (' + l.battery + '%)'; }).join(', ')) + '</span>' : '') +
             (waiting ? '<span class="pill cta" data-go="inbox">✋ ' + (waiting === 1 ? 'דבר אחד מחכה לך' : waiting + ' דברים מחכים לך') + '</span>' : '<span class="pill cta clean" data-go="inbox">✨ הבר נקי</span>') +
             '</div></div>';
           html += '<div class="side">';
@@ -1347,7 +1439,22 @@
             ? '<button type="button" class="act" data-disconnect="' + d.id + '" data-name="' + esc(d.name) + '">ניתוק</button>'
             : '<button type="button" class="act primary" data-newcode="' + d.id + '">קוד חדש</button>';
           var code = state.code && state.code.device_id === d.id && d.status === 'waiting' ? codeBox(state.code) : '';
-          return '<div><div class="device"><span class="dname">📱 ' + esc(d.name) + '</span><span class="' + tag + '">' + (live ? '<i class="livedot"></i>פעיל עכשיו' : DEVICE_STATUS[d.status]) + '</span><span class="meta">' + esc(meta) + '</span><span class="actions">' + acts + '</span></div>' + code + '</div>';
+          // Its battery as it last reported it; low off its charger is the one red thing on the row.
+          var batt = d.status === 'connected' && d.battery != null
+            ? '<span class="batt' + (deviceLow(d) ? ' low' : '') + '" title="נמדד ' + esc(ago(d.battery_at)) + '">' + (deviceLow(d) ? '🪫' : '🔋') + ' <b class="num">' + d.battery + '%</b>' + (deviceLow(d) ? ' סוללה חלשה' : d.charging ? ' בטעינה' : '') + '</span>'
+            : '';
+          return '<div><div class="device"><span class="dname">📱 ' + esc(d.name) + '</span><span class="' + tag + '">' + (live ? '<i class="livedot"></i>פעיל עכשיו' : DEVICE_STATUS[d.status]) + '</span>' + batt + '<span class="meta">' + esc(meta) + '</span><span class="actions">' + acts + '</span></div>' + code + '</div>';
+        }
+        // A connected bar device under 20% and off its charger (the app's own rule, `isBatteryLow`).
+        function deviceLow(d) {
+          return d.status === 'connected' && d.battery != null && d.battery < 20 && d.charging !== true;
+        }
+        function lowDevices() {
+          var low = [];
+          (state.bars || []).forEach(function (b) {
+            (b.devices || []).forEach(function (d) { if (deviceLow(d)) low.push({ bar: b.name, device: d.name, battery: d.battery }); });
+          });
+          return low;
         }
         function codeBox(c) {
           return '<div class="codebox"><div class="soft">באייפד: "מכשיר בר" במסך הכניסה, ואז הקוד</div><div class="code num">' + esc(c.code) + '</div><div class="soft" id="code-left">' + codeLeft(c) + '</div></div>';
