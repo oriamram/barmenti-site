@@ -1,0 +1,1471 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>ברמנ'תי · המצגת</title>
+    <!--
+      The owner's presentation for talks about Barmenti: he speaks, this stands beside him. Written
+      by hand, phone first: every screen fills the display and holds one idea, and the page snaps
+      from one to the next (scroll, the round button, or the keyboard's arrows on a computer).
+      Everything is sized in em from one unit set on <body>, so a wide screen shows the same screens,
+      larger, with the words beside the picture. "#7" in the address opens on the seventh screen.
+      Not indexed and not linked from anywhere. Every line says what the app does on the day it was
+      written (2026-12-09): check it against the app before changing a screen.
+    -->
+    <meta name="robots" content="noindex" />
+    <meta name="description" content="ברמנ'תי: כל הבר במקום אחד. במשמרת, וגם מחוץ לה." />
+    <meta name="theme-color" content="#17120F" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ברמנ'תי" />
+    <meta property="og:title" content="ברמנ'תי · כל הבר במקום אחד" />
+    <meta property="og:description" content="במשמרת, וגם מחוץ לה." />
+    <meta property="og:image" content="https://barmenti.com/assets/og.jpg" />
+    <meta property="og:locale" content="he_IL" />
+    <link rel="icon" type="image/png" href="../assets/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;800&family=Karantina:wght@400;700&display=swap"
+    />
+    <script>
+      document.documentElement.className = 'js';
+    </script>
+    <style>
+      /* The app's own colors (src/theme/colors.ts): dark wood, cream, one accent, a little gold. */
+      :root {
+        --bar: #17120f;
+        --deep: #0a0706;
+        --smoke-top: #241b16;
+        --smoke-bottom: #130e0c;
+        --well: #0d0a08;
+        --cream: #f2e6d3;
+        --soft: #bfaf99;
+        --muted: #8a7b6a;
+        --accent: #d9574b;
+        --gold: #d9b26a;
+        --edge: rgba(255, 214, 160, 0.12);
+        --display: 'Karantina', 'Assistant', 'Arial Narrow', sans-serif;
+        --text: 'Assistant', 'Segoe UI', Arial, sans-serif;
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        background: var(--deep);
+      }
+      /* The one unit: a phone held upright gets about 16px, and everything follows it. */
+      body {
+        color: var(--cream);
+        font-family: var(--text);
+        font-size: clamp(11px, min(4.2vw, 2.05vh), 44px);
+        font-size: clamp(11px, min(4.2vw, 2.05dvh), 44px);
+        line-height: 1.35;
+        -webkit-text-size-adjust: 100%;
+        -webkit-tap-highlight-color: transparent;
+      }
+      p,
+      h1,
+      h2,
+      ul {
+        margin: 0;
+        padding: 0;
+      }
+      ul {
+        list-style: none;
+      }
+      img {
+        display: block;
+      }
+
+      .deck {
+        height: 100vh;
+        height: 100dvh;
+        overflow-y: auto;
+        overscroll-behavior: none;
+        scroll-snap-type: y mandatory;
+        scrollbar-width: none;
+      }
+      .deck::-webkit-scrollbar {
+        display: none;
+      }
+      .s {
+        position: relative;
+        height: 100vh;
+        height: 100dvh;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        padding: 3.4em 1.7em 6.4em;
+        background:
+          radial-gradient(120% 55% at 50% -12%, rgba(227, 169, 75, 0.17), transparent 62%),
+          linear-gradient(180deg, var(--bar) 0%, var(--deep) 100%);
+      }
+      /* Every other screen: the red of the Campari glows from a lower corner. */
+      .s:nth-child(even) {
+        background:
+          radial-gradient(70% 40% at 0% 104%, rgba(217, 87, 75, 0.16), transparent 70%),
+          radial-gradient(120% 55% at 50% -12%, rgba(227, 169, 75, 0.15), transparent 62%),
+          linear-gradient(180deg, var(--bar) 0%, var(--deep) 100%);
+      }
+
+      /* Words */
+      .tag {
+        display: flex;
+        align-items: center;
+        gap: 0.6em;
+        font-size: 1.05em;
+        font-weight: 800;
+        color: var(--accent);
+        letter-spacing: 0.02em;
+      }
+      .tag::before {
+        content: '';
+        width: 1.5em;
+        height: 0.16em;
+        border-radius: 1em;
+        background: var(--accent);
+      }
+      h1,
+      h2 {
+        font-family: var(--display);
+        font-weight: 700;
+        line-height: 0.86;
+        letter-spacing: 0.005em;
+      }
+      h2 {
+        font-size: 5em;
+        margin: 0.16em 0 0.22em;
+      }
+      h1 span,
+      h2 span {
+        display: block;
+        white-space: nowrap;
+      }
+      /* A headline whose first line is two long words. */
+      h2.long {
+        font-size: 4.2em;
+        margin-top: 0.22em;
+      }
+      .hot {
+        color: var(--accent);
+      }
+      .lines li {
+        position: relative;
+        font-size: 1.32em;
+        font-weight: 600;
+        color: var(--soft);
+        padding-inline-start: 1.05em;
+        margin-top: 0.34em;
+      }
+      .lines li::before {
+        content: '';
+        position: absolute;
+        inset-inline-start: 0;
+        top: 0.52em;
+        width: 0.36em;
+        height: 0.36em;
+        border-radius: 50%;
+        background: var(--accent);
+      }
+      .lines b {
+        color: var(--cream);
+        font-weight: 800;
+      }
+      /* The picture takes the room that's left, and shrinks to it on a short screen: each one's
+         font-size is capped by the room's height (cqh) over its own height in em. */
+      .v {
+        flex: 1;
+        min-height: 0;
+        margin-top: 1.5em;
+        display: grid;
+        place-items: center;
+        container-type: size;
+      }
+      .notes,
+      .wins {
+        font-size: min(1em, 5.6cqh);
+      }
+      .devices {
+        font-size: min(0.9em, 4.6cqw, 8cqh);
+      }
+      .phone {
+        font-size: min(1em, 5.45cqh);
+      }
+      .house {
+        font-size: min(1em, 5.7cqh);
+      }
+      .scan {
+        font-size: min(1em, 6cqh);
+      }
+      .pad {
+        font-size: min(1em, 4.7cqh, 5.4cqw);
+      }
+      .list {
+        font-size: min(1em, 4.9cqh);
+      }
+      .office {
+        font-size: min(1em, 7cqh, 5cqw);
+      }
+
+      /* Surfaces: a slab sits on the bar, a well is carved into it. */
+      .slab {
+        background: linear-gradient(180deg, var(--smoke-top) 0%, var(--smoke-bottom) 100%);
+        border-radius: 1.05em;
+        box-shadow:
+          0 0.9em 1.7em rgba(0, 0, 0, 0.55),
+          inset 0 1px 0 var(--edge);
+      }
+      .well {
+        background: var(--well);
+        border-radius: 0.8em;
+        box-shadow:
+          inset 0 0.14em 0.4em rgba(0, 0, 0, 0.75),
+          inset 0 -1px 0 rgba(242, 230, 211, 0.06);
+      }
+      .coin {
+        flex: none;
+        width: 2.5em;
+        height: 2.5em;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: rgba(217, 87, 75, 0.14);
+        box-shadow: inset 0 0 0 1px rgba(217, 87, 75, 0.45);
+        color: var(--accent);
+      }
+      .coin svg {
+        width: 1.3em;
+        height: 1.3em;
+      }
+      svg {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .groove {
+        height: 0.42em;
+        border-radius: 1em;
+        background: var(--well);
+        box-shadow: inset 0 0.1em 0.25em rgba(0, 0, 0, 0.8);
+        overflow: hidden;
+      }
+      .groove i {
+        display: block;
+        height: 100%;
+        border-radius: 1em;
+        background: var(--accent);
+        box-shadow: 0 0 0.7em rgba(217, 87, 75, 0.7);
+      }
+      .photo {
+        position: relative;
+        overflow: hidden;
+        border-radius: 0.95em;
+        background: var(--well);
+        box-shadow:
+          0 0.7em 1.3em rgba(0, 0, 0, 0.55),
+          inset 0 0 0 1px var(--edge);
+      }
+      .photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .photo b {
+        position: absolute;
+        inset: auto 0 0 0;
+        padding: 1.6em 0.7em 0.55em;
+        font-weight: 800;
+        background: linear-gradient(180deg, transparent, rgba(10, 7, 6, 0.92));
+      }
+
+      /* 1 and 11: the cover and the closing, centered. */
+      .cover,
+      .end {
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 1.1em;
+      }
+      .cover .logo {
+        width: 7em;
+        height: 7em;
+        border-radius: 1.75em;
+        box-shadow:
+          0 0 4em rgba(227, 169, 75, 0.28),
+          0 1em 2em rgba(0, 0, 0, 0.6);
+      }
+      .cover .name {
+        font-family: var(--display);
+        font-size: 2.6em;
+        line-height: 1;
+        color: var(--soft);
+      }
+      h1 {
+        font-size: 5.8em;
+      }
+      .cover .sub {
+        font-size: 1.6em;
+        font-weight: 600;
+        color: var(--soft);
+      }
+      .hint {
+        position: absolute;
+        inset: auto 0 5.4em 0;
+        font-size: 0.95em;
+        color: var(--muted);
+      }
+
+      /* 2: three notes on the bar */
+      .notes {
+        width: 100%;
+        display: grid;
+        gap: 1em;
+        align-content: center;
+      }
+      .note {
+        display: flex;
+        align-items: center;
+        gap: 1em;
+        padding: 1.05em 1.2em;
+      }
+      .note:nth-child(1) {
+        transform: rotate(-1.4deg);
+      }
+      .note:nth-child(2) {
+        transform: rotate(1deg);
+        margin-inline-start: 1.2em;
+      }
+      .note:nth-child(3) {
+        transform: rotate(-0.7deg);
+      }
+      .note b {
+        display: block;
+        font-size: 1.5em;
+        font-weight: 800;
+        line-height: 1.15;
+      }
+      .note span {
+        font-size: 1.2em;
+        color: var(--soft);
+      }
+
+      /* 3: three devices */
+      .devices {
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        gap: 1.1em;
+        width: 100%;
+      }
+      .device {
+        display: grid;
+        justify-items: center;
+        gap: 0.9em;
+        text-align: center;
+      }
+      .device b {
+        display: block;
+        font-size: 1.25em;
+        font-weight: 800;
+        line-height: 1.1;
+      }
+      .device span {
+        color: var(--soft);
+      }
+      .screen {
+        border: 0.3em solid #2e231d;
+        background: var(--well);
+        box-shadow:
+          0 0.9em 1.6em rgba(0, 0, 0, 0.6),
+          0 0 2.4em rgba(227, 169, 75, 0.1);
+        display: grid;
+        gap: 0.3em;
+        padding: 0.4em;
+        align-content: start;
+      }
+      .screen i {
+        display: block;
+        border-radius: 0.25em;
+        background: #2a201a;
+      }
+      .screen i.r {
+        background: var(--accent);
+      }
+      .phone-s {
+        width: 3.7em;
+        height: 7em;
+        border-radius: 0.9em;
+        grid-template-columns: 1fr 1fr;
+      }
+      .phone-s i {
+        height: 1.25em;
+      }
+      .phone-s i:first-child {
+        grid-column: 1 / -1;
+        height: 0.6em;
+      }
+      .pad-s {
+        width: 6.4em;
+        height: 8.8em;
+        border-radius: 1em;
+      }
+      .pad-s i {
+        height: 1.5em;
+      }
+      .pad-s i:first-child {
+        height: 0.7em;
+        width: 45%;
+      }
+      .lap {
+        display: grid;
+        justify-items: center;
+      }
+      .lap-s {
+        width: 8.2em;
+        height: 5.4em;
+        border-radius: 0.7em 0.7em 0 0;
+        grid-template-columns: 1fr 2fr;
+      }
+      .lap-s i {
+        height: 100%;
+        min-height: 1.6em;
+      }
+      .lap-s i:first-child {
+        grid-row: 1 / 3;
+      }
+      .lap::after {
+        content: '';
+        width: 9.6em;
+        height: 0.45em;
+        border-radius: 0 0 0.6em 0.6em;
+        background: #2e231d;
+      }
+
+      /* 4: the phone with the cocktails */
+      .phone {
+        width: 15.4em;
+        height: 18.2em;
+        padding: 1em 0.8em 0;
+        border: 0.42em solid #2e231d;
+        border-bottom: 0;
+        border-radius: 2.3em 2.3em 0 0;
+        background: linear-gradient(180deg, #1c1511, var(--deep));
+        box-shadow: 0 0 3em rgba(227, 169, 75, 0.12);
+        -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
+        mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
+        align-self: end;
+      }
+      .find {
+        display: flex;
+        align-items: center;
+        gap: 0.5em;
+        height: 2.5em;
+        padding: 0 0.8em;
+        color: var(--muted);
+        font-size: 0.92em;
+      }
+      .find svg {
+        width: 1.1em;
+        height: 1.1em;
+        flex: none;
+      }
+      .tiles {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.6em;
+        margin-top: 0.7em;
+      }
+      .tiles .photo {
+        aspect-ratio: 1;
+        font-size: 0.86em;
+        box-shadow: inset 0 0 0 1px var(--edge);
+      }
+      .free {
+        display: inline-block;
+        margin-top: 0.9em;
+        padding: 0.3em 0.9em;
+        border-radius: 2em;
+        font-size: 1.1em;
+        font-weight: 800;
+        color: var(--accent);
+        box-shadow: inset 0 0 0 1px rgba(217, 87, 75, 0.55);
+      }
+
+      /* 5: a house cocktail and its notification */
+      .house {
+        display: grid;
+        justify-items: center;
+        gap: 1.1em;
+        width: 100%;
+      }
+      .toast {
+        display: flex;
+        align-items: center;
+        gap: 0.8em;
+        width: min(100%, 19em);
+        padding: 0.75em 0.95em;
+        transform: rotate(-1deg);
+      }
+      .toast img {
+        width: 2.5em;
+        height: 2.5em;
+        border-radius: 0.6em;
+        flex: none;
+      }
+      .toast b {
+        display: block;
+        font-weight: 800;
+        line-height: 1.2;
+      }
+      .toast span {
+        color: var(--soft);
+        font-size: 0.95em;
+      }
+      .house .photo {
+        width: 12em;
+        height: 12em;
+      }
+      .house .photo b {
+        font-size: 1.25em;
+      }
+      .badge {
+        position: absolute;
+        top: 0.6em;
+        inset-inline-start: 0.6em;
+        padding: 0.18em 0.7em;
+        border-radius: 2em;
+        font-size: 0.85em;
+        font-weight: 800;
+        color: var(--gold);
+        background: rgba(10, 7, 6, 0.78);
+        box-shadow: inset 0 0 0 1px rgba(217, 178, 106, 0.45);
+      }
+
+      /* 6 and 11: a code on a cream plate */
+      .scan {
+        display: grid;
+        justify-items: center;
+        gap: 1.2em;
+      }
+      .plate {
+        display: block;
+        width: 11.5em;
+        height: 11.5em;
+        padding: 1em;
+        border-radius: 1.2em;
+        background: #f2e6d3;
+        color: #17120f;
+        box-shadow:
+          0 0 3.4em rgba(227, 169, 75, 0.3),
+          0 1em 2em rgba(0, 0, 0, 0.6);
+      }
+      .plate svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+        fill: currentColor;
+        stroke: none;
+      }
+      .hello {
+        display: flex;
+        align-items: center;
+        gap: 0.7em;
+        padding: 0.55em 1.1em 0.55em 0.7em;
+        border-radius: 3em;
+        font-size: 1.15em;
+        font-weight: 800;
+      }
+      .hello .coin {
+        width: 2em;
+        height: 2em;
+        background: var(--accent);
+        color: #1f0807;
+        box-shadow: none;
+      }
+      .hello .coin svg {
+        stroke-width: 3;
+        width: 1.1em;
+        height: 1.1em;
+      }
+
+      /* 7: the bar's iPad */
+      .pad {
+        width: 17.4em;
+        padding: 1.1em;
+        border: 0.45em solid #2e231d;
+        border-radius: 1.8em;
+        background: linear-gradient(180deg, #1c1511, var(--deep));
+        box-shadow:
+          0 1em 2em rgba(0, 0, 0, 0.6),
+          0 0 3em rgba(227, 169, 75, 0.12);
+        display: grid;
+        gap: 0.8em;
+      }
+      .pad .top {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+      .clock {
+        font-family: var(--display);
+        font-size: 3.4em;
+        line-height: 0.8;
+      }
+      .day {
+        color: var(--soft);
+        font-size: 0.9em;
+        margin-top: 0.4em;
+      }
+      .light {
+        width: 0.7em;
+        height: 0.7em;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 0.8em var(--accent);
+        margin-bottom: 0.4em;
+      }
+      .notice {
+        display: flex;
+        gap: 0.7em;
+        padding: 0.75em 0.85em;
+        border-radius: 0.9em;
+        background: linear-gradient(180deg, rgba(217, 87, 75, 0.2), rgba(217, 87, 75, 0.08));
+        box-shadow: inset 0 0 0 1px rgba(217, 87, 75, 0.5);
+        border-inline-start: 0.25em solid var(--accent);
+      }
+      .notice svg {
+        width: 1.3em;
+        height: 1.3em;
+        flex: none;
+        color: var(--accent);
+        margin-top: 0.15em;
+      }
+      .notice small {
+        display: block;
+        font-size: 0.82em;
+        font-weight: 800;
+        color: var(--accent);
+      }
+      .notice b {
+        font-weight: 800;
+        line-height: 1.25;
+        display: block;
+      }
+      .shift {
+        padding: 0.85em 0.95em 0.95em;
+        border-top: 0.16em solid var(--accent);
+      }
+      .shift .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .shift .row b {
+        font-family: var(--display);
+        font-size: 2.5em;
+        line-height: 0.9;
+      }
+      .now {
+        display: flex;
+        align-items: center;
+        gap: 0.45em;
+        font-weight: 800;
+        color: var(--accent);
+        font-size: 0.9em;
+      }
+      .now i {
+        width: 0.55em;
+        height: 0.55em;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 0.7em var(--accent);
+      }
+      .shift p {
+        color: var(--soft);
+        font-size: 0.92em;
+        margin: 0.3em 0 0.7em;
+      }
+
+      /* 8: a task list */
+      .list {
+        width: 19em;
+        max-width: 100cqw;
+        padding: 1.1em 1.15em 1em;
+        border-top: 0.16em solid var(--accent);
+        display: grid;
+        gap: 0.75em;
+      }
+      .list .head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+      }
+      .list .head b {
+        font-family: var(--display);
+        font-size: 2.3em;
+        line-height: 0.9;
+      }
+      .list .head span {
+        font-weight: 800;
+        color: var(--accent);
+      }
+      .task {
+        display: flex;
+        align-items: center;
+        gap: 0.8em;
+        padding: 0.7em 0.8em;
+        font-size: 1.12em;
+        font-weight: 600;
+      }
+      .mark {
+        flex: none;
+        width: 1.7em;
+        height: 1.7em;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        box-shadow: inset 0 0 0 0.12em var(--muted);
+      }
+      .task.done {
+        box-shadow: inset 0 0 0 1px rgba(217, 87, 75, 0.55);
+      }
+      .task.done .mark {
+        background: var(--accent);
+        color: #1f0807;
+        box-shadow: 0 0 0.9em rgba(217, 87, 75, 0.6);
+      }
+      .task.done .mark svg {
+        width: 1em;
+        height: 1em;
+        stroke-width: 3.2;
+      }
+      .task.done small {
+        margin-inline-start: auto;
+        font-size: 0.8em;
+        font-weight: 800;
+        color: var(--accent);
+      }
+      .folded {
+        color: var(--muted);
+        font-size: 0.95em;
+        padding-inline-start: 0.3em;
+      }
+
+      /* 9: the manager's overview */
+      .office {
+        width: 20em;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.8em;
+      }
+      .office .wide {
+        grid-column: 1 / -1;
+        padding: 0.95em 1.1em;
+        border-top: 0.16em solid var(--accent);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1em;
+      }
+      .office small {
+        display: block;
+        font-size: 0.85em;
+        font-weight: 800;
+        color: var(--muted);
+      }
+      .office .wide b {
+        font-family: var(--display);
+        font-size: 2.4em;
+        line-height: 0.95;
+        display: block;
+      }
+      .office .left {
+        text-align: center;
+      }
+      .office .left b {
+        font-size: 2.1em;
+        color: var(--accent);
+        direction: ltr;
+      }
+      .card {
+        padding: 0.9em 1em;
+      }
+      .ring {
+        width: 4.6em;
+        height: 4.6em;
+        margin: 0.5em auto 0;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background:
+          radial-gradient(closest-side, var(--smoke-bottom) 76%, transparent 78%),
+          conic-gradient(var(--accent) 0 66.6%, var(--well) 0);
+        font-family: var(--display);
+        font-size: 1.15em;
+      }
+      .ring b {
+        font-size: 1.7em;
+        line-height: 1;
+        direction: ltr;
+      }
+      .opened {
+        display: grid;
+        gap: 0.35em;
+        margin-top: 0.55em;
+      }
+      .opened span {
+        display: flex;
+        align-items: center;
+        gap: 0.5em;
+        font-weight: 600;
+        font-size: 0.95em;
+      }
+      .opened img {
+        width: 1.7em;
+        height: 1.7em;
+        border-radius: 0.4em;
+        object-fit: cover;
+      }
+
+      /* 10: what comes out of it */
+      .wins {
+        width: 100%;
+        display: grid;
+        gap: 1em;
+        align-content: center;
+      }
+      .win {
+        display: flex;
+        align-items: center;
+        gap: 1em;
+        padding: 1em 1.2em;
+      }
+      .win i {
+        font-family: var(--display);
+        font-style: normal;
+        font-size: 3.6em;
+        line-height: 0.8;
+        color: var(--accent);
+        flex: none;
+        width: 0.55em;
+        text-align: center;
+      }
+      .win b {
+        font-size: 1.5em;
+        font-weight: 800;
+        line-height: 1.15;
+        display: block;
+      }
+      .win span {
+        font-size: 1.12em;
+        color: var(--soft);
+      }
+
+      /* 11: the closing */
+      .end h2 {
+        font-size: 6em;
+        margin: 0;
+      }
+      .end .plate {
+        width: 10.5em;
+        height: 10.5em;
+      }
+      .end .sub {
+        font-size: 1.3em;
+        font-weight: 600;
+        color: var(--soft);
+      }
+      .stores {
+        display: flex;
+        gap: 0.8em;
+        justify-content: center;
+      }
+      .stores img {
+        height: 2.9em;
+        width: auto;
+      }
+      /* Upright, the code stands between the words and the stores; on a wide screen, beside them. */
+      .end .t {
+        display: contents;
+      }
+      .end .plate {
+        order: 1;
+      }
+      .end .stores {
+        order: 2;
+      }
+      .end .site {
+        order: 3;
+      }
+      .end .site {
+        font-weight: 800;
+        color: var(--muted);
+        direction: ltr;
+        letter-spacing: 0.04em;
+      }
+
+      /* What stays put over every screen: the place in the deck, and the way on. */
+      .count {
+        position: fixed;
+        top: 1.3em;
+        left: 1.7em;
+        font-size: 0.95em;
+        font-weight: 800;
+        color: var(--muted);
+        direction: ltr;
+        z-index: 3;
+      }
+      .rail {
+        position: fixed;
+        inset-inline-end: 0.75em;
+        top: 50%;
+        width: 0.22em;
+        height: 9em;
+        margin-top: -4.5em;
+        border-radius: 1em;
+        background: rgba(242, 230, 211, 0.1);
+        overflow: hidden;
+        z-index: 3;
+      }
+      .rail i {
+        display: block;
+        width: 100%;
+        height: 9%;
+        border-radius: 1em;
+        background: var(--accent);
+        transition: height 0.4s ease;
+      }
+      .next {
+        position: fixed;
+        bottom: 1.5em;
+        bottom: calc(1.5em + env(safe-area-inset-bottom));
+        left: 50%;
+        width: 3.5em;
+        height: 3.5em;
+        margin-left: -1.75em;
+        border: 0;
+        border-radius: 50%;
+        font: inherit;
+        color: var(--accent);
+        cursor: pointer;
+        z-index: 3;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(180deg, var(--smoke-top), var(--smoke-bottom));
+        box-shadow:
+          0 0.6em 1.3em rgba(0, 0, 0, 0.6),
+          inset 0 1px 0 var(--edge),
+          inset 0 0 0 1px rgba(217, 87, 75, 0.4);
+      }
+      .next svg {
+        width: 1.5em;
+        height: 1.5em;
+        stroke-width: 2.6;
+        transition: transform 0.35s ease;
+      }
+      .next.last svg {
+        transform: rotate(180deg);
+      }
+      .next:focus-visible,
+      a:focus-visible {
+        outline: 0.18em solid #e3a94b;
+        outline-offset: 0.2em;
+      }
+      .next.first {
+        animation: nudge 2.2s ease-in-out infinite;
+      }
+      @keyframes nudge {
+        0%,
+        100% {
+          transform: none;
+        }
+        50% {
+          transform: translateY(0.35em);
+        }
+      }
+
+      /* A screen's pieces come in one after another the first time it's reached. */
+      .js .s .in {
+        opacity: 0;
+        transform: translateY(0.9em);
+      }
+      .js .s.on .in {
+        opacity: 1;
+        transform: none;
+        transition:
+          opacity 0.5s ease,
+          transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+        transition-delay: calc(var(--i, 0) * 90ms + 100ms);
+      }
+      .js .s.on .note.in:nth-child(1) {
+        transform: rotate(-1.4deg);
+      }
+      .js .s.on .note.in:nth-child(2) {
+        transform: rotate(1deg);
+      }
+      .js .s.on .note.in:nth-child(3) {
+        transform: rotate(-0.7deg);
+      }
+      .js .s.on .toast.in {
+        transform: rotate(-1deg);
+      }
+
+      /* A wide screen (a computer, a television, a phone on its side): words beside the picture. */
+      @media (min-aspect-ratio: 1/1) {
+        body {
+          font-size: clamp(11px, min(2.05vw, 3.5vh), 44px);
+          font-size: clamp(11px, min(2.05vw, 3.5dvh), 44px);
+        }
+        .s {
+          flex-direction: row;
+          align-items: center;
+          gap: 3em;
+          padding: 2.6em 5.5em 4.6em;
+        }
+        .s > .t,
+        .s > .v {
+          flex: 1;
+          min-width: 0;
+        }
+        .s > .v {
+          margin-top: 0;
+          height: 100%;
+        }
+        .cover,
+        .end {
+          flex-direction: column;
+          gap: 0.8em;
+        }
+        .cover .logo {
+          width: 4em;
+          height: 4em;
+          border-radius: 1em;
+        }
+        .cover h1 {
+          font-size: 4.8em;
+        }
+        .cover .name {
+          font-size: 2em;
+        }
+        .end {
+          flex-direction: row;
+          text-align: start;
+          gap: 5em;
+        }
+        .end .t {
+          display: grid;
+          gap: 0.9em;
+          flex: none;
+        }
+        .end .stores {
+          justify-content: flex-start;
+        }
+        .end .plate {
+          width: 13em;
+          height: 13em;
+        }
+        .hint {
+          display: none;
+        }
+        .phone {
+          align-self: end;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .js .s .in {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+        .next.first {
+          animation: none;
+        }
+        .rail i,
+        .next svg {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="deck" id="deck">
+      <!-- 1 -->
+      <section class="s cover">
+        <img class="logo in" src="../assets/logo.webp" alt="" />
+        <p class="name in">ברמנ'תי</p>
+        <h1 class="in"><span>כל הבר</span><span class="hot">במקום אחד.</span></h1>
+        <p class="sub in">במשמרת, וגם מחוץ לה.</p>
+        <p class="hint in">גוללים למטה</p>
+      </section>
+
+      <!-- 2 -->
+      <section class="s">
+        <div class="t">
+          <p class="tag in">ככה זה היום</p>
+          <h2 class="in"><span>בר אחד,</span><span class="hot">אלף מקומות.</span></h2>
+        </div>
+        <div class="v">
+          <div class="notes">
+            <div class="note slab in">
+              <span class="coin"
+                ><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-12 7l-5 1 1-4a8 8 0 1 1 16-4z" /></svg
+              ></span>
+              <div><b>המתכון?</b><span>איפשהו בוואטסאפ.</span></div>
+            </div>
+            <div class="note slab in">
+              <span class="coin"
+                ><svg viewBox="0 0 24 24"><path d="M7 3h10v18H7zM10 8h4M10 12h4M10 16h2" /></svg
+              ></span>
+              <div><b>הצ'קליסט?</b><span>על דף, ליד הקופה.</span></div>
+            </div>
+            <div class="note slab in">
+              <span class="coin"
+                ><svg viewBox="0 0 24 24"><path d="M4 10v4h3l7 4V6l-7 4zM18 9a4 4 0 0 1 0 6" /></svg
+              ></span>
+              <div><b>ההודעה מהמנהל?</b><span>אף אחד לא ראה.</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3 -->
+      <section class="s">
+        <div class="t">
+          <p class="tag in">הרעיון</p>
+          <h2 class="long in"><span>שלושה מסכים.</span><span class="hot">בר אחד.</span></h2>
+        </div>
+        <div class="v">
+          <div class="devices">
+            <div class="device in">
+              <div class="screen phone-s"><i></i><i class="r"></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div><b>הטלפון</b><span>של הברמן</span></div>
+            </div>
+            <div class="device in">
+              <div class="screen pad-s"><i></i><i class="r"></i><i></i><i></i></div>
+              <div><b>האייפד</b><span>על הבר</span></div>
+            </div>
+            <div class="device in">
+              <div class="lap">
+                <div class="screen lap-s"><i></i><i class="r"></i><i></i></div>
+              </div>
+              <div><b>המחשב</b><span>של המנהל</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 -->
+      <section class="s">
+        <div class="t">
+          <p class="tag in">לברמן</p>
+          <h2 class="in"><span>המתכון</span><span class="hot">מול העיניים.</span></h2>
+          <ul class="lines">
+            <li class="in"><b>יותר מ־170</b> קוקטיילים</li>
+            <li class="in">מחפשים לפי שם או מרכיב</li>
+            <li class="in">עובד גם בלי קליטה</li>
+          </ul>
+          <p class="free in">חינם. תמיד.</p>
+        </div>
+        <div class="v in">
+          <div class="phone">
+            <div class="find well">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="M21 21l-4.3-4.3" /></svg>
+              <span>מה מכינים? שם או מרכיב…</span>
+            </div>
+            <div class="tiles">
+              <div class="photo"><img src="../photos/negroni-v2.webp" alt="" /><b>נגרוני</b></div>
+              <div class="photo"><img src="../photos/margarita-v2.webp" alt="" /><b>מרגריטה</b></div>
+              <div class="photo"><img src="../photos/old-fashioned-v2.webp" alt="" /><b>אולד פאשנד</b></div>
+              <div class="photo"><img src="../photos/espresso-martini-v2.webp" alt="" /><b>אספרסו מרטיני</b></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5 -->
+      <section class="s">
+        <div class="t">
+          <p class="tag in">לברמן</p>
+          <h2 class="in"><span>גם התפריט</span><span class="hot">של הבית.</span></h2>
+          <ul class="lines">
+            <li class="in">קוקטיילי הבית, באותה אפליקציה</li>
+            <li class="in">תמונה, מתכון ובאץ'</li>
+            <li class="in">קוקטייל חדש? <b>התראה לכל הצוות</b></li>
+          </ul>
+        </div>
+        <div class="v">
+          <div class="house">
+            <div class="toast slab in">
+              <img src="../assets/logo.webp" alt="" />
+              <div><b>הבר שלכם</b><span>קוקטייל חדש בבית: שפריץ הבית</span></div>
+            </div>
+            <div class="photo in">
+              <img src="../photos/aperol-spritz-v2.webp" alt="" />
+              <span class="badge">קוקטייל הבית</span>
+              <b>שפריץ הבית</b>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6 -->
+      <section class="s">
+        <div class="t">
+          <p class="tag in">להצטרף לצוות</p>
+          <h2 class="in"><span>סורקים.</span><span class="hot">בפנים.</span></h2>
+          <ul class="lines">
+            <li class="in">קוד על האייפד של הבר</li>
+            <li class="in">סריקה מהטלפון, וזהו</li>
+          </ul>
+        </div>
+        <div class="v">
+          <div class="scan">
+            <div class="plate in"><svg viewBox="-1 -1 27 27" aria-hidden="true"><path d="M0 0h7v1h-7zM8 0h3v1h-3zM13 0h2v1h-2zM18 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM10 1h1v1h-1zM14 1h1v1h-1zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h7v1h-7zM18 2h1v1h-1zM20 2h3v1h-3zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM9 3h1v1h-1zM12 3h2v1h-2zM15 3h2v1h-2zM18 3h1v1h-1zM20 3h3v1h-3zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h2v1h-2zM11 4h4v1h-4zM18 4h1v1h-1zM20 4h3v1h-3zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM11 5h1v1h-1zM13 5h2v1h-2zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h7v1h-7zM9 7h1v1h-1zM11 7h3v1h-3zM0 8h1v1h-1zM3 8h8v1h-8zM14 8h1v1h-1zM16 8h2v1h-2zM20 8h1v1h-1zM22 8h3v1h-3zM0 9h1v1h-1zM5 9h1v1h-1zM8 9h1v1h-1zM11 9h1v1h-1zM13 9h3v1h-3zM19 9h5v1h-5zM3 10h2v1h-2zM6 10h2v1h-2zM10 10h2v1h-2zM15 10h1v1h-1zM17 10h2v1h-2zM21 10h1v1h-1zM24 10h1v1h-1zM0 11h3v1h-3zM4 11h1v1h-1zM10 11h2v1h-2zM14 11h1v1h-1zM18 11h1v1h-1zM21 11h4v1h-4zM3 12h4v1h-4zM8 12h2v1h-2zM12 12h1v1h-1zM14 12h2v1h-2zM18 12h2v1h-2zM24 12h1v1h-1zM0 13h1v1h-1zM8 13h1v1h-1zM10 13h1v1h-1zM12 13h1v1h-1zM14 13h4v1h-4zM20 13h1v1h-1zM23 13h1v1h-1zM0 14h2v1h-2zM5 14h2v1h-2zM8 14h3v1h-3zM14 14h3v1h-3zM18 14h1v1h-1zM20 14h5v1h-5zM0 15h1v1h-1zM4 15h1v1h-1zM8 15h2v1h-2zM11 15h1v1h-1zM15 15h1v1h-1zM19 15h1v1h-1zM21 15h2v1h-2zM24 15h1v1h-1zM0 16h1v1h-1zM2 16h1v1h-1zM6 16h2v1h-2zM10 16h1v1h-1zM12 16h2v1h-2zM16 16h5v1h-5zM22 16h2v1h-2zM8 17h1v1h-1zM10 17h1v1h-1zM12 17h2v1h-2zM16 17h1v1h-1zM20 17h1v1h-1zM22 17h2v1h-2zM0 18h7v1h-7zM8 18h1v1h-1zM10 18h3v1h-3zM14 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM24 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h1v1h-1zM10 19h2v1h-2zM13 19h4v1h-4zM20 19h1v1h-1zM0 20h1v1h-1zM2 20h3v1h-3zM6 20h1v1h-1zM8 20h2v1h-2zM11 20h2v1h-2zM14 20h7v1h-7zM0 21h1v1h-1zM2 21h3v1h-3zM6 21h1v1h-1zM8 21h1v1h-1zM11 21h1v1h-1zM13 21h6v1h-6zM23 21h2v1h-2zM0 22h1v1h-1zM2 22h3v1h-3zM6 22h1v1h-1zM11 22h1v1h-1zM13 22h1v1h-1zM17 22h1v1h-1zM20 22h5v1h-5zM0 23h1v1h-1zM6 23h1v1h-1zM9 23h4v1h-4zM14 23h1v1h-1zM19 23h2v1h-2zM22 23h3v1h-3zM0 24h7v1h-7zM8 24h3v1h-3zM12 24h1v1h-1zM16 24h1v1h-1zM18 24h1v1h-1zM21 24h1v1h-1zM24 24h1v1h-1z" /></svg></div>
+            <div class="hello slab in">
+              <span class="coin"
+                ><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg
+              ></span>
+              יובל הצטרף לצוות
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7 -->
+      <section class="s">
+        <div class="t">
+          <p class="tag in">האייפד על הבר</p>
+          <h2 class="in"><span>הלוח</span><span class="hot">של המשמרת.</span></h2>
+          <ul class="lines">
+            <li class="in">איזו משמרת רצה עכשיו</li>
+            <li class="in">מה המשימות שלה</li>
+            <li class="in">הודעה מהמנהל, <b>בראש המסך</b></li>
+          </ul>
+        </div>
+        <div class="v in">
+          <div class="pad">
+            <div class="top">
+              <div>
+                <div class="clock">19:42</div>
+                <div class="day">יום חמישי</div>
+              </div>
+              <i class="light"></i>
+            </div>
+            <div class="notice">
+              <svg viewBox="0 0 24 24"><path d="M4 10v4h3l7 4V6l-7 4zM18 9a4 4 0 0 1 0 6" /></svg>
+              <div><small>הודעה מהמנהל</small><b>ב־21:00 מגיעה קבוצה של 20. להכין באץ' נגרוני.</b></div>
+            </div>
+            <div class="shift slab">
+              <div class="row">
+                <b>ערב</b>
+                <span class="now"><i></i>עכשיו</span>
+              </div>
+              <p>17:00 עד 02:00 · 3 ברמנים</p>
+              <div class="groove"><i style="width: 30%"></i></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8 -->
+      <section class="s">
+        <div class="t">
+          <p class="tag in">לאחמ"ש</p>
+          <h2 class="long in"><span>פתיחה. העברה.</span><span class="hot">סגירה.</span></h2>
+          <ul class="lines">
+            <li class="in">מסמנים על האייפד</li>
+            <li class="in">רואים מה נשאר</li>
+            <li class="in">בלי ״מי ניקה את המקרר?״</li>
+          </ul>
+        </div>
+        <div class="v in">
+          <div class="list slab">
+            <div class="head"><b>סגירת בר</b><span>4 מתוך 6</span></div>
+            <div class="groove"><i style="width: 66.6%"></i></div>
+            <div class="task well done">
+              <span class="mark"
+                ><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg
+              ></span>
+              ניקוי המקרר<small>בוצע</small>
+            </div>
+            <div class="task well"><span class="mark"></span>ספירת בקבוקים</div>
+            <div class="task well"><span class="mark"></span>פירוק תחנות</div>
+            <p class="folded">קרח · פירות · שטיפת כלים · בוצע</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9 -->
+      <section class="s">
+        <div class="t">
+          <p class="tag in">למנהל</p>
+          <h2 class="in"><span>מנהלים</span><span class="hot">מכל מקום.</span></h2>
+          <ul class="lines">
+            <li class="in">קוקטיילי הבית, משמרות ומשימות</li>
+            <li class="in">הודעה? מחכה לצוות על הבר</li>
+            <li class="in">ומה קורה בבר, <b>ברגע זה</b></li>
+          </ul>
+        </div>
+        <div class="v in">
+          <div class="office">
+            <div class="wide slab">
+              <div><small>המשמרת עכשיו</small><b>ערב</b></div>
+              <div class="left"><small>נשארו</small><b>6:18</b></div>
+            </div>
+            <div class="card slab">
+              <small>משימות המשמרת</small>
+              <div class="ring"><b>4/6</b></div>
+            </div>
+            <div class="card slab">
+              <small>נפתחו לאחרונה</small>
+              <div class="opened">
+                <span><img src="../photos/negroni-v2.webp" alt="" />נגרוני</span>
+                <span><img src="../photos/margarita-v2.webp" alt="" />מרגריטה</span>
+                <span><img src="../photos/aperol-spritz-v2.webp" alt="" />שפריץ הבית</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10 -->
+      <section class="s">
+        <div class="t">
+          <p class="tag in">בשורה התחתונה</p>
+          <h2 class="in"><span>מה יוצא</span><span class="hot">לכם מזה?</span></h2>
+        </div>
+        <div class="v">
+          <div class="wins">
+            <div class="win slab in">
+              <i>1</i>
+              <div><b>אותו קוקטייל</b><span>בכל משמרת, מכל ברמן.</span></div>
+            </div>
+            <div class="win slab in">
+              <i>2</i>
+              <div><b>עובד חדש נכנס מהר</b><span>התפריט אצלו בטלפון.</span></div>
+            </div>
+            <div class="win slab in">
+              <i>3</i>
+              <div><b>שום דבר לא נופל</b><span>בין משמרת למשמרת.</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11 -->
+      <section class="s end">
+        <div class="t">
+          <h2 class="in"><span>יאללה,</span><span class="hot">מתחילים?</span></h2>
+          <p class="sub in">סורקים ומורידים. לברמנים: חינם, תמיד.</p>
+          <div class="stores in">
+            <a href="https://apps.apple.com/il/app/id6824944138" rel="noopener"
+              ><img src="../assets/badges/app-store.svg" alt="להורדה ב־App Store"
+            /></a>
+            <a href="https://play.google.com/store/apps/details?id=com.barmenti.app" rel="noopener"
+              ><img src="../assets/badges/google-play.png" alt="להורדה ב־Google Play"
+            /></a>
+          </div>
+          <p class="site in">barmenti.com</p>
+        </div>
+        <a class="plate in" href="../app/" aria-label="להורדת האפליקציה"
+          ><svg viewBox="-1 -1 27 27" aria-hidden="true"><path d="M0 0h7v1h-7zM8 0h3v1h-3zM12 0h1v1h-1zM16 0h1v1h-1zM18 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h2v1h-2zM12 1h3v1h-3zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h3v1h-3zM13 2h3v1h-3zM18 2h1v1h-1zM20 2h3v1h-3zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h2v1h-2zM11 3h1v1h-1zM13 3h2v1h-2zM18 3h1v1h-1zM20 3h3v1h-3zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM10 4h1v1h-1zM13 4h3v1h-3zM18 4h1v1h-1zM20 4h3v1h-3zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM10 5h3v1h-3zM14 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h7v1h-7zM8 7h2v1h-2zM0 8h1v1h-1zM2 8h2v1h-2zM5 8h3v1h-3zM9 8h4v1h-4zM14 8h3v1h-3zM18 8h1v1h-1zM21 8h1v1h-1zM23 8h2v1h-2zM1 9h1v1h-1zM4 9h2v1h-2zM7 9h2v1h-2zM10 9h1v1h-1zM12 9h2v1h-2zM16 9h1v1h-1zM19 9h1v1h-1zM23 9h1v1h-1zM4 10h3v1h-3zM8 10h2v1h-2zM17 10h1v1h-1zM1 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM11 11h1v1h-1zM13 11h2v1h-2zM17 11h1v1h-1zM19 11h1v1h-1zM21 11h2v1h-2zM0 12h3v1h-3zM4 12h4v1h-4zM9 12h5v1h-5zM15 12h4v1h-4zM20 12h1v1h-1zM22 12h3v1h-3zM1 13h2v1h-2zM5 13h1v1h-1zM7 13h2v1h-2zM11 13h6v1h-6zM18 13h3v1h-3zM24 13h1v1h-1zM1 14h1v1h-1zM5 14h2v1h-2zM8 14h1v1h-1zM11 14h1v1h-1zM14 14h1v1h-1zM16 14h1v1h-1zM20 14h1v1h-1zM22 14h2v1h-2zM0 15h1v1h-1zM2 15h3v1h-3zM7 15h5v1h-5zM14 15h1v1h-1zM16 15h1v1h-1zM19 15h2v1h-2zM24 15h1v1h-1zM3 16h6v1h-6zM13 16h1v1h-1zM15 16h10v1h-10zM8 17h1v1h-1zM13 17h1v1h-1zM16 17h1v1h-1zM20 17h1v1h-1zM22 17h1v1h-1zM24 17h1v1h-1zM0 18h7v1h-7zM8 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM22 18h3v1h-3zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h1v1h-1zM12 19h1v1h-1zM15 19h2v1h-2zM20 19h1v1h-1zM0 20h1v1h-1zM2 20h3v1h-3zM6 20h1v1h-1zM10 20h2v1h-2zM14 20h1v1h-1zM16 20h6v1h-6zM24 20h1v1h-1zM0 21h1v1h-1zM2 21h3v1h-3zM6 21h1v1h-1zM8 21h5v1h-5zM14 21h1v1h-1zM17 21h2v1h-2zM20 21h5v1h-5zM0 22h1v1h-1zM2 22h3v1h-3zM6 22h1v1h-1zM8 22h2v1h-2zM11 22h1v1h-1zM14 22h2v1h-2zM17 22h2v1h-2zM20 22h1v1h-1zM22 22h2v1h-2zM0 23h1v1h-1zM6 23h1v1h-1zM10 23h1v1h-1zM13 23h1v1h-1zM17 23h2v1h-2zM20 23h1v1h-1zM22 23h1v1h-1zM0 24h7v1h-7zM8 24h1v1h-1zM10 24h1v1h-1zM13 24h2v1h-2zM17 24h8v1h-8z" /></svg
+        ></a>
+      </section>
+    </main>
+
+    <div class="count" id="count" aria-hidden="true">1 / 11</div>
+    <div class="rail" aria-hidden="true"><i id="rail"></i></div>
+    <button class="next first" id="next" type="button" aria-label="למסך הבא">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+    </button>
+
+    <script>
+      (function () {
+        var deck = document.getElementById('deck');
+        var slides = Array.prototype.slice.call(deck.querySelectorAll('.s'));
+        var next = document.getElementById('next');
+        var count = document.getElementById('count');
+        var rail = document.getElementById('rail');
+        var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var at = 0;
+
+        // Each screen's pieces come in by their order in the page.
+        slides.forEach(function (slide) {
+          Array.prototype.forEach.call(slide.querySelectorAll('.in'), function (piece, index) {
+            piece.style.setProperty('--i', index);
+          });
+        });
+
+        function go(index, smooth) {
+          index = Math.max(0, Math.min(slides.length - 1, index));
+          deck.scrollTo({ top: slides[index].offsetTop, behavior: smooth && !calm ? 'smooth' : 'auto' });
+        }
+
+        function show(index) {
+          at = index;
+          slides[index].classList.add('on');
+          count.textContent = index + 1 + ' / ' + slides.length;
+          rail.style.height = ((index + 1) / slides.length) * 100 + '%';
+          var last = index === slides.length - 1;
+          next.classList.toggle('last', last);
+          next.classList.toggle('first', index === 0);
+          next.setAttribute('aria-label', last ? 'חזרה להתחלה' : 'למסך הבא');
+          if (history.replaceState) history.replaceState(null, '', index ? '#' + (index + 1) : location.pathname + location.search);
+        }
+
+        if ('IntersectionObserver' in window) {
+          var watcher = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) show(slides.indexOf(entry.target));
+              });
+            },
+            { root: deck, threshold: 0.55 },
+          );
+          slides.forEach(function (slide) {
+            watcher.observe(slide);
+          });
+        } else {
+          slides.forEach(function (slide) {
+            slide.classList.add('on');
+          });
+        }
+
+        next.addEventListener('click', function () {
+          go(at === slides.length - 1 ? 0 : at + 1, true);
+        });
+
+        document.addEventListener('keydown', function (event) {
+          if (event.altKey || event.ctrlKey || event.metaKey) return;
+          var key = event.key;
+          if (event.target === next && key === ' ') return;
+          if (key === 'ArrowDown' || key === 'PageDown' || (key === ' ' && !event.shiftKey)) go(at + 1, true);
+          else if (key === 'ArrowUp' || key === 'PageUp' || (key === ' ' && event.shiftKey)) go(at - 1, true);
+          else if (key === 'Home') go(0, true);
+          else if (key === 'End') go(slides.length - 1, true);
+          else return;
+          event.preventDefault();
+        });
+
+        // "#7" opens on the seventh screen.
+        var asked = parseInt(location.hash.slice(1), 10);
+        if (asked >= 1 && asked <= slides.length) {
+          go(asked - 1, false);
+          show(asked - 1);
+        } else show(0);
+      })();
+    </script>
+  </body>
+</html>
