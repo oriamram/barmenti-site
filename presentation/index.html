@@ -15,8 +15,9 @@
       larger, with the words beside the picture. It opens with the problem and the idea (screens 1
       to 5), then goes by who it's for: one screen for the manager and one for the bartender, each a
       board of tiles, and a tap on a tile opens it over the screen (a larger picture and a few
-      lines; the X, a tap outside or Escape closes it); one screen for showing a cocktail to a
-      guest; one for the guest; and the two codes. The row at the top names those areas (the
+      lines; the X, a tap outside or Escape closes it): the picture is one plain thing to look at that
+      says what the feature gives, with nothing to read in it; one screen for showing a cocktail to a
+      guest; one for the guest; what comes next, in three steps; and the code that downloads the app. The row at the top names those areas (the
       manager, the bartender, the guest, getting started): the one showing is lit, and a tap jumps
       to it. "#7" in the address opens on the seventh screen. Not indexed and not linked from
       anywhere.
@@ -201,27 +202,6 @@
         place-items: center;
         container-type: size;
       }
-      .phone {
-        font-size: min(1em, 5.45cqh);
-      }
-      .scan {
-        font-size: min(1em, 6cqh);
-      }
-      .pad {
-        font-size: min(1em, 4.7cqh, 5.4cqw);
-      }
-      .list {
-        font-size: min(1em, 4.5cqh);
-      }
-      .stock {
-        font-size: min(1em, 4.4cqh);
-      }
-      .spec.tall {
-        font-size: min(1em, 4.4cqh);
-      }
-      .office {
-        font-size: min(1em, 7cqh, 5cqw);
-      }
 
       /* Surfaces: a slab sits on the bar, a well is carved into it. */
       .slab {
@@ -338,77 +318,7 @@
         color: var(--muted);
       }
 
-      /* 4: the phone with the cocktails */
-      .phone {
-        width: 15.4em;
-        height: 18.2em;
-        padding: 1em 0.8em 0;
-        border: 0.42em solid #2e231d;
-        border-bottom: 0;
-        border-radius: 2.3em 2.3em 0 0;
-        background: linear-gradient(180deg, #1c1511, var(--deep));
-        box-shadow: 0 0 3em rgba(227, 169, 75, 0.12);
-        -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
-        mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
-        align-self: end;
-      }
-      .find {
-        display: flex;
-        align-items: center;
-        gap: 0.5em;
-        height: 2.5em;
-        padding: 0 0.8em;
-        color: var(--muted);
-        font-size: 0.92em;
-      }
-      .find svg {
-        width: 1.1em;
-        height: 1.1em;
-        flex: none;
-      }
-      .tiles {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 0.6em;
-        margin-top: 0.7em;
-      }
-      .tiles .photo {
-        aspect-ratio: 1;
-        font-size: 0.86em;
-        box-shadow: inset 0 0 0 1px var(--edge);
-      }
-
-      /* A notification */
-      .toast {
-        display: flex;
-        align-items: center;
-        gap: 0.8em;
-        width: min(100%, 19em);
-        padding: 0.75em 0.95em;
-        transform: rotate(-1deg);
-      }
-      .toast img {
-        width: 2.5em;
-        height: 2.5em;
-        border-radius: 0.6em;
-        flex: none;
-      }
-      .toast b {
-        display: block;
-        font-weight: 800;
-        line-height: 1.2;
-      }
-      .toast span {
-        color: var(--soft);
-        font-size: 0.95em;
-      }
-
-      /* 6 and 11: a code on a cream plate */
-      .scan {
-        display: grid;
-        justify-items: center;
-        gap: 1.2em;
-      }
+      /* The closing: a code on a cream plate */
       .plate {
         display: block;
         width: 11.5em;
@@ -428,366 +338,6 @@
         fill: currentColor;
         stroke: none;
       }
-      .hello {
-        display: flex;
-        align-items: center;
-        gap: 0.7em;
-        padding: 0.55em 1.1em 0.55em 0.7em;
-        border-radius: 3em;
-        font-size: 1.15em;
-        font-weight: 800;
-      }
-      .hello .coin {
-        width: 2em;
-        height: 2em;
-        background: var(--accent);
-        color: #1f0807;
-        box-shadow: none;
-      }
-      .hello .coin svg {
-        stroke-width: 3;
-        width: 1.1em;
-        height: 1.1em;
-      }
-
-      /* 7: the bar's iPad */
-      .pad {
-        width: 17.4em;
-        padding: 1.1em;
-        border: 0.45em solid #2e231d;
-        border-radius: 1.8em;
-        background: linear-gradient(180deg, #1c1511, var(--deep));
-        box-shadow:
-          0 1em 2em rgba(0, 0, 0, 0.6),
-          0 0 3em rgba(227, 169, 75, 0.12);
-        display: grid;
-        gap: 0.8em;
-      }
-      .pad .top {
-        display: flex;
-        align-items: flex-end;
-        justify-content: space-between;
-      }
-      .clock {
-        font-family: var(--display);
-        font-size: 3.4em;
-        line-height: 0.8;
-      }
-      .day {
-        color: var(--soft);
-        font-size: 0.9em;
-        margin-top: 0.4em;
-      }
-      .light {
-        width: 0.7em;
-        height: 0.7em;
-        border-radius: 50%;
-        background: var(--accent);
-        box-shadow: 0 0 0.8em var(--accent);
-        margin-bottom: 0.4em;
-      }
-      .notice {
-        display: flex;
-        gap: 0.7em;
-        padding: 0.75em 0.85em;
-        border-radius: 0.9em;
-        background: linear-gradient(
-          180deg,
-          rgba(217, 87, 75, 0.2),
-          rgba(217, 87, 75, 0.08)
-        );
-        box-shadow: inset 0 0 0 1px rgba(217, 87, 75, 0.5);
-        border-inline-start: 0.25em solid var(--accent);
-      }
-      .notice svg {
-        width: 1.3em;
-        height: 1.3em;
-        flex: none;
-        color: var(--accent);
-        margin-top: 0.15em;
-      }
-      .notice small {
-        display: block;
-        font-size: 0.82em;
-        font-weight: 800;
-        color: var(--accent);
-      }
-      .notice b {
-        font-weight: 800;
-        line-height: 1.25;
-        display: block;
-      }
-      .shift {
-        padding: 0.85em 0.95em 0.95em;
-        border-top: 0.16em solid var(--accent);
-      }
-      .shift .row {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-      }
-      .shift .row b {
-        font-family: var(--display);
-        font-size: 2.5em;
-        line-height: 0.9;
-      }
-      .now {
-        display: flex;
-        align-items: center;
-        gap: 0.45em;
-        font-weight: 800;
-        color: var(--accent);
-        font-size: 0.9em;
-      }
-      .now i {
-        width: 0.55em;
-        height: 0.55em;
-        border-radius: 50%;
-        background: var(--accent);
-        box-shadow: 0 0 0.7em var(--accent);
-      }
-      .shift p {
-        color: var(--soft);
-        font-size: 0.92em;
-        margin: 0.3em 0 0.7em;
-      }
-
-      /* 8: a task list */
-      .list {
-        width: 19em;
-        max-width: 100cqw;
-        padding: 1.1em 1.15em 1em;
-        border-top: 0.16em solid var(--accent);
-        display: grid;
-        gap: 0.75em;
-      }
-      .list .head {
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-      }
-      .list .head b {
-        font-family: var(--display);
-        font-size: 2.3em;
-        line-height: 0.9;
-      }
-      .list .head span {
-        font-weight: 800;
-        color: var(--accent);
-      }
-      .task {
-        display: flex;
-        align-items: center;
-        gap: 0.8em;
-        padding: 0.7em 0.8em;
-        font-size: 1.12em;
-        font-weight: 600;
-      }
-      .mark {
-        flex: none;
-        width: 1.7em;
-        height: 1.7em;
-        border-radius: 50%;
-        display: grid;
-        place-items: center;
-        box-shadow: inset 0 0 0 0.12em var(--muted);
-      }
-      .task.done {
-        box-shadow: inset 0 0 0 1px rgba(217, 87, 75, 0.55);
-      }
-      .task.done .mark {
-        background: var(--accent);
-        color: #1f0807;
-        box-shadow: 0 0 0.9em rgba(217, 87, 75, 0.6);
-      }
-      .task.done .mark svg {
-        width: 1em;
-        height: 1em;
-        stroke-width: 3.2;
-      }
-      .task.done small {
-        margin-inline-start: auto;
-        font-size: 0.8em;
-        font-weight: 800;
-        color: var(--accent);
-      }
-      .folded {
-        color: var(--muted);
-        font-size: 0.95em;
-        padding-inline-start: 0.3em;
-      }
-
-      /* A recipe card: offline, a batch, and a cocktail the manager is building. */
-      .spec {
-        width: 18em;
-        max-width: 100cqw;
-        padding: 1em 1.1em 1.1em;
-        border-top: 0.16em solid var(--accent);
-        display: grid;
-        gap: 0.65em;
-        font-size: min(1em, 5.6cqh);
-      }
-      .spec-head {
-        display: flex;
-        align-items: center;
-        gap: 0.8em;
-      }
-      .spec-head img {
-        width: 3.6em;
-        height: 3.6em;
-        border-radius: 0.8em;
-        object-fit: cover;
-        box-shadow: inset 0 0 0 1px var(--edge);
-      }
-      .spec-head b,
-      .spec-top b {
-        display: block;
-        font-family: var(--display);
-        font-size: 2.2em;
-        line-height: 0.95;
-      }
-      .spec-head span {
-        color: var(--soft);
-        font-size: 0.95em;
-      }
-      .spec-top {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 0.8em;
-      }
-      .sw {
-        display: flex;
-        padding: 0.2em;
-        border-radius: 2em;
-        font-size: 0.9em;
-        font-weight: 800;
-        color: var(--muted);
-      }
-      .sw span {
-        padding: 0.25em 0.8em;
-        border-radius: 2em;
-      }
-      .sw .on {
-        color: var(--cream);
-        background: linear-gradient(
-          180deg,
-          var(--smoke-top),
-          var(--smoke-bottom)
-        );
-        box-shadow: inset 0 0 0 1px rgba(217, 87, 75, 0.6);
-      }
-      .yield {
-        font-weight: 800;
-        color: var(--accent);
-      }
-      .jig {
-        display: flex;
-        align-items: center;
-        gap: 0.8em;
-        font-size: 1.15em;
-        font-weight: 600;
-      }
-      .jig .well {
-        flex: none;
-        min-width: 5em;
-        padding: 0.35em 0.6em;
-        text-align: center;
-        font-weight: 800;
-        color: var(--accent);
-      }
-      .go {
-        margin-top: 0.2em;
-        padding: 0.6em;
-        border-radius: 0.8em;
-        text-align: center;
-        font-size: 1.15em;
-        font-weight: 800;
-        color: #1f0807;
-        background: var(--accent);
-        box-shadow: 0 0 1.4em rgba(217, 87, 75, 0.35);
-      }
-
-      /* 9: the manager's overview */
-      .office {
-        width: 20em;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 0.8em;
-      }
-      .office .wide {
-        grid-column: 1 / -1;
-        padding: 0.95em 1.1em;
-        border-top: 0.16em solid var(--accent);
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1em;
-      }
-      .office small {
-        display: block;
-        font-size: 0.85em;
-        font-weight: 800;
-        color: var(--muted);
-      }
-      .office .wide b {
-        font-family: var(--display);
-        font-size: 2.4em;
-        line-height: 0.95;
-        display: block;
-      }
-      .office .left {
-        text-align: center;
-      }
-      .office .left b {
-        font-size: 2.1em;
-        color: var(--accent);
-        direction: ltr;
-      }
-      .card {
-        padding: 0.9em 1em;
-      }
-      .ring {
-        width: 4.6em;
-        height: 4.6em;
-        margin: 0.5em auto 0;
-        border-radius: 50%;
-        display: grid;
-        place-items: center;
-        background:
-          radial-gradient(
-            closest-side,
-            var(--smoke-bottom) 76%,
-            transparent 78%
-          ),
-          conic-gradient(var(--accent) 0 var(--p, 66.6%), var(--well) 0);
-        font-family: var(--display);
-        font-size: 1.15em;
-      }
-      .ring b {
-        font-size: 1.7em;
-        line-height: 1;
-        direction: ltr;
-      }
-      .opened {
-        display: grid;
-        gap: 0.35em;
-        margin-top: 0.55em;
-      }
-      .opened span {
-        display: flex;
-        align-items: center;
-        gap: 0.5em;
-        font-weight: 600;
-        font-size: 0.95em;
-      }
-      .opened img {
-        width: 1.7em;
-        height: 1.7em;
-        border-radius: 0.4em;
-        object-fit: cover;
-      }
-
       /* 11: the closing */
       .end h2 {
         font-size: 6em;
@@ -970,230 +520,6 @@
       .say h2 {
         font-size: 5em;
         margin: 0;
-      }
-
-      /* The week: shifts by day, and the rounds of a shift. */
-      .week {
-        width: 19em;
-        max-width: 100cqw;
-        padding: 1em 1.1em 1.1em;
-        border-top: 0.16em solid var(--accent);
-        display: grid;
-        gap: 0.5em;
-        font-size: min(1em, 5.6cqh);
-      }
-      .wk {
-        display: grid;
-        grid-template-columns: 2.8em repeat(7, 1fr);
-        gap: 0.3em;
-        align-items: center;
-      }
-      .wk small {
-        font-size: 0.85em;
-        font-weight: 800;
-        color: var(--muted);
-      }
-      .wk span {
-        text-align: center;
-        font-weight: 800;
-        color: var(--soft);
-      }
-      .wk span.today {
-        color: var(--accent);
-      }
-      .wk i {
-        height: 1.5em;
-        border-radius: 0.4em;
-        background: #3d2c24;
-      }
-      .wk i.hot {
-        background: var(--accent);
-        box-shadow: 0 0 0.8em rgba(217, 87, 75, 0.6);
-      }
-      .wk i.off {
-        background: var(--well);
-        box-shadow: inset 0 0 0 1px rgba(242, 230, 211, 0.08);
-      }
-      .round {
-        display: grid;
-        grid-template-columns: 3.6em 1fr 2.2em;
-        gap: 0.7em;
-        align-items: center;
-        font-size: 1.1em;
-        font-weight: 800;
-      }
-      .round.first {
-        margin-top: 0.5em;
-      }
-      .round span {
-        color: var(--accent);
-        direction: ltr;
-      }
-
-      /* The shelf: what the bar holds, and what can be made of it. */
-      .stock .dot {
-        flex: none;
-        width: 0.7em;
-        height: 0.7em;
-        border-radius: 50%;
-        background: var(--gold);
-      }
-      .stock .task small {
-        margin-inline-start: auto;
-        font-size: 0.8em;
-        font-weight: 800;
-        color: var(--gold);
-      }
-      .stock .out {
-        box-shadow: inset 0 0 0 1px rgba(217, 87, 75, 0.55);
-      }
-      .stock .out .dot {
-        background: var(--accent);
-        box-shadow: 0 0 0.7em rgba(217, 87, 75, 0.7);
-      }
-      .stock .out small {
-        color: var(--accent);
-      }
-      .can {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 0.6em;
-      }
-      .can .well {
-        padding: 0.6em 0.5em 0.7em;
-        text-align: center;
-        font-weight: 800;
-        color: var(--soft);
-      }
-      .can b {
-        display: block;
-        font-family: var(--display);
-        font-size: 2.8em;
-        line-height: 0.9;
-        color: var(--gold);
-      }
-      .can .no b {
-        color: var(--accent);
-      }
-
-      /* What a tile says about a cocktail at this bar. */
-      .state {
-        position: absolute;
-        top: 0.5em;
-        inset-inline-start: 0.5em;
-        padding: 0.12em 0.6em;
-        border-radius: 2em;
-        font-size: 0.78em;
-        font-weight: 800;
-        color: var(--cream);
-        background: rgba(10, 7, 6, 0.78);
-      }
-      .state.house {
-        color: var(--gold);
-        box-shadow: inset 0 0 0 1px rgba(217, 178, 106, 0.45);
-      }
-      .state.change {
-        color: var(--accent);
-        box-shadow: inset 0 0 0 1px rgba(217, 87, 75, 0.55);
-      }
-      .gold {
-        color: var(--gold) !important;
-        font-weight: 800;
-      }
-      .spec > .sw {
-        justify-self: start;
-      }
-
-      /* A reminder over a batch's card. */
-      .stack {
-        width: 100%;
-        display: grid;
-        justify-items: center;
-        gap: 0.9em;
-        font-size: min(1em, 4.4cqh);
-      }
-      .stack .spec {
-        font-size: 1em;
-      }
-      .handover {
-        justify-self: start;
-        padding: 0.3em 0.9em;
-        border-radius: 2em;
-        font-weight: 800;
-        color: var(--accent);
-        box-shadow: inset 0 0 0 1px rgba(217, 87, 75, 0.55);
-      }
-
-      /* Learning the bar: how far along, and a question. */
-      .train {
-        width: 18.5em;
-        max-width: 100cqw;
-        display: grid;
-        gap: 0.8em;
-        font-size: min(1em, 3.9cqh);
-      }
-      .train small {
-        display: block;
-        font-size: 0.85em;
-        font-weight: 800;
-        color: var(--muted);
-      }
-      .prog {
-        display: flex;
-        align-items: center;
-        gap: 1em;
-        padding: 0.8em 1em;
-      }
-      .prog .ring {
-        margin: 0;
-        flex: none;
-      }
-      .prog b,
-      .quiz > b {
-        display: block;
-        font-family: var(--display);
-        font-size: 2.1em;
-        line-height: 0.95;
-      }
-      .prog .ring b {
-        font-size: 1.45em;
-      }
-      .prog span {
-        color: var(--soft);
-      }
-      .quiz {
-        padding: 0.9em 1.1em 1.1em;
-        border-top: 0.16em solid var(--accent);
-        display: grid;
-        gap: 0.55em;
-      }
-      .blank {
-        font-style: normal;
-        font-weight: 800;
-        color: var(--accent);
-        padding: 0 1.6em;
-        border-bottom: 0.12em dashed var(--accent);
-      }
-      .answers {
-        display: flex;
-        gap: 0.5em;
-        margin-top: 0.3em;
-      }
-      .answers span {
-        flex: 1;
-        padding: 0.45em 0.3em;
-        border-radius: 0.8em;
-        text-align: center;
-        font-weight: 800;
-        white-space: nowrap;
-        color: var(--soft);
-        background: var(--well);
-        box-shadow: inset 0 0 0 1px rgba(242, 230, 211, 0.1);
-      }
-      .answers .pick {
-        color: #1f0807;
-        background: var(--accent);
-        box-shadow: 0 0 1.2em rgba(217, 87, 75, 0.4);
       }
 
       /* A cocktail shown to a guest: the photo alone, in the drink's own light. */
@@ -1753,39 +1079,684 @@
         height: 1.2em;
         stroke-width: 2.6;
       }
-      .nosig {
-        justify-self: start;
+      /* An opened tile's picture: one thing to look at, nothing to read. */
+      .show {
+        position: relative;
+        display: grid;
+        justify-items: center;
+        align-content: center;
+        gap: 1.2em;
+        font-size: min(1.35em, 5.4cqh, 5.9cqw);
+      }
+      .show.side {
+        grid-auto-flow: column;
+        align-items: center;
+        gap: 1.3em;
+      }
+      .coin.big {
+        width: 7em;
+        height: 7em;
+      }
+      .coin.big svg {
+        width: 3.7em;
+        height: 3.7em;
+        stroke-width: 1.6;
+      }
+      .chip.big {
+        padding: 0.3em 1em;
+        font-size: 1.15em;
+      }
+      .tick {
+        flex: none;
+        width: 2.3em;
+        height: 2.3em;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        box-shadow: inset 0 0 0 0.14em var(--muted);
+      }
+      .tick.on {
+        background: var(--accent);
+        color: #1f0807;
+        box-shadow: 0 0 1em rgba(217, 87, 75, 0.6);
+      }
+      .tick.gold {
+        background: var(--gold);
+        box-shadow: 0 0 1em rgba(217, 178, 106, 0.5);
+      }
+      .tick svg {
+        width: 1.3em;
+        height: 1.3em;
+        stroke-width: 3.2;
+      }
+      /* What's happening in the bar now: an eye on it, live. */
+      .radar {
+        position: relative;
+        width: 12em;
+        height: 12em;
+        display: grid;
+        place-items: center;
+      }
+      .radar::before,
+      .radar::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        border: 0.14em solid var(--accent);
+        animation: ring 2.6s ease-out infinite;
+      }
+      .radar::after {
+        animation-delay: 1.3s;
+      }
+      @keyframes ring {
+        from {
+          transform: scale(0.58);
+          opacity: 0.9;
+        }
+        to {
+          transform: scale(1.08);
+          opacity: 0;
+        }
+      }
+      /* Opening, handover, closing: three rounds, ticked. */
+      .bigrows {
+        width: 15em;
+        display: grid;
+        gap: 0.8em;
+      }
+      .bigrow {
         display: flex;
         align-items: center;
-        gap: 0.5em;
-        padding: 0.25em 0.8em;
-        border-radius: 2em;
-        font-size: 0.9em;
-        font-weight: 800;
-        color: var(--accent);
-        box-shadow: inset 0 0 0 1px rgba(217, 87, 75, 0.55);
+        gap: 0.9em;
+        padding: 0.8em 1em;
       }
-      .nosig svg {
-        width: 1.15em;
-        height: 1.15em;
+      .bigrow b {
+        font-family: var(--display);
+        font-size: 2.7em;
+        line-height: 0.9;
       }
-      .daycoin {
-        flex: none;
-        width: 1.9em;
-        height: 1.9em;
+      /* Shifts: the week, morning and evening. */
+      .bigweek {
+        width: 16em;
+        padding: 1.2em 1.2em 1.4em;
+        border-top: 0.16em solid var(--accent);
+        display: grid;
+        gap: 0.6em;
+      }
+      .bigweek .wk i {
+        height: 2.8em;
+      }
+      .bigweek .wk span {
+        font-size: 1.2em;
+      }
+      .bigweek .wk svg {
+        display: block;
+        width: 1.7em;
+        height: 1.7em;
+        color: var(--gold);
+      }
+      /* Weekly tasks: the same days, round and round. */
+      .daysrow {
+        display: flex;
+        gap: 0.45em;
+      }
+      .daysrow span {
+        width: 2em;
+        height: 2em;
         border-radius: 50%;
         display: grid;
         place-items: center;
         font-weight: 800;
-        color: var(--accent);
-        background: rgba(217, 87, 75, 0.14);
-        box-shadow: inset 0 0 0 1px rgba(217, 87, 75, 0.45);
-      }
-      .task .when {
-        margin-inline-start: auto;
-        font-size: 0.8em;
-        font-weight: 800;
         color: var(--muted);
+        background: var(--well);
+        box-shadow: inset 0 0 0 1px rgba(242, 230, 211, 0.12);
+      }
+      .daysrow .lit {
+        color: #1f0807;
+        background: var(--accent);
+        box-shadow: 0 0 0.9em rgba(217, 87, 75, 0.5);
+      }
+      /* A message for the bar's screen: it drops in at the top, and rings. */
+      .tab {
+        position: relative;
+        width: 13.5em;
+        height: 16em;
+        padding: 1em;
+        border: 0.45em solid #2e231d;
+        border-radius: 1.8em;
+        background: linear-gradient(180deg, #1c1511, var(--deep));
+        box-shadow:
+          0 1em 2em rgba(0, 0, 0, 0.6),
+          0 0 3em rgba(227, 169, 75, 0.12);
+        display: grid;
+        gap: 0.7em;
+        align-content: start;
+      }
+      .pop {
+        display: flex;
+        align-items: center;
+        gap: 0.7em;
+        padding: 0.9em;
+        border-radius: 0.9em;
+        background: linear-gradient(
+          180deg,
+          rgba(217, 87, 75, 0.34),
+          rgba(217, 87, 75, 0.14)
+        );
+        box-shadow:
+          inset 0 0 0 1px rgba(217, 87, 75, 0.65),
+          0 0 1.6em rgba(217, 87, 75, 0.35);
+        animation: pop 3s cubic-bezier(0.2, 1.4, 0.4, 1) infinite;
+      }
+      .pop svg {
+        flex: none;
+        width: 1.9em;
+        height: 1.9em;
+        color: var(--accent);
+      }
+      .pop span {
+        flex: 1;
+        display: grid;
+        gap: 0.4em;
+      }
+      .pop i {
+        display: block;
+        height: 0.5em;
+        border-radius: 1em;
+        background: var(--cream);
+      }
+      .pop i + i {
+        width: 60%;
+        opacity: 0.55;
+      }
+      @keyframes pop {
+        0% {
+          transform: translateY(-150%);
+          opacity: 0;
+        }
+        16%,
+        100% {
+          transform: none;
+          opacity: 1;
+        }
+      }
+      .ghost {
+        height: 3.2em;
+        border-radius: 0.8em;
+        background: #201813;
+      }
+      .ting {
+        position: absolute;
+        top: -1.7em;
+        left: -1.7em;
+        width: 4.4em;
+        height: 4.4em;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        color: #1f0807;
+        background: var(--accent);
+        box-shadow: 0 0 1.6em rgba(217, 87, 75, 0.6);
+        transform-origin: 50% 12%;
+        animation: ting 3s ease-in-out infinite;
+      }
+      .ting svg {
+        width: 2.4em;
+        height: 2.4em;
+        stroke-width: 2.2;
+      }
+      @keyframes ting {
+        0%,
+        12%,
+        40%,
+        100% {
+          rotate: 0deg;
+        }
+        18% {
+          rotate: -18deg;
+        }
+        24% {
+          rotate: 15deg;
+        }
+        30% {
+          rotate: -9deg;
+        }
+        35% {
+          rotate: 5deg;
+        }
+      }
+      /* A house cocktail, and its batch. */
+      .show .hc {
+        width: 9.5em;
+        height: 9.5em;
+      }
+      .hc .chip {
+        position: absolute;
+        top: 0.6em;
+        inset-inline-start: 0.6em;
+      }
+      .jug {
+        position: relative;
+        display: grid;
+        justify-items: center;
+        gap: 0.3em;
+      }
+      .jug > svg {
+        width: 5.2em;
+        height: 8.2em;
+        color: var(--cream);
+        stroke-width: 2;
+      }
+      .jug .fill {
+        fill: var(--accent);
+        stroke: none;
+      }
+      .jug b {
+        font-family: var(--display);
+        font-size: 2.8em;
+        line-height: 0.9;
+        color: var(--accent);
+        direction: ltr;
+      }
+      .jug .ting {
+        top: -1.4em;
+        left: -3.2em;
+      }
+      .jug.tall > svg {
+        width: 7.4em;
+        height: 11.6em;
+      }
+      .jug.tall b {
+        font-size: 3.6em;
+      }
+      /* A recipe fitted to the place: an amount, changed. */
+      .tune {
+        display: flex;
+        align-items: center;
+        gap: 0.5em;
+        font-family: var(--display);
+        line-height: 0.85;
+      }
+      .tune .was {
+        font-size: 5em;
+        color: var(--muted);
+        text-decoration: line-through;
+        text-decoration-thickness: 0.07em;
+        text-decoration-color: var(--accent);
+      }
+      .tune .new {
+        font-size: 8em;
+        color: var(--accent);
+      }
+      .tune svg {
+        width: 2.8em;
+        height: 2.8em;
+        color: var(--soft);
+        stroke-width: 2.4;
+      }
+      .unit {
+        font-size: 1.4em;
+        font-weight: 800;
+        color: var(--soft);
+      }
+      /* The shelf: the bar's bottles, and the one that ran out. */
+      .shelf {
+        display: flex;
+        align-items: flex-end;
+        gap: 0.6em;
+        padding: 0 0.8em;
+        border-bottom: 0.55em solid #4d382d;
+        border-radius: 0 0 0.2em 0.2em;
+      }
+      .shelf i {
+        display: block;
+        width: 2.1em;
+        height: 7em;
+        background: var(--gold);
+        clip-path: polygon(
+          34% 0,
+          66% 0,
+          66% 24%,
+          100% 40%,
+          100% 100%,
+          0 100%,
+          0 40%,
+          34% 24%
+        );
+      }
+      .shelf i:nth-child(2) {
+        height: 6em;
+        background: var(--accent);
+      }
+      .shelf i:nth-child(3) {
+        height: 7.8em;
+        background: var(--cream);
+      }
+      .shelf i:nth-child(5) {
+        height: 6.5em;
+        background: #b0763a;
+      }
+      .shelf i.gone {
+        background: repeating-linear-gradient(
+          135deg,
+          rgba(217, 87, 75, 0.7) 0 0.22em,
+          transparent 0.22em 0.6em
+        );
+      }
+      .verdict {
+        display: flex;
+        gap: 0.6em;
+      }
+      /* Every cocktail of the place: this one yes, this one with a change. */
+      .four {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.7em;
+      }
+      .four .photo {
+        width: 7.2em;
+        height: 7.2em;
+      }
+      .four .tick {
+        position: absolute;
+        top: 0.45em;
+        inset-inline-start: 0.45em;
+        width: 2em;
+        height: 2em;
+        color: #1f0807;
+      }
+      .four .tick svg {
+        width: 1.1em;
+        height: 1.1em;
+        stroke-width: 2.8;
+      }
+      /* A shift's checklist. */
+      .clip {
+        position: relative;
+        width: 12.5em;
+        padding: 2.4em 1.3em 1.5em;
+        display: grid;
+        gap: 0.95em;
+        border-radius: 1.2em;
+      }
+      .clip::before {
+        content: "";
+        position: absolute;
+        top: -0.7em;
+        left: 50%;
+        width: 5em;
+        height: 1.7em;
+        margin-left: -2.5em;
+        border-radius: 0.5em;
+        background: #6b4f3f;
+        box-shadow: inset 0 1px 0 var(--edge);
+      }
+      .crow {
+        display: flex;
+        align-items: center;
+        gap: 0.8em;
+      }
+      .crow i {
+        flex: 1;
+        height: 0.6em;
+        border-radius: 1em;
+        background: #3d2c24;
+      }
+      .crow.d i {
+        background: rgba(242, 230, 211, 0.55);
+      }
+      /* A handover: from one bartender to the next, with what's left. */
+      .pass {
+        display: flex;
+        align-items: center;
+        gap: 0.9em;
+      }
+      .who {
+        width: 5.6em;
+        height: 5.6em;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        color: var(--muted);
+        background: var(--well);
+        box-shadow: inset 0 0 0 1px rgba(242, 230, 211, 0.14);
+      }
+      .who.lit {
+        color: #1f0807;
+        background: var(--accent);
+        box-shadow: 0 0 1.6em rgba(217, 87, 75, 0.5);
+      }
+      .who svg {
+        width: 3.1em;
+        height: 3.1em;
+        stroke-width: 1.8;
+      }
+      .pass > svg {
+        width: 3em;
+        height: 3em;
+        color: var(--accent);
+        stroke-width: 2.4;
+        animation: along 1.6s ease-in-out infinite;
+      }
+      @keyframes along {
+        50% {
+          translate: -0.4em 0;
+        }
+      }
+      /* Training: how far along. */
+      .bigring {
+        width: 11.5em;
+        height: 11.5em;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background:
+          radial-gradient(
+            closest-side,
+            var(--smoke-bottom) 78%,
+            transparent 80%
+          ),
+          conic-gradient(var(--accent) 0 var(--p, 60%), var(--well) 0);
+      }
+      .bigring svg {
+        width: 5.2em;
+        height: 5.2em;
+        stroke-width: 1.5;
+      }
+      .count {
+        font-family: var(--display);
+        font-size: 3.2em;
+        line-height: 0.9;
+        color: var(--accent);
+        direction: ltr;
+      }
+      /* No reception, and Barmenti works all the same. */
+      .handset {
+        width: 10.5em;
+        height: 17em;
+        padding: 1.5em 1em 1.4em;
+        border: 0.42em solid #2e231d;
+        border-radius: 2em;
+        background: linear-gradient(180deg, #1c1511, var(--deep));
+        box-shadow:
+          0 1em 2em rgba(0, 0, 0, 0.6),
+          0 0 3em rgba(227, 169, 75, 0.12);
+        display: grid;
+        justify-items: center;
+        align-content: space-between;
+      }
+      .nowifi {
+        width: 4.4em;
+        height: 4.4em;
+        color: var(--accent);
+        animation: beat 1.8s ease-in-out infinite;
+      }
+      .handset img {
+        width: 5em;
+        height: 5em;
+        border-radius: 1.25em;
+        box-shadow: 0 0 2.6em rgba(227, 169, 75, 0.45);
+      }
+      .handset .tick {
+        width: 2.6em;
+        height: 2.6em;
+        color: #1f0807;
+      }
+
+      /* What comes next: three steps, one under the other. */
+      .steps {
+        width: 100%;
+        display: grid;
+        gap: 1.6em;
+        font-size: min(1em, 5cqh, 4.6cqw);
+      }
+      .step {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 1em;
+        padding: 1em 1.2em;
+      }
+      .step > i {
+        flex: none;
+        width: 0.6em;
+        text-align: center;
+        font-family: var(--display);
+        font-style: normal;
+        font-size: 3.6em;
+        line-height: 0.8;
+        color: var(--accent);
+      }
+      .step b {
+        display: block;
+        font-size: 1.3em;
+        white-space: nowrap;
+        font-weight: 800;
+        line-height: 1.15;
+      }
+      .step div span {
+        font-size: 1.05em;
+        white-space: nowrap;
+        color: var(--soft);
+      }
+      .step + .step::before {
+        content: "";
+        position: absolute;
+        top: -1.25em;
+        left: 50%;
+        width: 0.7em;
+        height: 0.7em;
+        margin-left: -0.35em;
+        border-right: 0.17em solid var(--accent);
+        border-bottom: 0.17em solid var(--accent);
+        rotate: 45deg;
+      }
+
+      /* The pieces the pictures share. */
+      .wk {
+        display: grid;
+        grid-template-columns: 2.2em repeat(7, 1fr);
+        gap: 0.35em;
+        align-items: center;
+      }
+      .wk span {
+        text-align: center;
+        font-weight: 800;
+        color: var(--soft);
+      }
+      .wk i {
+        border-radius: 0.5em;
+        background: #3d2c24;
+      }
+      .wk i.hot {
+        background: var(--accent);
+        box-shadow: 0 0 0.9em rgba(217, 87, 75, 0.6);
+      }
+      .wk i.off {
+        background: var(--well);
+        box-shadow: inset 0 0 0 1px rgba(242, 230, 211, 0.08);
+      }
+      .bigrow.bar {
+        width: 15em;
+      }
+      .bigrow.bar i {
+        flex: 1;
+        height: 0.7em;
+        border-radius: 1em;
+        background: rgba(242, 230, 211, 0.55);
+      }
+      .bigrow.bar svg {
+        width: 2em;
+        height: 2em;
+        color: var(--gold);
+      }
+      .bigrow.bar .tick svg {
+        width: 1.3em;
+        height: 1.3em;
+        color: inherit;
+      }
+      .tick.no {
+        background: #2a1f1a;
+        color: var(--accent);
+        box-shadow: inset 0 0 0 0.12em var(--accent);
+      }
+      .edit {
+        position: relative;
+      }
+      .edit .photo {
+        width: 6.4em;
+        height: 6.4em;
+        border-radius: 50%;
+      }
+      .edit .coin {
+        position: absolute;
+        bottom: -0.3em;
+        left: -0.6em;
+        width: 2.8em;
+        height: 2.8em;
+        background: var(--accent);
+        color: #1f0807;
+        box-shadow: 0 0 1em rgba(217, 87, 75, 0.5);
+      }
+      .edit .coin svg {
+        width: 1.5em;
+        height: 1.5em;
+      }
+      .verdict .photo {
+        width: 5.6em;
+        height: 5.6em;
+      }
+      .verdict .photo.dim img {
+        opacity: 0.35;
+        filter: grayscale(1);
+      }
+      .verdict .tick {
+        position: absolute;
+        top: 0.4em;
+        inset-inline-start: 0.4em;
+        width: 2em;
+        height: 2em;
+        color: #1f0807;
+      }
+      .verdict .tick.no {
+        color: var(--accent);
+      }
+      .verdict .tick svg {
+        width: 1.1em;
+        height: 1.1em;
+        stroke-width: 2.8;
+      }
+      .remain {
+        padding: 0.3em 1em;
+        border-radius: 2em;
+        font-size: 1.35em;
+        font-weight: 800;
+        color: var(--accent);
+        box-shadow: inset 0 0 0 1px rgba(217, 87, 75, 0.55);
+      }
+      .steps {
+        max-width: 24em;
       }
 
       /* The guest: happy, a phone in hand, already picturing the drink. */
@@ -1970,9 +1941,6 @@
           transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
         transition-delay: calc(var(--i, 0) * 90ms + 100ms);
       }
-      .js .s.on .toast.in {
-        transform: rotate(-1deg);
-      }
 
       /* A wide screen (a computer, a television, a phone on its side): words beside the picture. */
       @media (min-aspect-ratio: 1/1) {
@@ -2074,9 +2042,6 @@
           grid-column: 1;
           grid-row: 2;
         }
-        .phone {
-          align-self: end;
-        }
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -2095,7 +2060,13 @@
         .panel {
           transition: none;
         }
-        .m-live {
+        .m-live,
+        .radar::before,
+        .radar::after,
+        .pop,
+        .ting,
+        .pass > svg,
+        .nowifi {
           animation: none;
         }
       }
@@ -2523,30 +2494,25 @@
       <!-- 10: getting started -->
       <section class="s" data-area="start">
         <div class="t">
-          <h2 class="in">
-            <span>סורקים.</span><span class="hot">בפנים.</span>
-          </h2>
-          <ul class="lines">
-            <li class="in">מורידים, וסורקים קוד מהאייפד</li>
-            <li class="in">המנהל מעדכן מהדפדפן, <b>בלי התקנה</b></li>
-            <li class="in">כל שינוי מגיע לכולם לבד</li>
-          </ul>
+          <h2 class="in"><span>ומה</span><span class="hot">עכשיו?</span></h2>
         </div>
         <div class="v">
-          <div class="scan">
-            <div class="plate in">
-              <svg viewBox="-1 -1 27 27" aria-hidden="true">
-                <path
-                  d="M0 0h7v1h-7zM8 0h3v1h-3zM13 0h2v1h-2zM18 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM10 1h1v1h-1zM14 1h1v1h-1zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h7v1h-7zM18 2h1v1h-1zM20 2h3v1h-3zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM9 3h1v1h-1zM12 3h2v1h-2zM15 3h2v1h-2zM18 3h1v1h-1zM20 3h3v1h-3zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h2v1h-2zM11 4h4v1h-4zM18 4h1v1h-1zM20 4h3v1h-3zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM11 5h1v1h-1zM13 5h2v1h-2zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h7v1h-7zM9 7h1v1h-1zM11 7h3v1h-3zM0 8h1v1h-1zM3 8h8v1h-8zM14 8h1v1h-1zM16 8h2v1h-2zM20 8h1v1h-1zM22 8h3v1h-3zM0 9h1v1h-1zM5 9h1v1h-1zM8 9h1v1h-1zM11 9h1v1h-1zM13 9h3v1h-3zM19 9h5v1h-5zM3 10h2v1h-2zM6 10h2v1h-2zM10 10h2v1h-2zM15 10h1v1h-1zM17 10h2v1h-2zM21 10h1v1h-1zM24 10h1v1h-1zM0 11h3v1h-3zM4 11h1v1h-1zM10 11h2v1h-2zM14 11h1v1h-1zM18 11h1v1h-1zM21 11h4v1h-4zM3 12h4v1h-4zM8 12h2v1h-2zM12 12h1v1h-1zM14 12h2v1h-2zM18 12h2v1h-2zM24 12h1v1h-1zM0 13h1v1h-1zM8 13h1v1h-1zM10 13h1v1h-1zM12 13h1v1h-1zM14 13h4v1h-4zM20 13h1v1h-1zM23 13h1v1h-1zM0 14h2v1h-2zM5 14h2v1h-2zM8 14h3v1h-3zM14 14h3v1h-3zM18 14h1v1h-1zM20 14h5v1h-5zM0 15h1v1h-1zM4 15h1v1h-1zM8 15h2v1h-2zM11 15h1v1h-1zM15 15h1v1h-1zM19 15h1v1h-1zM21 15h2v1h-2zM24 15h1v1h-1zM0 16h1v1h-1zM2 16h1v1h-1zM6 16h2v1h-2zM10 16h1v1h-1zM12 16h2v1h-2zM16 16h5v1h-5zM22 16h2v1h-2zM8 17h1v1h-1zM10 17h1v1h-1zM12 17h2v1h-2zM16 17h1v1h-1zM20 17h1v1h-1zM22 17h2v1h-2zM0 18h7v1h-7zM8 18h1v1h-1zM10 18h3v1h-3zM14 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM24 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h1v1h-1zM10 19h2v1h-2zM13 19h4v1h-4zM20 19h1v1h-1zM0 20h1v1h-1zM2 20h3v1h-3zM6 20h1v1h-1zM8 20h2v1h-2zM11 20h2v1h-2zM14 20h7v1h-7zM0 21h1v1h-1zM2 21h3v1h-3zM6 21h1v1h-1zM8 21h1v1h-1zM11 21h1v1h-1zM13 21h6v1h-6zM23 21h2v1h-2zM0 22h1v1h-1zM2 22h3v1h-3zM6 22h1v1h-1zM11 22h1v1h-1zM13 22h1v1h-1zM17 22h1v1h-1zM20 22h5v1h-5zM0 23h1v1h-1zM6 23h1v1h-1zM9 23h4v1h-4zM14 23h1v1h-1zM19 23h2v1h-2zM22 23h3v1h-3zM0 24h7v1h-7zM8 24h3v1h-3zM12 24h1v1h-1zM16 24h1v1h-1zM18 24h1v1h-1zM21 24h1v1h-1zM24 24h1v1h-1z"
-                />
-              </svg>
+          <div class="steps">
+            <div class="step slab in">
+              <i>1</i>
+              <div>
+                <b>מקימים חשבון לבר</b><span>בפלטפורמה של ברמנ'תי</span>
+              </div>
             </div>
-            <div class="hello slab in">
-              <span class="coin"
-                ><svg viewBox="0 0 24 24">
-                  <path d="M5 12.5l4.5 4.5L19 7.5" /></svg
-              ></span>
-              יובל הצטרף לצוות
+            <div class="step slab in">
+              <i>2</i>
+              <div>
+                <b>מורידים את האפליקציה</b><span>אצל הברמנים, ובמכשיר הבר</span>
+              </div>
+            </div>
+            <div class="step slab in">
+              <i>3</i>
+              <div><b>מתחילים לעבוד</b><span>קל ונוח, לכולם</span></div>
             </div>
           </div>
         </div>
@@ -2584,32 +2550,20 @@
       </section>
     </main>
 
-    <!-- What a tile opens: its name, a larger picture, and a few lines. -->
+    <!-- What a tile opens: its name, one picture that says what it gives, and a few lines. -->
     <template id="m-portal"
       ><h3 id="module-title">מה קורה בבר עכשיו</h3>
       <div class="mv">
-        <div class="office">
-          <div class="wide slab">
-            <div><small>המשמרת עכשיו</small><b>ערב</b></div>
-            <div class="left"><small>נשארו</small><b>6:18</b></div>
+        <div class="show">
+          <div class="radar">
+            <span class="coin big"
+              ><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"
+                /></svg
+            ></span>
           </div>
-          <div class="card slab">
-            <small>משימות המשמרת</small>
-            <div class="ring"><b>4/6</b></div>
-          </div>
-          <div class="card slab">
-            <small>נפתחו לאחרונה</small>
-            <div class="opened">
-              <span><img src="../photos/negroni-v2.webp" alt="" />נגרוני</span>
-              <span
-                ><img src="../photos/margarita-v2.webp" alt="" />מרגריטה</span
-              >
-              <span
-                ><img src="../photos/aperol-spritz-v2.webp" alt="" />שפריץ
-                הבית</span
-              >
-            </div>
-          </div>
+          <span class="chip live big"><i class="m-live"></i>עכשיו בבר</span>
         </div>
       </div>
       <ul class="lines">
@@ -2621,19 +2575,24 @@
     <template id="m-lists"
       ><h3 id="module-title">פתיחה, העברה, סגירה</h3>
       <div class="mv">
-        <div class="list slab">
-          <div class="head"><b>סגירת בר</b><span>4 מתוך 6</span></div>
-          <div class="groove"><i style="width: 66.6%"></i></div>
-          <div class="task well done">
-            <span class="mark"
-              ><svg viewBox="0 0 24 24">
-                <path d="M5 12.5l4.5 4.5L19 7.5" /></svg
-            ></span>
-            ניקוי המקרר<small>בוצע</small>
+        <div class="show">
+          <div class="bigrows">
+            <div class="bigrow slab">
+              <span class="tick on"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span
+              ><b>פתיחה</b>
+            </div>
+            <div class="bigrow slab">
+              <span class="tick on"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span
+              ><b>העברה</b>
+            </div>
+            <div class="bigrow slab">
+              <span class="tick"></span><b>סגירה</b>
+            </div>
           </div>
-          <div class="task well"><span class="mark"></span>ספירת בקבוקים</div>
-          <div class="task well"><span class="mark"></span>פירוק תחנות</div>
-          <p class="folded">קרח · פירות · שטיפת כלים · בוצע</p>
         </div>
       </div>
       <ul class="lines">
@@ -2645,34 +2604,25 @@
     <template id="m-shifts"
       ><h3 id="module-title">משמרות</h3>
       <div class="mv">
-        <div class="week slab">
-          <div class="wk">
-            <small></small><span>א</span><span>ב</span><span>ג</span
-            ><span>ד</span><span class="today">ה</span><span>ו</span
-            ><span>ש</span>
-          </div>
-          <div class="wk">
-            <small>בוקר</small><i></i><i></i><i></i><i></i><i></i><i></i
-            ><i class="off"></i>
-          </div>
-          <div class="wk">
-            <small>ערב</small><i></i><i></i><i></i><i></i><i class="hot"></i
-            ><i></i><i></i>
-          </div>
-          <div class="round first">
-            <b>פתיחה</b>
-            <div class="groove"><i style="width: 100%"></i></div>
-            <span>6/6</span>
-          </div>
-          <div class="round">
-            <b>העברה</b>
-            <div class="groove"><i style="width: 60%"></i></div>
-            <span>3/5</span>
-          </div>
-          <div class="round">
-            <b>סגירה</b>
-            <div class="groove"><i style="width: 0"></i></div>
-            <span>0/8</span>
+        <div class="show">
+          <div class="bigweek slab">
+            <div class="wk">
+              <small></small><span>א</span><span>ב</span><span>ג</span
+              ><span>ד</span><span>ה</span><span>ו</span><span>ש</span>
+            </div>
+            <div class="wk">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19"
+                /></svg
+              ><i></i><i></i><i class="off"></i><i></i><i></i><i class="off"></i
+              ><i class="off"></i>
+            </div>
+            <div class="wk">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" /></svg
+              ><i></i><i></i><i></i><i></i><i class="hot"></i><i></i><i></i>
+            </div>
           </div>
         </div>
       </div>
@@ -2685,20 +2635,21 @@
     <template id="m-weekly"
       ><h3 id="module-title">משימות שבועיות</h3>
       <div class="mv">
-        <div class="list slab">
-          <div class="head"><b>משימות השבוע</b><span>3 משימות</span></div>
-          <div class="task well done">
-            <span class="daycoin">א</span>ניקוי מקררים<small>בוצע</small>
+        <div class="show">
+          <div class="daysrow">
+            <span>א</span><span>ב</span><span class="lit">ג</span><span>ד</span
+            ><span>ה</span><span>ו</span><span>ש</span>
           </div>
-          <div class="task well">
-            <span class="daycoin">ג</span>ספירת מלאי<span class="when"
-              >בוקר</span
-            >
-          </div>
-          <div class="task well">
-            <span class="daycoin">ה</span>הזמנת פירות<span class="when"
-              >ערב</span
-            >
+          <div class="bigrow bar slab">
+            <span class="tick on"
+              ><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span
+            ><i></i
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"
+              />
+            </svg>
           </div>
         </div>
       </div>
@@ -2711,30 +2662,20 @@
     <template id="m-notice"
       ><h3 id="module-title">הודעות למסך הבר</h3>
       <div class="mv">
-        <div class="pad">
-          <div class="top">
-            <div>
-              <div class="clock">19:42</div>
-              <div class="day">יום חמישי</div>
+        <div class="show">
+          <div class="tab">
+            <span class="ting"
+              ><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4" /></svg
+            ></span>
+            <div class="pop">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 10v4h3l7 4V6l-7 4zM18 9a4 4 0 0 1 0 6" /></svg
+              ><span><i></i><i></i></span>
             </div>
-            <i class="light"></i>
-          </div>
-          <div class="notice">
-            <svg viewBox="0 0 24 24">
-              <path d="M4 10v4h3l7 4V6l-7 4zM18 9a4 4 0 0 1 0 6" />
-            </svg>
-            <div>
-              <small>הודעה מהמנהל</small
-              ><b>ב־21:00 מגיעה קבוצה של 20. להכין באץ' נגרוני.</b>
-            </div>
-          </div>
-          <div class="shift slab">
-            <div class="row">
-              <b>ערב</b>
-              <span class="now"><i></i>עכשיו</span>
-            </div>
-            <p>17:00 עד 02:00 · 3 ברמנים</p>
-            <div class="groove"><i style="width: 30%"></i></div>
+            <div class="ghost"></div>
+            <div class="ghost"></div>
+            <div class="ghost"></div>
           </div>
         </div>
       </div>
@@ -2747,18 +2688,25 @@
     <template id="m-house"
       ><h3 id="module-title">קוקטיילי הבית ובאצ'ים</h3>
       <div class="mv">
-        <div class="spec tall slab">
-          <div class="spec-head">
-            <img src="../photos/aperol-spritz-v2.webp" alt="" />
-            <div><b>שפריץ הבית</b><span class="gold">קוקטייל הבית</span></div>
+        <div class="show side">
+          <div class="photo hc">
+            <img src="../photos/aperol-spritz-v2.webp" alt="" /><span
+              class="chip"
+              >קוקטייל הבית</span
+            >
           </div>
-          <div class="sw well">
-            <span class="on">מנה</span><span>באץ'</span>
+          <div class="jug">
+            <svg viewBox="0 0 52 82" aria-hidden="true">
+              <path
+                class="fill"
+                d="M8 46h36v28a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2z"
+              />
+              <path
+                d="M20 3h12v17l14 14v40a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4V34l14-14z"
+              />
+            </svg>
+            <b>×20</b>
           </div>
-          <div class="jig"><span class="well">90 מ״ל</span>פרוסקו</div>
-          <div class="jig"><span class="well">60 מ״ל</span>אפרול</div>
-          <div class="jig"><span class="well">30 מ״ל</span>סודה</div>
-          <div class="go">פרסום לצוות</div>
         </div>
       </div>
       <ul class="lines">
@@ -2770,23 +2718,23 @@
     <template id="m-fit"
       ><h3 id="module-title">מתכונים מותאמים למקום</h3>
       <div class="mv">
-        <div class="spec slab">
-          <div class="spec-head">
-            <img src="../photos/negroni-v2.webp" alt="" />
-            <div><b>נגרוני</b><span class="gold">הגרסה שלכם</span></div>
+        <div class="show">
+          <div class="edit">
+            <div class="photo">
+              <img src="../photos/negroni-v2.webp" alt="" />
+            </div>
+            <span class="coin"
+              ><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3" /></svg
+            ></span>
           </div>
-          <div class="jig">
-            <span class="well">40 מ״ל</span>ג׳ין<span class="m-pill was"
-              >30</span
-            >
+          <div class="tune">
+            <span class="was">30</span
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 12H5M11 6l-6 6 6 6" /></svg
+            ><span class="new">40</span>
           </div>
-          <div class="jig">
-            <span class="well">25 מ״ל</span>קמפרי<span class="m-pill was"
-              >30</span
-            >
-          </div>
-          <div class="jig"><span class="well">30 מ״ל</span>ורמוט אדום</div>
-          <p class="folded">מופיע לצוות במקום המתכון הקלאסי</p>
+          <span class="unit">מ״ל</span>
         </div>
       </div>
       <ul class="lines">
@@ -2798,16 +2746,25 @@
     <template id="m-stock"
       ><h3 id="module-title">המדף והמלאי</h3>
       <div class="mv">
-        <div class="list stock slab">
-          <div class="head"><b>המדף שלכם</b><span>64 בקבוקים</span></div>
-          <div class="task well"><i class="dot"></i>ג׳ין<small>יש</small></div>
-          <div class="task well"><i class="dot"></i>קמפרי<small>יש</small></div>
-          <div class="task well out">
-            <i class="dot"></i>ורמוט אדום<small>נגמר</small>
+        <div class="show">
+          <div class="shelf">
+            <i></i><i></i><i></i><i class="gone"></i><i></i>
           </div>
-          <div class="can">
-            <div class="well"><b>142</b><span>אפשר להכין</span></div>
-            <div class="well no"><b>28</b><span>חסר מרכיב</span></div>
+          <div class="verdict">
+            <div class="photo">
+              <img src="../photos/negroni-v2.webp" alt="" /><span
+                class="tick on"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12.5l4.5 4.5L19 7.5" /></svg
+              ></span>
+            </div>
+            <div class="photo dim">
+              <img src="../photos/margarita-v2.webp" alt="" /><span
+                class="tick no"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 6l12 12M18 6L6 18" /></svg
+              ></span>
+            </div>
           </div>
         </div>
       </div>
@@ -2820,37 +2777,37 @@
     <template id="b-all"
       ><h3 id="module-title">כל הקוקטיילים של המקום</h3>
       <div class="mv">
-        <div class="phone">
-          <div class="find well">
-            <svg viewBox="0 0 24 24">
-              <circle cx="11" cy="11" r="7" />
-              <path d="M21 21l-4.3-4.3" />
-            </svg>
-            <span>מה מכינים? שם או מרכיב…</span>
-          </div>
-          <div class="tiles">
+        <div class="show">
+          <div class="four">
+            <div class="photo">
+              <img src="../photos/negroni-v2.webp" alt="" /><span
+                class="tick on"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12.5l4.5 4.5L19 7.5" /></svg
+              ></span>
+            </div>
             <div class="photo">
               <img src="../photos/aperol-spritz-v2.webp" alt="" /><span
-                class="state house"
-                >קוקטייל הבית</span
-              ><b>שפריץ הבית</b>
-            </div>
-            <div class="photo">
-              <img src="../photos/negroni-v2.webp" alt="" /><span class="state"
-                >אפשר להכין</span
-              ><b>נגרוני</b>
-            </div>
-            <div class="photo">
-              <img src="../photos/margarita-v2.webp" alt="" /><span
-                class="state change"
-                >דורש שינוי</span
-              ><b>מרגריטה</b>
+                class="tick on"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12.5l4.5 4.5L19 7.5" /></svg
+              ></span>
             </div>
             <div class="photo">
               <img src="../photos/old-fashioned-v2.webp" alt="" /><span
-                class="state"
-                >אפשר להכין</span
-              ><b>אולד פאשנד</b>
+                class="tick on"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12.5l4.5 4.5L19 7.5" /></svg
+              ></span>
+            </div>
+            <div class="photo">
+              <img src="../photos/margarita-v2.webp" alt="" /><span
+                class="tick gold"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5"
+                  /></svg
+              ></span>
             </div>
           </div>
         </div>
@@ -2864,26 +2821,22 @@
     <template id="b-batch"
       ><h3 id="module-title">באצ'ים</h3>
       <div class="mv">
-        <div class="stack">
-          <div class="toast slab in">
-            <span class="coin"
-              ><svg viewBox="0 0 24 24">
+        <div class="show">
+          <div class="jug tall">
+            <svg viewBox="0 0 52 82" aria-hidden="true">
+              <path
+                class="fill"
+                d="M8 46h36v28a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2z"
+              />
+              <path
+                d="M20 3h12v17l14 14v40a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4V34l14-14z"
+              />
+            </svg>
+            <b>×20</b>
+            <span class="ting"
+              ><svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4" /></svg
             ></span>
-            <div><b>תזכורת</b><span>להכין באץ' נגרוני למחר</span></div>
-          </div>
-          <div class="spec slab in">
-            <div class="spec-top">
-              <b>נגרוני הבית</b>
-              <div class="sw well">
-                <span>מנה</span><span class="on">באץ'</span>
-              </div>
-            </div>
-            <p class="yield">באץ' של 20 מנות</p>
-            <div class="jig"><span class="well">600 מ״ל</span>ג׳ין</div>
-            <div class="jig"><span class="well">600 מ״ל</span>קמפרי</div>
-            <div class="jig"><span class="well">600 מ״ל</span>ורמוט אדום</div>
-            <p class="folded">למנה: 90 מ״ל מהבאץ', על קרח</p>
           </div>
         </div>
       </div>
@@ -2896,19 +2849,28 @@
     <template id="b-lists"
       ><h3 id="module-title">צ'קליסטים למשמרת</h3>
       <div class="mv">
-        <div class="list slab">
-          <div class="head"><b>פתיחת בר</b><span>4 מתוך 6</span></div>
-          <div class="groove"><i style="width: 66.6%"></i></div>
-          <div class="task well done">
-            <span class="mark"
-              ><svg viewBox="0 0 24 24">
-                <path d="M5 12.5l4.5 4.5L19 7.5" /></svg
-            ></span>
-            מילוי קרח<small>בוצע</small>
+        <div class="show">
+          <div class="clip slab">
+            <div class="crow d">
+              <span class="tick on"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span
+              ><i></i>
+            </div>
+            <div class="crow d">
+              <span class="tick on"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span
+              ><i></i>
+            </div>
+            <div class="crow d">
+              <span class="tick on"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span
+              ><i></i>
+            </div>
+            <div class="crow"><span class="tick"></span><i></i></div>
           </div>
-          <div class="task well"><span class="mark"></span>חיתוך פירות</div>
-          <div class="task well"><span class="mark"></span>בדיקת חביות</div>
-          <p class="folded">ניקוי משטחים · סידור תחנות · בוצע</p>
         </div>
       </div>
       <ul class="lines">
@@ -2920,19 +2882,25 @@
     <template id="b-handover"
       ><h3 id="module-title">העברת משמרת</h3>
       <div class="mv">
-        <div class="list slab">
-          <div class="head"><b>העברת משמרת</b><span>4 מתוך 6</span></div>
-          <div class="groove"><i style="width: 66.6%"></i></div>
-          <div class="task well done">
-            <span class="mark"
-              ><svg viewBox="0 0 24 24">
-                <path d="M5 12.5l4.5 4.5L19 7.5" /></svg
+        <div class="show">
+          <div class="pass">
+            <span class="who"
+              ><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"
+                /></svg
             ></span>
-            ניקוי המקרר<small>בוצע</small>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 12H5M11 6l-6 6 6 6" />
+            </svg>
+            <span class="who lit"
+              ><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"
+                /></svg
+            ></span>
           </div>
-          <div class="task well"><span class="mark"></span>ספירת בקבוקים</div>
-          <div class="task well"><span class="mark"></span>החלפת חבית</div>
-          <p class="handover">נשאר למחליף לבדוק: <b>2</b></p>
+          <span class="remain">נשארו 2 לבדיקה</span>
         </div>
       </div>
       <ul class="lines">
@@ -2944,27 +2912,15 @@
     <template id="b-train"
       ><h3 id="module-title">הכשרה</h3>
       <div class="mv">
-        <div class="train">
-          <div class="prog slab in">
-            <div class="ring" style="--p: 60%"><b>12/20</b></div>
-            <div>
-              <small>ההכשרה של יובל</small><b>קוקטיילי הבית</b
-              ><span>נשארו 8 ללמוד</span>
-            </div>
+        <div class="show">
+          <div class="bigring">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M2 9l10-5 10 5-10 5zM6 11.5V16c0 1 2.7 2.5 6 2.5s6-1.5 6-2.5v-4.5M22 9v5"
+              />
+            </svg>
           </div>
-          <div class="quiz slab in">
-            <small>שאלה 3 מתוך 5</small>
-            <b>מה חסר בנגרוני?</b>
-            <div class="jig"><span class="well">30 מ״ל</span>ג׳ין</div>
-            <div class="jig"><span class="well">30 מ״ל</span>קמפרי</div>
-            <div class="jig">
-              <span class="well">30 מ״ל</span><i class="blank">?</i>
-            </div>
-            <div class="answers">
-              <span class="pick">ורמוט אדום</span><span>טריפל סק</span
-              ><span>ליים</span>
-            </div>
-          </div>
+          <b class="count">12/20</b>
         </div>
       </div>
       <ul class="lines">
@@ -2976,22 +2932,19 @@
     <template id="b-offline"
       ><h3 id="module-title">עובד בלי קליטה</h3>
       <div class="mv">
-        <div class="spec slab">
-          <div class="nosig">
-            <svg viewBox="0 0 24 24">
+        <div class="show">
+          <div class="handset">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="nowifi">
               <path
                 d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0M12 19h.01M3 3l18 18"
               />
             </svg>
-            אין חיבור
+            <img src="../assets/logo.webp" alt="" />
+            <span class="tick on"
+              ><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12.5l4.5 4.5L19 7.5" /></svg
+            ></span>
           </div>
-          <div class="spec-head">
-            <img src="../photos/negroni-v2.webp" alt="" />
-            <div><b>נגרוני</b><span>המתכון המלא, כרגיל</span></div>
-          </div>
-          <div class="jig"><span class="well">30 מ״ל</span>ג׳ין</div>
-          <div class="jig"><span class="well">30 מ״ל</span>קמפרי</div>
-          <div class="jig"><span class="well">30 מ״ל</span>ורמוט אדום</div>
         </div>
       </div>
       <ul class="lines">
