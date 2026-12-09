@@ -29,7 +29,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;800&family=Karantina:wght@400;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;800&family=Gveret+Levin&family=Karantina:wght@400;700&display=swap"
     />
     <script>
       document.documentElement.className = 'js';
@@ -120,22 +120,6 @@
       }
 
       /* Words */
-      .tag {
-        display: flex;
-        align-items: center;
-        gap: 0.6em;
-        font-size: 1.05em;
-        font-weight: 800;
-        color: var(--accent);
-        letter-spacing: 0.02em;
-      }
-      .tag::before {
-        content: '';
-        width: 1.5em;
-        height: 0.16em;
-        border-radius: 1em;
-        background: var(--accent);
-      }
       h1,
       h2 {
         font-family: var(--display);
@@ -145,7 +129,7 @@
       }
       h2 {
         font-size: 5em;
-        margin: 0.16em 0 0.22em;
+        margin: 0 0 0.22em;
       }
       h1 span,
       h2 span {
@@ -155,7 +139,6 @@
       /* A headline whose first line is two long words. */
       h2.long {
         font-size: 4.2em;
-        margin-top: 0.22em;
       }
       .hot {
         color: var(--accent);
@@ -192,7 +175,6 @@
         place-items: center;
         container-type: size;
       }
-      .notes,
       .wins {
         font-size: min(1em, 5.6cqh);
       }
@@ -328,38 +310,109 @@
         color: var(--muted);
       }
 
-      /* 2: three notes on the bar */
-      .notes {
-        width: 100%;
-        display: grid;
-        gap: 1em;
-        align-content: center;
+      /* 2: the mess. Scraps thrown one over another: a page, a group chat, a sticky note. */
+      .mess {
+        position: relative;
+        width: 20em;
+        height: 18em;
+        font-size: min(1em, 5.4cqh, 4.9cqw);
       }
-      .note {
+      .scrap {
+        position: absolute;
+      }
+      .page,
+      .sticky {
+        font-family: 'Gveret Levin', 'Assistant', cursive;
+        color: #2a1c12;
+        box-shadow: 0 0.7em 1.4em rgba(0, 0, 0, 0.6);
+      }
+      .page {
+        left: 0;
+        top: 1.6em;
+        width: 8.6em;
+        padding: 0.9em 1em 1.1em;
+        rotate: -7deg;
+        background: #efe3cc;
+        border-radius: 0.15em;
+        display: grid;
+        gap: 0.1em;
+        font-size: 1.15em;
+        line-height: 1.25;
+      }
+      .page b {
+        font-size: 1.3em;
+        font-weight: 400;
+        border-bottom: 0.08em solid rgba(42, 28, 18, 0.5);
+        margin-bottom: 0.2em;
+      }
+      /* The ring a glass left on it. */
+      .page::after {
+        content: '';
+        position: absolute;
+        left: -0.9em;
+        bottom: -0.7em;
+        width: 3.6em;
+        height: 3.6em;
+        border-radius: 50%;
+        border: 0.22em solid rgba(120, 64, 30, 0.38);
+      }
+      .chat {
+        padding: 0.7em 0.9em 0.8em;
+        font-weight: 600;
+        line-height: 1.3;
+        border-radius: 1em 1em 0.25em 1em;
+      }
+      .chat small {
+        display: block;
+        font-size: 0.85em;
+        font-weight: 800;
+        color: var(--accent);
+      }
+      .chat.a {
+        right: 0;
+        top: 0;
+        width: 10.2em;
+        rotate: 3deg;
+      }
+      .chat.b {
+        right: 0.9em;
+        top: 6.9em;
+        width: 8.8em;
+        rotate: -2.5deg;
+        border-radius: 1em 1em 1em 0.25em;
+      }
+      .sticky {
+        left: 2.4em;
+        top: 12em;
+        width: 6.6em;
+        padding: 0.9em 0.8em 1.2em;
+        rotate: 6deg;
+        background: #e3a94b;
+        font-size: 1.25em;
+        line-height: 1.2;
+        text-align: center;
+      }
+      .ping {
+        right: 0;
+        top: 13.4em;
         display: flex;
         align-items: center;
-        gap: 1em;
-        padding: 1.05em 1.2em;
-      }
-      .note:nth-child(1) {
-        transform: rotate(-1.4deg);
-      }
-      .note:nth-child(2) {
-        transform: rotate(1deg);
-        margin-inline-start: 1.2em;
-      }
-      .note:nth-child(3) {
-        transform: rotate(-0.7deg);
-      }
-      .note b {
-        display: block;
-        font-size: 1.5em;
+        gap: 0.6em;
+        padding: 0.6em 1em 0.6em 0.7em;
+        border-radius: 3em;
+        rotate: -4deg;
         font-weight: 800;
-        line-height: 1.15;
       }
-      .note span {
-        font-size: 1.2em;
-        color: var(--soft);
+      .ping i {
+        font-style: normal;
+        min-width: 2em;
+        height: 2em;
+        padding: 0 0.4em;
+        border-radius: 2em;
+        display: grid;
+        place-items: center;
+        background: var(--accent);
+        color: #1f0807;
       }
 
       /* 3: three devices */
@@ -1165,15 +1218,6 @@
           transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
         transition-delay: calc(var(--i, 0) * 90ms + 100ms);
       }
-      .js .s.on .note.in:nth-child(1) {
-        transform: rotate(-1.4deg);
-      }
-      .js .s.on .note.in:nth-child(2) {
-        transform: rotate(1deg);
-      }
-      .js .s.on .note.in:nth-child(3) {
-        transform: rotate(-0.7deg);
-      }
       .js .s.on .toast.in {
         transform: rotate(-1deg);
       }
@@ -1279,29 +1323,21 @@
       <!-- 2 -->
       <section class="s">
         <div class="t">
-          <p class="tag in">ככה זה היום</p>
           <h2 class="in"><span>בר אחד,</span><span class="hot">אלף מקומות.</span></h2>
         </div>
         <div class="v">
-          <div class="notes">
-            <div class="note slab in">
-              <span class="coin"
-                ><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-12 7l-5 1 1-4a8 8 0 1 1 16-4z" /></svg
-              ></span>
-              <div><b>המתכון?</b><span>איפשהו בוואטסאפ.</span></div>
+          <div class="mess">
+            <div class="scrap page in">
+              <b>פתיחה</b>
+              <span>✓ קרח</span>
+              <span>✓ לימונים</span>
+              <span>☐ מקרר??</span>
+              <span>☐ מי ספר קופה</span>
             </div>
-            <div class="note slab in">
-              <span class="coin"
-                ><svg viewBox="0 0 24 24"><path d="M7 3h10v18H7zM10 8h4M10 12h4M10 16h2" /></svg
-              ></span>
-              <div><b>הצ'קליסט?</b><span>על דף, ליד הקופה.</span></div>
-            </div>
-            <div class="note slab in">
-              <span class="coin"
-                ><svg viewBox="0 0 24 24"><path d="M4 10v4h3l7 4V6l-7 4zM18 9a4 4 0 0 1 0 6" /></svg
-              ></span>
-              <div><b>ההודעה מהמנהל?</b><span>אף אחד לא ראה.</span></div>
-            </div>
+            <div class="scrap chat a slab in"><small>דנה</small>מישהו זוכר כמה אפרול בשפריץ של הבית?</div>
+            <div class="scrap chat b slab in"><small>יובל</small>תגללי למעלה, שלחתי בינואר</div>
+            <div class="scrap sticky in">להכין באץ'!!<br />(מי?)</div>
+            <div class="scrap ping slab in"><i>47</i>הודעות שלא נקראו</div>
           </div>
         </div>
       </section>
@@ -1309,7 +1345,6 @@
       <!-- 3 -->
       <section class="s">
         <div class="t">
-          <p class="tag in">הרעיון</p>
           <h2 class="long in"><span>שלושה מסכים.</span><span class="hot">בר אחד.</span></h2>
         </div>
         <div class="v">
@@ -1335,7 +1370,6 @@
       <!-- 4 -->
       <section class="s" data-area="bartender">
         <div class="t">
-          <p class="tag in">המתכונים</p>
           <h2 class="in"><span>המתכון</span><span class="hot">מול העיניים.</span></h2>
           <ul class="lines">
             <li class="in"><b>יותר מ־170</b> קוקטיילים</li>
@@ -1363,7 +1397,6 @@
       <!-- 5 -->
       <section class="s" data-area="bartender">
         <div class="t">
-          <p class="tag in">בלי קליטה</p>
           <h2 class="in"><span>אין קליטה?</span><span class="hot">אין בעיה.</span></h2>
           <ul class="lines">
             <li class="in">כל המתכונים <b>שמורים בטלפון</b></li>
@@ -1391,7 +1424,6 @@
       <!-- 6 -->
       <section class="s" data-area="bartender">
         <div class="t">
-          <p class="tag in">קוקטיילי הבית</p>
           <h2 class="in"><span>גם התפריט</span><span class="hot">של הבית.</span></h2>
           <ul class="lines">
             <li class="in">קוקטיילי הבית, באותה אפליקציה</li>
@@ -1417,7 +1449,6 @@
       <!-- 7 -->
       <section class="s" data-area="bartender">
         <div class="t">
-          <p class="tag in">באצ'ים</p>
           <h2 class="in"><span>באץ',</span><span class="hot">בלי לנחש.</span></h2>
           <ul class="lines">
             <li class="in">מתכון לבאץ', ליד המתכון למנה</li>
@@ -1443,7 +1474,6 @@
       <!-- 8 -->
       <section class="s" data-area="lead">
         <div class="t">
-          <p class="tag in">האייפד על הבר</p>
           <h2 class="in"><span>הלוח</span><span class="hot">של המשמרת.</span></h2>
           <ul class="lines">
             <li class="in">איזו משמרת רצה עכשיו</li>
@@ -1479,7 +1509,6 @@
       <!-- 9 -->
       <section class="s" data-area="lead">
         <div class="t">
-          <p class="tag in">משימות משמרת</p>
           <h2 class="long in"><span>פתיחה. העברה.</span><span class="hot">סגירה.</span></h2>
           <ul class="lines">
             <li class="in">מסמנים על האייפד</li>
@@ -1507,7 +1536,6 @@
       <!-- 10 -->
       <section class="s" data-area="manager">
         <div class="t">
-          <p class="tag in">הפורטל</p>
           <h2 class="in"><span>מנהלים</span><span class="hot">מכל מקום.</span></h2>
           <ul class="lines">
             <li class="in">קוקטיילי הבית, משמרות ומשימות</li>
@@ -1540,7 +1568,6 @@
       <!-- 11 -->
       <section class="s" data-area="manager">
         <div class="t">
-          <p class="tag in">בונים תפריט</p>
           <h2 class="long in"><span>קוקטייל חדש?</span><span class="hot">כמה דקות.</span></h2>
           <ul class="lines">
             <li class="in">שם, תמונה, מרכיבים ושלבים</li>
@@ -1565,7 +1592,6 @@
       <!-- 12 -->
       <section class="s" data-area="easy">
         <div class="t">
-          <p class="tag in">כמה זה פשוט</p>
           <h2 class="in"><span>סורקים.</span><span class="hot">בפנים.</span></h2>
           <ul class="lines">
             <li class="in">מורידים, וסורקים קוד מהאייפד</li>
@@ -1589,7 +1615,6 @@
       <!-- 13 -->
       <section class="s" data-area="soon">
         <div class="t">
-          <p class="tag in">בדרך</p>
           <h2 class="in"><span>ומה</span><span class="hot">בדרך?</span></h2>
         </div>
         <div class="v">
@@ -1606,7 +1631,6 @@
       <!-- 14 -->
       <section class="s">
         <div class="t">
-          <p class="tag in">בשורה התחתונה</p>
           <h2 class="in"><span>מה יוצא</span><span class="hot">לכם מזה?</span></h2>
         </div>
         <div class="v">
