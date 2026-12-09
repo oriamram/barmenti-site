@@ -1604,53 +1604,160 @@
         color: #1f0807;
       }
 
-      /* What comes next: three steps, one under the other. */
-      .steps {
-        width: 100%;
-        display: grid;
-        gap: 1.6em;
-        font-size: min(1em, 5cqh, 4.6cqw);
-      }
-      .step {
+      /* What comes next: a road of three stops. Its line fills as the screen is reached, each stop
+         lights in its turn, and the last one, where the bar is at work, glows. */
+      .path {
         position: relative;
+        width: 100%;
+        max-width: 23em;
+        display: grid;
+        gap: 1.7em;
+        font-size: min(1em, 4.6cqh, 4.5cqw);
+      }
+      .track {
+        position: absolute;
+        top: 3.4em;
+        bottom: 3.4em;
+        inset-inline-start: 1.48em;
+        width: 0.24em;
+        border-radius: 1em;
+        background: #2e231d;
+      }
+      .track i {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border-radius: 1em;
+        background: linear-gradient(180deg, var(--accent), var(--gold));
+        box-shadow: 0 0 0.9em rgba(217, 87, 75, 0.7);
+        transition: height 1.5s cubic-bezier(0.4, 0, 0.2, 1) 0.5s;
+      }
+      .js .s:not(.on) .track i {
+        height: 0;
+      }
+      .stop {
+        position: relative;
+        display: grid;
+        grid-template-columns: 3.2em minmax(0, 1fr);
+        align-items: center;
+        gap: 0.8em;
+      }
+      .node {
+        position: relative;
+        width: 1.6em;
+        height: 1.6em;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-family: var(--display);
+        font-size: 2em;
+        line-height: 1;
+        color: #1f0807;
+        background: var(--accent);
+        box-shadow:
+          0 0 0 0.2em var(--bar),
+          0 0 1em rgba(217, 87, 75, 0.65);
+        transition:
+          background 0.4s ease,
+          color 0.4s ease,
+          box-shadow 0.4s ease,
+          scale 0.4s cubic-bezier(0.2, 1.6, 0.4, 1);
+        transition-delay: calc(var(--n, 0) * 0.65s + 0.55s);
+      }
+      .js .s:not(.on) .node {
+        color: var(--muted);
+        background: var(--well);
+        box-shadow:
+          0 0 0 0.2em var(--bar),
+          inset 0 0 0 1px rgba(242, 230, 211, 0.16);
+        scale: 0.8;
+      }
+      .stop.last .node {
+        color: #2a1c05;
+        background: var(--gold);
+        box-shadow:
+          0 0 0 0.2em var(--bar),
+          0 0 1.1em rgba(217, 178, 106, 0.7);
+      }
+      .stopcard {
+        min-height: 6.8em;
+        padding: 1em 1.1em;
         display: flex;
         align-items: center;
-        gap: 1em;
-        padding: 1em 1.2em;
+        justify-content: space-between;
+        gap: 0.7em;
       }
-      .step > i {
-        flex: none;
-        width: 0.6em;
-        text-align: center;
-        font-family: var(--display);
-        font-style: normal;
-        font-size: 3.6em;
-        line-height: 0.8;
-        color: var(--accent);
-      }
-      .step b {
+      .stopcard b {
         display: block;
-        font-size: 1.3em;
+        font-family: var(--display);
+        font-size: 1.95em;
+        font-weight: 700;
+        line-height: 0.95;
         white-space: nowrap;
-        font-weight: 800;
-        line-height: 1.15;
       }
-      .step div span {
-        font-size: 1.05em;
+      .stopcard span {
+        display: block;
+        margin-top: 0.25em;
         white-space: nowrap;
         color: var(--soft);
       }
-      .step + .step::before {
-        content: "";
+      .stop.last .stopcard {
+        border-top: 0.16em solid var(--gold);
+        background: linear-gradient(
+          180deg,
+          rgba(217, 178, 106, 0.2),
+          rgba(217, 87, 75, 0.1)
+        );
+        box-shadow:
+          inset 0 0 0 1px rgba(217, 178, 106, 0.4),
+          0 0 2.4em rgba(217, 178, 106, 0.16),
+          0 0.9em 1.6em rgba(0, 0, 0, 0.5);
+      }
+      .stop.last .stopcard b {
+        color: var(--gold);
+      }
+      .stop.last .stopcard span {
+        color: var(--cream);
+      }
+      /* Each stop's small picture: the manager's computer, the app with its download, a glass raised. */
+      .stopart {
+        flex: none;
+        position: relative;
+        width: 3.4em;
+        height: 3.4em;
+        display: grid;
+        place-items: center;
+      }
+      .stopart .lap {
+        font-size: 0.36em;
+      }
+      .stopart img {
+        width: 3em;
+        height: 3em;
+        border-radius: 0.75em;
+        box-shadow: 0 0 1.6em rgba(227, 169, 75, 0.35);
+      }
+      .stopart .coin {
         position: absolute;
-        top: -1.25em;
-        left: 50%;
-        width: 0.7em;
-        height: 0.7em;
-        margin-left: -0.35em;
-        border-right: 0.17em solid var(--accent);
-        border-bottom: 0.17em solid var(--accent);
-        rotate: 45deg;
+        bottom: -0.25em;
+        left: -0.35em;
+        width: 1.55em;
+        height: 1.55em;
+        color: #1f0807;
+        background: var(--accent);
+        box-shadow: 0 0 0 0.14em var(--smoke-bottom);
+      }
+      .stopart .coin svg {
+        width: 0.95em;
+        height: 0.95em;
+        stroke-width: 2.8;
+      }
+      .stopart > svg {
+        width: 3em;
+        height: 3em;
+        color: var(--gold);
+        stroke-width: 1.6;
+        filter: drop-shadow(0 0 0.5em rgba(217, 178, 106, 0.6));
       }
 
       /* The pieces the pictures share. */
@@ -1754,9 +1861,6 @@
         font-weight: 800;
         color: var(--accent);
         box-shadow: inset 0 0 0 1px rgba(217, 87, 75, 0.55);
-      }
-      .steps {
-        max-width: 24em;
       }
 
       /* The guest: happy, a phone in hand, already picturing the drink. */
@@ -2068,6 +2172,10 @@
         .pass > svg,
         .nowifi {
           animation: none;
+        }
+        .track i,
+        .node {
+          transition: none;
         }
       }
     </style>
@@ -2497,22 +2605,51 @@
           <h2 class="in"><span>ומה</span><span class="hot">עכשיו?</span></h2>
         </div>
         <div class="v">
-          <div class="steps">
-            <div class="step slab in">
-              <i>1</i>
-              <div>
-                <b>מקימים חשבון לבר</b><span>בפלטפורמה של ברמנ'תי</span>
+          <div class="path">
+            <div class="track"><i></i></div>
+            <div class="stop in">
+              <span class="node">1</span>
+              <div class="stopcard slab">
+                <div>
+                  <b>מקימים חשבון לבר</b><span>בפלטפורמה של ברמנ'תי</span>
+                </div>
+                <div class="stopart">
+                  <div class="lap">
+                    <div class="screen lap-s">
+                      <i></i><i class="r"></i><i></i>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
-            <div class="step slab in">
-              <i>2</i>
-              <div>
-                <b>מורידים את האפליקציה</b><span>אצל הברמנים, ובמכשיר הבר</span>
+            <div class="stop in">
+              <span class="node" style="--n: 1">2</span>
+              <div class="stopcard slab">
+                <div>
+                  <b>מורידים את האפליקציה</b
+                  ><span>אצל הברמנים, ובמכשיר הבר</span>
+                </div>
+                <div class="stopart">
+                  <img src="../assets/logo.webp" alt="" />
+                  <span class="coin"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" /></svg
+                  ></span>
+                </div>
               </div>
             </div>
-            <div class="step slab in">
-              <i>3</i>
-              <div><b>מתחילים לעבוד</b><span>קל ונוח, לכולם</span></div>
+            <div class="stop last in">
+              <span class="node" style="--n: 2">3</span>
+              <div class="stopcard slab">
+                <div><b>מתחילים לעבוד</b><span>קל ונוח, לכולם</span></div>
+                <div class="stopart">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M4 5h14l-7 8zM11 13v6.5M7 20h8M19 2.5v3M17.5 4h3M21 9v2M20 10h2"
+                    />
+                  </svg>
+                </div>
+              </div>
             </div>
           </div>
         </div>
