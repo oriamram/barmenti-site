@@ -22,10 +22,10 @@
       to it. "#7" in the address opens on the seventh screen. Not indexed and not linked from
       anywhere.
       By the owner's decision (2026-12-09) the manager's, the bartender's and the guest's screens
-      speak of what is planned as if it were built. Not in the app on that day: the bar's bottles and
-      what can be made of them ("המדף והמלאי", the marks on the bartender's tiles), inventory lists,
-      a reminder to make a batch, "הכשרה", "נשאר למחליף לבדוק", and the guest's code. The rest is
-      what the app does: check it against the app before changing a screen.
+      speak of what is planned as if it were built. Not in the app on 2026-12-13: a reminder to make
+      a batch, "הכשרה", "נשאר למחליף לבדוק", and the guest's code. The rest is what the app does,
+      drawn as the app draws it (the shift's tube of Campari, the red "no entry" sign on a tile, the
+      bar device's code): check it against the app before changing a screen.
     -->
     <meta name="robots" content="noindex" />
     <meta
@@ -2032,6 +2032,256 @@
         }
       }
 
+      /* The shift running now, as the bar device draws it: a narrow tube of Campari with bubbles. */
+      .now {
+        width: 16em;
+        padding: 1.4em 1.3em 1.5em;
+        display: grid;
+        gap: 1.2em;
+      }
+      .tube {
+        position: relative;
+        height: 1.3em;
+        border-radius: 1em;
+        background: rgba(242, 230, 211, 0.05);
+        box-shadow:
+          inset 0 0 0 1px rgba(242, 230, 211, 0.2),
+          inset 0 0.15em 0.35em rgba(0, 0, 0, 0.6);
+        overflow: hidden;
+      }
+      .tube > i {
+        position: absolute;
+        top: 0.18em;
+        bottom: 0.18em;
+        inset-inline-start: 0.18em;
+        width: 64%;
+        border-radius: 1em;
+        background: linear-gradient(180deg, #f07a6c, #b3271c 65%, #8e1a12);
+        box-shadow: 0 0 0.9em rgba(217, 87, 75, 0.65);
+      }
+      .tube > i::after {
+        content: "";
+        position: absolute;
+        top: 0.14em;
+        inset-inline: 0.45em;
+        height: 0.2em;
+        border-radius: 1em;
+        background: rgba(255, 255, 255, 0.35);
+      }
+      .tube b {
+        position: absolute;
+        bottom: 0.25em;
+        inset-inline-start: var(--x);
+        width: 0.28em;
+        height: 0.28em;
+        border-radius: 50%;
+        background: rgba(255, 232, 222, 0.85);
+        opacity: 0;
+        animation: fizz 2.2s ease-in infinite;
+        animation-delay: var(--d);
+      }
+      @keyframes fizz {
+        25% {
+          opacity: 1;
+        }
+        to {
+          transform: translateY(-0.75em);
+          opacity: 0;
+        }
+      }
+      .now .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .now .m-ring {
+        width: 3.6em;
+        height: 3.6em;
+      }
+      .clock {
+        font-family: var(--display);
+        font-size: 3.4em;
+        line-height: 0.85;
+        color: var(--gold);
+        direction: ltr;
+      }
+      .clock i {
+        font-style: normal;
+        animation: beat 1.6s steps(1) infinite;
+      }
+      /* What a bar lacks, as a tile shows it: a red "no entry" sign and how many are missing. */
+      .miss {
+        position: absolute;
+        top: 0.45em;
+        inset-inline-start: 0.45em;
+        display: flex;
+        align-items: center;
+        gap: 0.25em;
+        padding: 0.18em 0.55em 0.18em 0.25em;
+        border-radius: 2em;
+        font-weight: 800;
+        color: var(--cream);
+        background: rgba(10, 7, 6, 0.82);
+      }
+      .miss svg {
+        width: 1.35em;
+        height: 1.35em;
+        stroke: none;
+      }
+      .verdict .photo.dim img {
+        opacity: 0.55;
+      }
+      /* Joining the shift: the bar device's code, the line running out until it changes, a greeting. */
+      .qr-plate.big {
+        width: 9em;
+        height: 9em;
+        padding: 0.8em;
+        border-radius: 1.1em;
+        box-shadow: 0 0 3em rgba(227, 169, 75, 0.2);
+      }
+      .qr-plate.big svg {
+        fill: currentColor;
+        stroke: none;
+      }
+      .qr-run {
+        width: 9em;
+      }
+      .qr-run i {
+        width: 58%;
+        background: var(--gold);
+        box-shadow: 0 0 0.7em rgba(217, 178, 106, 0.6);
+      }
+      .tile .qr-plate {
+        width: 2.2em;
+        height: 2.2em;
+        padding: 0.3em;
+        border-radius: 0.45em;
+      }
+      /* A stock list: the page that comes out of it, and the keys it's filled with. */
+      .sheet {
+        width: 10.5em;
+        padding: 1.1em 1em 1.3em;
+        border-radius: 0.35em;
+        background: var(--cream);
+        color: #17120f;
+        box-shadow: 0 1em 2em rgba(0, 0, 0, 0.6);
+        display: grid;
+        gap: 0.6em;
+        rotate: -3deg;
+      }
+      .sheet > b {
+        display: block;
+        width: 55%;
+        height: 0.7em;
+        margin-bottom: 0.3em;
+        border-radius: 1em;
+        background: #17120f;
+      }
+      .sheet .r {
+        display: flex;
+        align-items: center;
+        gap: 0.5em;
+      }
+      .sheet .r i {
+        flex: 1;
+        height: 0.42em;
+        border-radius: 1em;
+        background: rgba(23, 18, 15, 0.3);
+      }
+      .sheet .r span {
+        min-width: 1.3em;
+        font-weight: 800;
+        text-align: center;
+        color: #b3271c;
+      }
+      .sheet .r.off i {
+        background: rgba(23, 18, 15, 0.12);
+      }
+      .sheet .r.off span {
+        color: rgba(23, 18, 15, 0.3);
+        text-decoration: line-through;
+      }
+      .coin.mid {
+        width: 4.4em;
+        height: 4.4em;
+      }
+      .coin.mid svg {
+        width: 2.3em;
+        height: 2.3em;
+      }
+      .sheet.small {
+        font-size: 0.56em;
+      }
+      .pad {
+        width: 9.6em;
+        padding: 1em;
+        display: grid;
+        gap: 0.7em;
+      }
+      .pad .num {
+        padding: 0.1em 0 0.15em;
+        font-family: var(--display);
+        font-size: 3.6em;
+        line-height: 0.9;
+        text-align: center;
+        color: var(--accent);
+      }
+      .keys {
+        direction: ltr;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.4em;
+      }
+      .keys span {
+        height: 2em;
+        display: grid;
+        place-items: center;
+        border-radius: 0.6em;
+        font-weight: 800;
+        color: var(--soft);
+        background: linear-gradient(180deg, #2e231d, #1c1511);
+        box-shadow: inset 0 1px 0 var(--edge);
+      }
+      .keys span.lit {
+        color: #1f0807;
+        background: var(--accent);
+        box-shadow: 0 0 0.8em rgba(217, 87, 75, 0.5);
+      }
+      .m-sheet {
+        width: 1.7em;
+        height: 2.2em;
+        padding: 0.35em 0.3em;
+        border-radius: 0.2em;
+        display: grid;
+        align-content: start;
+        gap: 0.22em;
+        background: var(--cream);
+      }
+      .m-sheet i {
+        display: block;
+        height: 0.2em;
+        border-radius: 1em;
+        background: rgba(23, 18, 15, 0.4);
+      }
+      .m-sheet i:first-child {
+        width: 60%;
+        background: #17120f;
+      }
+      .m-chips {
+        display: flex;
+        gap: 0.25em;
+      }
+      .m-chips i {
+        display: block;
+        width: 1.25em;
+        height: 0.8em;
+        border-radius: 1em;
+        background: #2e231d;
+      }
+      .m-chips i.on {
+        box-shadow: inset 0 0 0 0.13em var(--accent);
+      }
+
       /* A screen's pieces come in one after another the first time it's reached. */
       .js .s .in {
         opacity: 0;
@@ -2169,6 +2419,8 @@
         .radar::after,
         .pop,
         .ting,
+        .tube b,
+        .clock i,
         .pass > svg,
         .nowifi {
           animation: none;
@@ -2349,7 +2601,7 @@
                     d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 18v2"
                   /></svg
               ></span>
-              <b>הצטרפות לצוות בסריקה</b>
+              <b>כניסה למשמרת בסריקה</b>
             </div>
             <div class="bt wide remote slab in">
               <span class="art chip live"><i class="m-live"></i>עכשיו בבר</span>
@@ -2387,15 +2639,6 @@
                   ><i></i></span></span
               ><b>משמרות</b>
             </button>
-            <button class="tile slab in" type="button" data-open="m-weekly">
-              <span class="mini"
-                ><span class="m-days"
-                  ><span>א</span><span>ב</span><span class="hot">ג</span
-                  ><span>ד</span><span>ה</span><span>ו</span
-                  ><span>ש</span></span
-                ></span
-              ><b>משימות שבועיות</b>
-            </button>
             <button class="tile slab in" type="button" data-open="m-notice">
               <span class="mini"
                 ><span class="coin"
@@ -2420,11 +2663,17 @@
                 ><span class="m-pill">40 מ״ל</span></span
               ><b>מתכונים מותאמים למקום</b>
             </button>
+            <button class="tile slab in" type="button" data-open="m-shelf">
+              <span class="mini"
+                ><span class="m-chips"
+                  ><i class="on"></i><i class="on"></i><i></i></span></span
+              ><b>מה יש בבר</b>
+            </button>
             <button class="tile slab in" type="button" data-open="m-stock">
               <span class="mini"
-                ><i class="m-dot"></i><i class="m-dot"></i
-                ><i class="m-dot out"></i></span
-              ><b>המדף והמלאי</b>
+                ><span class="m-sheet"><i></i><i></i><i></i><i></i></span
+              ></span>
+              <b>רשימות מלאים</b>
             </button>
           </div>
         </div>
@@ -2439,7 +2688,7 @@
           <p class="tap in">לוחצים על פיצ'ר כדי לפתוח אותו</p>
         </div>
         <div class="v">
-          <div class="uses six">
+          <div class="uses">
             <button class="tile slab in" type="button" data-open="b-all">
               <span class="mini"
                 ><img
@@ -2450,6 +2699,12 @@
                   src="../photos/margarita-v2.webp"
                   alt="" /></span
               ><b>כל הקוקטיילים של המקום</b>
+            </button>
+            <button class="tile slab in" type="button" data-open="b-shift">
+              <span class="mini"
+                ><span class="qr-plate"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 18v2" /></svg></span
+                ><i class="m-live"></i></span
+              ><b>כניסה למשמרת</b>
             </button>
             <button class="tile slab in" type="button" data-open="b-batch">
               <span class="mini"
@@ -2465,7 +2720,13 @@
               <span class="mini"
                 ><span class="m-checks"
                   ><i class="d"></i><i class="d"></i><i></i></span></span
-              ><b>צ'קליסטים למשמרת</b>
+              ><b>משימות המשמרת</b>
+            </button>
+            <button class="tile slab in" type="button" data-open="b-stock">
+              <span class="mini"
+                ><span class="m-sheet"><i></i><i></i><i></i><i></i></span
+                ><span class="m-pill">4</span></span
+              ><b>רשימות מלאים</b>
             </button>
             <button class="tile slab in" type="button" data-open="b-handover">
               <span class="mini"
@@ -2692,13 +2953,17 @@
       ><h3 id="module-title">מה קורה בבר עכשיו</h3>
       <div class="mv">
         <div class="show">
-          <div class="radar">
-            <span class="coin big"
-              ><svg viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"
-                /></svg
-            ></span>
+          <div class="now slab">
+            <div class="tube">
+              <i></i><b style="--x: 8%; --d: 0s"></b
+              ><b style="--x: 22%; --d: 0.7s"></b
+              ><b style="--x: 37%; --d: 1.3s"></b
+              ><b style="--x: 51%; --d: 0.4s"></b>
+            </div>
+            <div class="row">
+              <span class="clock">2<i>:</i>40</span
+              ><i class="m-ring" style="--p: 70%"></i>
+            </div>
           </div>
           <span class="chip live big"><i class="m-live"></i>עכשיו בבר</span>
         </div>
@@ -2733,7 +2998,7 @@
         </div>
       </div>
       <ul class="lines">
-        <li>רשימה לכל משמרת</li>
+        <li>רשימות לכל משמרת, ולכל יום</li>
         <li>הצוות מסמן על האייפד</li>
         <li>רואים מרחוק מה בוצע</li>
       </ul></template
@@ -2767,33 +3032,6 @@
         <li>כל יום והמשמרות שלו</li>
         <li>שעות ומספר ברמנים</li>
         <li>ימים מיוחדים וחגים</li>
-      </ul></template
-    >
-    <template id="m-weekly"
-      ><h3 id="module-title">משימות שבועיות</h3>
-      <div class="mv">
-        <div class="show">
-          <div class="daysrow">
-            <span>א</span><span>ב</span><span class="lit">ג</span><span>ד</span
-            ><span>ה</span><span>ו</span><span>ש</span>
-          </div>
-          <div class="bigrow bar slab">
-            <span class="tick on"
-              ><svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span
-            ><i></i
-            ><svg viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"
-              />
-            </svg>
-          </div>
-        </div>
-      </div>
-      <ul class="lines">
-        <li>משימה ליום קבוע בשבוע</li>
-        <li>מופיעה במשמרת הנכונה</li>
-        <li>מסומנת כשבוצעה</li>
       </ul></template
     >
     <template id="m-notice"
@@ -2877,11 +3115,11 @@
       <ul class="lines">
         <li>מתחילים מהמתכון הקלאסי</li>
         <li>משנים כמויות ובוחרים בקבוק</li>
-        <li>הצוות רואה את הגרסה שלכם</li>
+        <li>הצוות רואה את שלכם, והמקורי במתג</li>
       </ul></template
     >
-    <template id="m-stock"
-      ><h3 id="module-title">המדף והמלאי</h3>
+    <template id="m-shelf"
+      ><h3 id="module-title">מה יש בבר</h3>
       <div class="mv">
         <div class="show">
           <div class="shelf">
@@ -2889,26 +3127,42 @@
           </div>
           <div class="verdict">
             <div class="photo">
-              <img src="../photos/negroni-v2.webp" alt="" /><span
-                class="tick on"
-                ><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 12.5l4.5 4.5L19 7.5" /></svg
-              ></span>
+              <img src="../photos/negroni-v2.webp" alt="" />
             </div>
             <div class="photo dim">
-              <img src="../photos/margarita-v2.webp" alt="" /><span
-                class="tick no"
-                ><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M6 6l12 12M18 6L6 18" /></svg
-              ></span>
+              <img src="../photos/margarita-v2.webp" alt="" /><span class="miss"
+                ><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#d9574b" /><path d="M7.5 12h9" stroke="#1f0807" stroke-width="3" /></svg>1</span
+              >
             </div>
           </div>
         </div>
       </div>
       <ul class="lines">
-        <li>כל הבקבוקים של הבר</li>
-        <li>מה אפשר להכין, ומה לא</li>
-        <li>רשימות מלאי, בלי אקסל</li>
+        <li>מסמנים מה יש על המדף</li>
+        <li>הצוות רואה מה אי אפשר להכין</li>
+        <li>ומה שווה להשיג, כדי להכין עוד</li>
+      </ul></template
+    >
+    <template id="m-stock"
+      ><h3 id="module-title">רשימות מלאים</h3>
+      <div class="mv">
+        <div class="show side">
+          <div class="sheet">
+            <b></b>
+            <div class="r"><i></i><span>4</span></div>
+            <div class="r"><i></i><span>2</span></div>
+            <div class="r off"><i></i><span>0</span></div>
+            <div class="r"><i></i><span>6</span></div>
+            <div class="r off"><i></i><span>0</span></div>
+            <div class="r"><i></i><span>1</span></div>
+          </div>
+          <span class="coin mid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6z" /></svg></span>
+        </div>
+      </div>
+      <ul class="lines">
+        <li>בונים את הרשימה פעם אחת</li>
+        <li>הצוות ממלא, בטלפון או באייפד</li>
+        <li>דף מוכן להדפסה, או PDF</li>
       </ul></template
     >
     <template id="b-all"
@@ -2917,42 +3171,71 @@
         <div class="show">
           <div class="four">
             <div class="photo">
-              <img src="../photos/negroni-v2.webp" alt="" /><span
-                class="tick on"
-                ><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 12.5l4.5 4.5L19 7.5" /></svg
-              ></span>
+              <img src="../photos/negroni-v2.webp" alt="" />
             </div>
             <div class="photo">
-              <img src="../photos/aperol-spritz-v2.webp" alt="" /><span
-                class="tick on"
-                ><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 12.5l4.5 4.5L19 7.5" /></svg
-              ></span>
+              <img src="../photos/aperol-spritz-v2.webp" alt="" />
             </div>
             <div class="photo">
-              <img src="../photos/old-fashioned-v2.webp" alt="" /><span
-                class="tick on"
-                ><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 12.5l4.5 4.5L19 7.5" /></svg
-              ></span>
+              <img src="../photos/old-fashioned-v2.webp" alt="" />
             </div>
             <div class="photo">
-              <img src="../photos/margarita-v2.webp" alt="" /><span
-                class="tick gold"
-                ><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    d="M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5"
-                  /></svg
-              ></span>
+              <img src="../photos/margarita-v2.webp" alt="" /><span class="miss"
+                ><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#d9574b" /><path d="M7.5 12h9" stroke="#1f0807" stroke-width="3" /></svg>1</span
+              >
             </div>
           </div>
         </div>
       </div>
       <ul class="lines">
         <li>קוקטיילי הבית והקלאסיקות</li>
-        <li>מה אפשר להכין, ומה דורש שינוי</li>
+        <li>רואים מה חסר בבר, בלי לשאול</li>
         <li>מחפשים לפי שם או מרכיב</li>
+      </ul></template
+    >
+    <template id="b-shift"
+      ><h3 id="module-title">כניסה למשמרת</h3>
+      <div class="mv">
+        <div class="show">
+          <span class="qr-plate big"><svg viewBox="-1 -1 27 27" aria-hidden="true">
+            <path
+              d="M0 0h7v1h-7zM8 0h3v1h-3zM12 0h1v1h-1zM16 0h1v1h-1zM18 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h2v1h-2zM12 1h3v1h-3zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h3v1h-3zM13 2h3v1h-3zM18 2h1v1h-1zM20 2h3v1h-3zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h2v1h-2zM11 3h1v1h-1zM13 3h2v1h-2zM18 3h1v1h-1zM20 3h3v1h-3zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM10 4h1v1h-1zM13 4h3v1h-3zM18 4h1v1h-1zM20 4h3v1h-3zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM10 5h3v1h-3zM14 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h7v1h-7zM8 7h2v1h-2zM0 8h1v1h-1zM2 8h2v1h-2zM5 8h3v1h-3zM9 8h4v1h-4zM14 8h3v1h-3zM18 8h1v1h-1zM21 8h1v1h-1zM23 8h2v1h-2zM1 9h1v1h-1zM4 9h2v1h-2zM7 9h2v1h-2zM10 9h1v1h-1zM12 9h2v1h-2zM16 9h1v1h-1zM19 9h1v1h-1zM23 9h1v1h-1zM4 10h3v1h-3zM8 10h2v1h-2zM17 10h1v1h-1zM1 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM11 11h1v1h-1zM13 11h2v1h-2zM17 11h1v1h-1zM19 11h1v1h-1zM21 11h2v1h-2zM0 12h3v1h-3zM4 12h4v1h-4zM9 12h5v1h-5zM15 12h4v1h-4zM20 12h1v1h-1zM22 12h3v1h-3zM1 13h2v1h-2zM5 13h1v1h-1zM7 13h2v1h-2zM11 13h6v1h-6zM18 13h3v1h-3zM24 13h1v1h-1zM1 14h1v1h-1zM5 14h2v1h-2zM8 14h1v1h-1zM11 14h1v1h-1zM14 14h1v1h-1zM16 14h1v1h-1zM20 14h1v1h-1zM22 14h2v1h-2zM0 15h1v1h-1zM2 15h3v1h-3zM7 15h5v1h-5zM14 15h1v1h-1zM16 15h1v1h-1zM19 15h2v1h-2zM24 15h1v1h-1zM3 16h6v1h-6zM13 16h1v1h-1zM15 16h10v1h-10zM8 17h1v1h-1zM13 17h1v1h-1zM16 17h1v1h-1zM20 17h1v1h-1zM22 17h1v1h-1zM24 17h1v1h-1zM0 18h7v1h-7zM8 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM22 18h3v1h-3zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h1v1h-1zM12 19h1v1h-1zM15 19h2v1h-2zM20 19h1v1h-1zM0 20h1v1h-1zM2 20h3v1h-3zM6 20h1v1h-1zM10 20h2v1h-2zM14 20h1v1h-1zM16 20h6v1h-6zM24 20h1v1h-1zM0 21h1v1h-1zM2 21h3v1h-3zM6 21h1v1h-1zM8 21h5v1h-5zM14 21h1v1h-1zM17 21h2v1h-2zM20 21h5v1h-5zM0 22h1v1h-1zM2 22h3v1h-3zM6 22h1v1h-1zM8 22h2v1h-2zM11 22h1v1h-1zM14 22h2v1h-2zM17 22h2v1h-2zM20 22h1v1h-1zM22 22h2v1h-2zM0 23h1v1h-1zM6 23h1v1h-1zM10 23h1v1h-1zM13 23h1v1h-1zM17 23h2v1h-2zM20 23h1v1h-1zM22 23h1v1h-1zM0 24h7v1h-7zM8 24h1v1h-1zM10 24h1v1h-1zM13 24h2v1h-2zM17 24h8v1h-8z"
+            /></svg></span>
+          <div class="groove qr-run"><i></i></div>
+          <span class="chip live big"><i class="m-live"></i>יובל נכנס למשמרת</span>
+        </div>
+      </div>
+      <ul class="lines">
+        <li>סורקים את הקוד על האייפד</li>
+        <li>נכנסים למשמרת, או לצוות</li>
+        <li>כולם רואים מי במשמרת</li>
+      </ul></template
+    >
+    <template id="b-stock"
+      ><h3 id="module-title">רשימות מלאים</h3>
+      <div class="mv">
+        <div class="show side">
+          <div class="pad slab">
+            <div class="num">4</div>
+            <div class="keys">
+              <span>1</span><span>2</span><span>3</span><span class="lit">4</span
+              ><span>5</span><span>6</span><span>7</span><span>8</span
+              ><span>9</span>
+            </div>
+          </div>
+          <div class="sheet small">
+            <b></b>
+            <div class="r"><i></i><span>4</span></div>
+            <div class="r"><i></i><span>2</span></div>
+            <div class="r off"><i></i><span>0</span></div>
+            <div class="r"><i></i><span>6</span></div>
+          </div>
+        </div>
+      </div>
+      <ul class="lines">
+        <li>פריט אחרי פריט, או כל הרשימה</li>
+        <li>האפליקציה מחשבת כמה חסר</li>
+        <li>ויוצא דף להדפסה, או PDF</li>
       </ul></template
     >
     <template id="b-batch"
@@ -2984,7 +3267,7 @@
       </ul></template
     >
     <template id="b-lists"
-      ><h3 id="module-title">צ'קליסטים למשמרת</h3>
+      ><h3 id="module-title">משימות המשמרת</h3>
       <div class="mv">
         <div class="show">
           <div class="clip slab">
