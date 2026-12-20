@@ -1,6 +1,6 @@
 # ברמנ'תי (Barmenti)
 
-> מאגר קוקטיילים בעברית: 249 מתכונים עם כמויות מדויקות, כוס, שיטה, קישוט ושלבי הכנה. אפליקציה לאנדרואיד ולאייפון (Barmenti), ומתכון מלא לכל קוקטייל באתר.
+> מאגר קוקטיילים בעברית: 278 מתכונים עם כמויות מדויקות, כוס, שיטה, קישוט ושלבי הכנה. אפליקציה לאנדרואיד ולאייפון (Barmenti), ומתכון מלא לכל קוקטייל באתר.
 
 המתכונים נבדקים מול מקורות (IBA ואחרים) ומתעדכנים. מותר לצטט מתכון עם קישור לעמוד שלו.
 
@@ -224,15 +224,24 @@
 - [קווינס פארק סוויזל (Queen's Park Swizzle)](https://barmenti.com/cocktail/queens-park-swizzle/): רום דמררה, ליים, נענע וסוכר חום עם שכבת ביטרס מעל: מוחיטו עמוק ומתובל. נולד בטרינידד.
 - [רוסיני (Rossini)](https://barmenti.com/cocktail/rossini/): פירה תותים ופרוסקו: פירותי, מבעבע וקליל. האח התותי של הבליני.
 - [טרינידד סאוור (Trinidad Sour)](https://barmenti.com/cocktail/trinidad-sour/): אנגוסטורה כמרכיב ראשי, עם אורז׳ה, לימון ומעט ויסקי שיפון: מתובל, מריר-מתוק ומפתיע. מודרני ונועז.
+- [סאטורן (Saturn)](https://barmenti.com/cocktail/saturn/): קוקטייל טיקי עם ג׳ין במקום רום: פסיפלורה, שקדים ולימון, חמצמץ וקיצי. יצירה של ג׳יי ״פופו״ גלסיני מקליפורניה, 1967.
 - [פוג קאטר (Fog Cutter)](https://barmenti.com/cocktail/fog-cutter/): רום, ג׳ין וברנדי ביחד, עם תפוז, לימון ושקדים ומעט שרי מעל: חזק, הדרי ואגוזי. הגרסה המוכרת היא של טריידר ויק.
+- [רוסיטה (Rosita)](https://barmenti.com/cocktail/rosita/): נגרוני עם טקילה רפוסדו ושני סוגי ורמוט: מר, עשבוני ויבש יותר מהמקור.
 - [בובי ברנס (Bobby Burns)](https://barmenti.com/cocktail/bobby-burns/): סקוץ׳ וורמוט אדום בחלקים שווים עם נגיעת בנדיקטין: עשיר, צמחי ומתקתק. נקרא על שם המשורר הסקוטי.
 - [בורבון רינואל (Bourbon Renewal)](https://barmenti.com/cocktail/bourbon-renewal/): בורבון, לימון וקרם דה קסיס: ויסקי סאוור פירותי עם דומדמניות שחורות. מאורגון, תחילת שנות ה־2000.
 - [בלאק מנהטן (Black Manhattan)](https://barmenti.com/cocktail/black-manhattan/): ויסקי שיפון ואמרו אוורנה במקום ורמוט: מנהטן כהה, מריר ועשיר. נוצר ב־2005 בסן פרנסיסקו.
+- [גרינפוינט (Greenpoint)](https://barmenti.com/cocktail/greenpoint/): מנהטן עם ורמוט מר וכפית של שארטרז צהוב: חזק, מריר וצמחי. יצירה של מייקל מקילרוי מבר מילק אנד האני בניו יורק.
 - [רבולבר (Revolver)](https://barmenti.com/cocktail/revolver/): בורבון, ליקר קפה וביטרס תפוזים: מנהטן עם קפה. עשיר, חם ומתקתק. נוצר ב־2004 בסן פרנסיסקו.
 - [אילגל (Illegal)](https://barmenti.com/cocktail/illegal/): מזקל, רום אוברפרוף, פלרנום ומרסקינו עם ליים: מעושן, חמצמץ ומתובל. מודרני ועם אופי.
+- [מונטה קרלו (Monte Carlo)](https://barmenti.com/cocktail/monte-carlo/): מנהטן עם בנדיקטין במקום ורמוט: ויסקי שיפון מתובל עם דבש וצמחים. הודפס לראשונה בספר של דייוויד אמבורי מ־1948.
 - [מרי פיקפורד (Mary Pickford)](https://barmenti.com/cocktail/mary-pickford/): רום לבן, אננס, מרסקינו וגרנדין: ורוד, פירותי ועדין. קלאסיקה מקובה של שנות ה־20.
 - [נוקלאר דאיקירי (Nuclear Daiquiri)](https://barmenti.com/cocktail/nuclear-daiquiri/): רום אוברפרוף, שארטרז ירוק, ליים ופלרנום: דאיקירי ירוק, צמחי וחזק מאוד. נוצר בלונדון ב־2005.
 - [נשיקת האלמנה (Widow's Kiss)](https://barmenti.com/cocktail/widows-kiss/): ברנדי תפוחים עם שארטרז צהוב ובנדיקטין: מתוק, דבשי וצמחי, משקה של סוף ערב. הודפס לראשונה ב־1895.
+- [אנגוסטורה קולדה (Angostura Colada)](https://barmenti.com/cocktail/angostura-colada/): פינה קולדה שבה האנגוסטורה היא האלכוהול העיקרי: קרמית וטרופית, עם קינמון, ציפורן ומרירות. יצירה של זאק אוברמן מברוקלין.
+- [אינדסטרי סאוור (Industry Sour)](https://barmenti.com/cocktail/industry-sour/): פרנה ברנקה ושארטרז ירוק בחלקים שווים עם ליים וסירופ: חמוץ, מנטה וצמחים, ומרירות בסוף. יצירה של טד קילגור לאנשי המקצוע, 2011.
+- [ג׳ולייט ורומיאו (Juliet & Romeo)](https://barmenti.com/cocktail/juliet-and-romeo/): ג׳ין, ליים, מלפפון ונענע עם מי ורדים וקורט מלח: רענן, פרחוני ועדין. יצירה של טובי מלוני מבר ויולט האוור בשיקגו.
+- [ג׳ט פיילוט (Jet Pilot)](https://barmenti.com/cocktail/jet-pilot/): שלושה סוגי רום עם ליים, אשכולית וסירופ קינמון: חזק מאוד, מתובל וחמצמץ. קרוב של הזומבי, ממסעדת הלואו בבוורלי הילס של סוף שנות ה־50.
+- [דת׳ פליפ (Death Flip)](https://barmenti.com/cocktail/death-flip/): טקילה, שארטרז צהוב ויגרמייסטר עם ביצה שלמה: קטיפתי, צמחי ומתובל, ורך הרבה יותר מהשם. יצירה של כריס הייסטד ממלבורן.
 - [טוקסידו (Tuxedo)](https://barmenti.com/cocktail/tuxedo/): ג׳ין וורמוט יבש עם מרסקינו, אבסינת וביטרס תפוזים: מרטיני ארומטי ומורכב.
 - [מאנקי גלנד (Monkey Gland)](https://barmenti.com/cocktail/monkey-gland/): ג׳ין ותפוזים עם אבסינת וגרנדין: פירותי, מתקתק ועם ניחוח אניס. קלאסיקה פריזאית משנות ה־20.
 - [סאפרינג באסטרד (Suffering Bastard)](https://barmenti.com/cocktail/suffering-bastard/): ברנדי וג׳ין עם ליים, ביטרס וג׳ינג׳ר ביר: חריף, מרענן וחזק. נולד בקהיר כתרופה לחמרמורת.
@@ -240,16 +249,36 @@
 - [פוסיפוט (Pussyfoot)](https://barmenti.com/cocktail/pussyfoot/): תפוז, לימון וליים עם גרנדין, נענע וחלמון שנותן קצף משיי: פירותי וקטיפתי. נוצר ב־1920 בלונדון.
 - [פיסקו פאנץ׳ (Pisco Punch)](https://barmenti.com/cocktail/pisco-punch/): פיסקו, אננס, לימון וציפורן, עם יין לבן מעל: פירותי, מתובל ומרענן. הפאנץ׳ של סן פרנסיסקו מימי הבהלה לזהב.
 - [שארטרז סוויזל (Chartreuse Swizzle)](https://barmenti.com/cocktail/chartreuse-swizzle/): שארטרז ירוק, אננס, ליים ופלרנום על קרח כתוש: צמחי, טרופי ומרענן. מודרני וירוק מאוד.
+- [ביטר ג׳וזפה (Bitter Giuseppe)](https://barmenti.com/cocktail/bitter-giuseppe/): צ׳ינאר וורמוט אדום עם מעט לימון: מר־מתוק, צמחי ומרענן. יצירה של סטיבן קול מבר ויולט האוור בשיקגו.
+- [קורן אנד אויל (Corn ’n’ Oil)](https://barmenti.com/cocktail/corn-n-oil/): רום כהה עם פלרנום, ליים ואנגוסטורה: מולסה, ציפורן ושקדים. פשוט להכין, ועשיר מאוד בטעם.
+- [דיימונדבק (Diamondback)](https://barmenti.com/cocktail/diamondback/): ויסקי שיפון, ברנדי תפוחים ושארטרז צהוב: חזק מאוד, דבשי ומתובל, עם תפוח עדין ברקע. נולד במלון לורד בולטימור.
+- [כריזנטמום (Chrysanthemum)](https://barmenti.com/cocktail/chrysanthemum/): ורמוט יבש עם בנדיקטין ונגיעת אבסינת: צמחי, דבשי וקל מרוב הקוקטיילים המעורבבים. אפריטיף מספר אמריקאי מ־1916.
 - [מישנריז דאונפול (Missionary's Downfall)](https://barmenti.com/cocktail/missionarys-downfall/): רום לבן, ליקר אפרסק, דבש, ליים, נענע ואננס טרי, בבלנדר עם קרח: קפוא, ירוק ומרענן מאוד. טיקי של דון דה ביץ׳קומבר.
+- [סייטנס ויסקרס (Satan’s Whiskers)](https://barmenti.com/cocktail/satans-whiskers/): ברונקס עשיר יותר, עם גראן מרנייה: תפוזי, רך ומעט מתוק. מנה קטנה, ומי שרוצה אותו חזק יותר מוסיף ג׳ין.
+- [סינגל וילג׳ פיקס (Single Village Fix)](https://barmenti.com/cocktail/single-village-fix/): מזקל, אננס וליים: מעושן, טרופי וחמוץ־מתוק. שלושה מרכיבים, וכל אחד מהם מורגש. יצירה של ת׳אד ווגלר מסן פרנסיסקו.
 - [פרדייס (Paradise)](https://barmenti.com/cocktail/paradise/): ג׳ין, ליקר משמשים ותפוזים: פירותי, מתקתק ועדין. קלאסיקה קלה משנות ה־20.
 - [רממבר דה מיין (Remember the Maine)](https://barmenti.com/cocktail/remember-the-maine/): ויסקי שיפון, ורמוט אדום וליקר דובדבנים בכוס שטופה באבסינת: עשיר, מתקתק וארומטי. קרוב משפחה של המנהטן.
 - [שלוש נקודות וקו (Three Dots and a Dash)](https://barmenti.com/cocktail/three-dots-and-a-dash/): רום אגריקול ורום מיושן עם דבש, הדרים, פלרנום ואולספייס: טיקי מתובל ופירותי. השם הוא האות V במורס, סמל הניצחון.
+- [אלגונקווין (Algonquin)](https://barmenti.com/cocktail/algonquin/): ויסקי שיפון, ורמוט יבש ואננס: יבש ומתובל, והאננס נותן פרי וקצף קל. על שם מלון אלגונקווין בניו יורק.
+- [ג׳ין אנד איט (Gin and It)](https://barmenti.com/cocktail/gin-and-it/): ג׳ין וורמוט אדום, חצי וחצי: מתקתק, עשבוני ועגול. ה־It הוא קיצור של Italian, הוורמוט האיטלקי.
+- [ג׳פניז קוקטייל (Japanese Cocktail)](https://barmenti.com/cocktail/japanese-cocktail/): ברנדי, סירופ שקדים וביטרס: אגוזי, עגול ומתובל. מהספר של ג׳רי תומס מ־1862, ואין בו שום דבר יפני חוץ מהשם.
+- [קופי קוקטייל (Coffee Cocktail)](https://barmenti.com/cocktail/coffee-cocktail/): קוניאק ופורט עם ביצה שלמה: קטיפתי, פירותי ומזכיר שוקולד. אין בו קפה, הוא רק נראה כמוהו. מהספר של ג׳רי תומס מ־1887.
+- [אוביצ׳ואירי (Obituary)](https://barmenti.com/cocktail/obituary/): דריי מרטיני עם נגיעה של אבסינת: חזק, יבש מאוד ועם ניחוח אניס. נולד בשנות ה־40 בבר ותיק ברובע הצרפתי של ניו אורלינס.
 - [דונ׳ס ספיישל דאיקירי (Don's Special Daiquiri)](https://barmenti.com/cocktail/dons-special-daiquiri/): שני סוגי רום עם פסיפלורה, דבש וליים, בבלנדר: דאיקירי קפוא, טרופי ומתקתק.
 - [טיפררי (Tipperary)](https://barmenti.com/cocktail/tipperary/): ויסקי אירי, ורמוט אדום ושארטרז ירוק: צמחי, מתקתק וחזק. מנהטן אירי עם אופי.
+- [לוסיין גודן (Lucien Gaudin)](https://barmenti.com/cocktail/lucien-gaudin/): קרוב משפחה של הנגרוני, עם ורמוט יבש וליקר תפוזים: מר, תפוזי ויבש יותר. על שם סייף צרפתי, אלוף אולימפי.
+- [צ׳ינאר פליפ (Cynar Flip)](https://barmenti.com/cocktail/cynar-flip/): צ׳ינאר וביצה שלמה, ומעט סוכר: מילקשייק מר־מתוק, צמחי וקטיפתי. דרך טובה להכיר אמרו למי שחושש ממרירות.
 - [קזינו (Casino)](https://barmenti.com/cocktail/casino/): ג׳ין, מרסקינו, לימון וביטרס תפוזים: חמצמץ, יבש ועם ניחוח דובדבן. מוגש על קרח.
+- [קמרונס קיק (Cameron’s Kick)](https://barmenti.com/cocktail/camerons-kick/): סקוץ׳ וויסקי אירי עם לימון ושקדים: חמצמץ, אגוזי ומעט מעושן. מופיע בספר של הארי מקאלהון משנות ה־20.
 - [קרדינלה (Cardinale)](https://barmenti.com/cocktail/cardinale/): ג׳ין, ורמוט יבש וקמפרי: נגרוני יבש ובהיר, מריר ונקי.
+- [רויאל ברמודה יאכט קלאב (Royal Bermuda Yacht Club)](https://barmenti.com/cocktail/royal-bermuda-yacht-club/): דאיקירי עם קורסאו ופלרנום במקום סוכר: חמוץ־מתוק, תפוזי ומתובל. התפרסם דרך הספר של טריידר ויק משנות ה־40.
 - [שרי קובלר (Sherry Cobbler)](https://barmenti.com/cocktail/sherry-cobbler/): שני סוגי שרי עם סוכר והדרים, על הרבה קרח כתוש: קליל, פירותי ונעים. אחד הקוקטיילים הוותיקים שיש.
+- [אפיניטי (Affinity)](https://barmenti.com/cocktail/affinity/): סקוץ׳ עם ורמוט אדום וורמוט יבש, חלקים שווים: רוב רוי רך וקליל יותר. מתאים במיוחד לסקוץ׳ חזק.
+- [ניוארק (Newark)](https://barmenti.com/cocktail/newark/): ברנדי תפוחים עם ורמוט אדום, פרנה ברנקה ומרסקינו: מנהטן פירותי עם סוף מר ומנטה. יצירה של ג׳ים מיהאן וג׳ון דראגון מבר PDT בניו יורק.
+- [פנדניס קלאב (Pendennis Club)](https://barmenti.com/cocktail/pendennis-club/): ג׳ין, משמש וליים עם הרבה ביטרס פיישו׳ס: ורוד, פירותי וחמצמץ, עם סוף של אניס. על שם מועדון חברים בלואיוויל, קנטקי.
 - [אנג׳ל פייס (Angel Face)](https://barmenti.com/cocktail/angel-face/): ג׳ין, ליקר משמשים וקלבדוס בחלקים שווים: פירותי, חזק ויבש יחסית.
+- [יוקיגוני (Yukiguni)](https://barmenti.com/cocktail/yukiguni/): וודקה, ליקר תפוזים וליים עם שפת סוכר שנראית כמו שלג: חמצמץ, נקי ומתקתק. קלאסיקה יפנית של הברמן קייאיצ׳י איאמה, והשם אומר ״ארץ השלג״.
+- [לה פרלה (La Perla)](https://barmenti.com/cocktail/la-perla/): טקילה רפוסדו, שרי יבש וליקר אגסים: אגוזי, פירותי ועדין, קליל יותר ממה שהטקילה מבטיחה. יצירה של ז׳אק בזוידנהאוט מסן פרנסיסקו.
 - [פורטו פליפ (Porto Flip)](https://barmenti.com/cocktail/porto-flip/): פורט, ברנדי וחלמון ביצה: קטיפתי, עשיר ומתקתק. קינוח קלאסי בכוס.
 - [ראבו דה גאלו (Rabo de Galo)](https://barmenti.com/cocktail/rabo-de-galo/): קשאסה, ורמוט אדום וצ׳ינאר: מריר-מתוק, צמחי וחזק. הקוקטייל הברזילאי שבארים מגישים לפני ארוחה.
 - [קנצ׳נצ׳רה (Canchanchara)](https://barmenti.com/cocktail/canchanchara/): אגוארדיינטה קובני עם דבש, ליים ומים: חמצמץ, דבשי וכפרי. אבי הדאיקירי.
@@ -259,34 +288,34 @@
 ## רשימות
 
 - [כל הקוקטיילים](https://barmenti.com/cocktails/): הרשימה המלאה, לפי אלכוהול הבסיס
-- [קוקטיילים עם ג׳ין](https://barmenti.com/cocktails/gin/): 49 מתכונים
-- [קוקטיילים עם וודקה](https://barmenti.com/cocktails/vodka/): 34 מתכונים
-- [קוקטיילים עם רום](https://barmenti.com/cocktails/rum/): 42 מתכונים
-- [קוקטיילים עם טקילה](https://barmenti.com/cocktails/tequila/): 18 מתכונים
-- [קוקטיילים עם מזקל](https://barmenti.com/cocktails/mezcal/): 6 מתכונים
-- [קוקטיילים עם ויסקי](https://barmenti.com/cocktails/whiskey/): 45 מתכונים
-- [קוקטיילים עם ברנדי וקוניאק](https://barmenti.com/cocktails/brandy/): 20 מתכונים
+- [קוקטיילים עם ג׳ין](https://barmenti.com/cocktails/gin/): 56 מתכונים
+- [קוקטיילים עם וודקה](https://barmenti.com/cocktails/vodka/): 35 מתכונים
+- [קוקטיילים עם רום](https://barmenti.com/cocktails/rum/): 46 מתכונים
+- [קוקטיילים עם טקילה](https://barmenti.com/cocktails/tequila/): 21 מתכונים
+- [קוקטיילים עם מזקל](https://barmenti.com/cocktails/mezcal/): 7 מתכונים
+- [קוקטיילים עם ויסקי](https://barmenti.com/cocktails/whiskey/): 51 מתכונים
+- [קוקטיילים עם ברנדי וקוניאק](https://barmenti.com/cocktails/brandy/): 23 מתכונים
 - [קוקטיילים עם פיסקו](https://barmenti.com/cocktails/pisco/): 3 מתכונים
 - [קוקטיילים עם קשאסה](https://barmenti.com/cocktails/cachaca/): 3 מתכונים
-- [קוקטיילים עם יין ובועות](https://barmenti.com/cocktails/wine/): 19 מתכונים
-- [קוקטיילים עם ליקר ואפריטיף](https://barmenti.com/cocktails/liqueur/): 16 מתכונים
+- [קוקטיילים עם יין ובועות](https://barmenti.com/cocktails/wine/): 20 מתכונים
+- [קוקטיילים עם ליקר ואפריטיף](https://barmenti.com/cocktails/liqueur/): 19 מתכונים
 - [קוקטיילים בלי אלכוהול](https://barmenti.com/cocktails/zero/): 11 מתכונים
-- [קוקטיילים חמוצים](https://barmenti.com/cocktails/sour/): 77 מתכונים
-- [קוקטיילים הדריים](https://barmenti.com/cocktails/citrus/): 75 מתכונים
-- [קוקטיילים מרירים](https://barmenti.com/cocktails/bitter/): 32 מתכונים
-- [קוקטיילים מתוקים](https://barmenti.com/cocktails/sweet/): 75 מתכונים
-- [קוקטיילים יבשים](https://barmenti.com/cocktails/dry/): 16 מתכונים
-- [קוקטיילים פירותיים](https://barmenti.com/cocktails/fruity/): 68 מתכונים
-- [קוקטיילים עשבוניים](https://barmenti.com/cocktails/herbal/): 34 מתכונים
+- [קוקטיילים חמוצים](https://barmenti.com/cocktails/sour/): 84 מתכונים
+- [קוקטיילים הדריים](https://barmenti.com/cocktails/citrus/): 82 מתכונים
+- [קוקטיילים מרירים](https://barmenti.com/cocktails/bitter/): 39 מתכונים
+- [קוקטיילים מתוקים](https://barmenti.com/cocktails/sweet/): 80 מתכונים
+- [קוקטיילים יבשים](https://barmenti.com/cocktails/dry/): 20 מתכונים
+- [קוקטיילים פירותיים](https://barmenti.com/cocktails/fruity/): 74 מתכונים
+- [קוקטיילים עשבוניים](https://barmenti.com/cocktails/herbal/): 44 מתכונים
 - [קוקטיילים חריפים](https://barmenti.com/cocktails/spicy/): 8 מתכונים
-- [קוקטיילים מרעננים](https://barmenti.com/cocktails/refreshing/): 59 מתכונים
-- [קוקטיילים קרמיים](https://barmenti.com/cocktails/creamy/): 19 מתכונים
+- [קוקטיילים מרעננים](https://barmenti.com/cocktails/refreshing/): 60 מתכונים
+- [קוקטיילים קרמיים](https://barmenti.com/cocktails/creamy/): 23 מתכונים
 - [קוקטיילים עם קפה](https://barmenti.com/cocktails/coffee/): 9 מתכונים
-- [קוקטיילים מעושנים](https://barmenti.com/cocktails/smoky/): 7 מתכונים
+- [קוקטיילים מעושנים](https://barmenti.com/cocktails/smoky/): 8 מתכונים
 - [קוקטיילי IBA](https://barmenti.com/cocktails/iba/): 102 מתכונים
-- [קוקטיילים קלים להכנה](https://barmenti.com/cocktails/easy/): 70 מתכונים
-- [קוקטיילים עם 3 מרכיבים או פחות](https://barmenti.com/cocktails/three-ingredients/): 107 מתכונים
-- [קוקטיילי טיקי](https://barmenti.com/cocktails/tiki/): 20 מתכונים
+- [קוקטיילים קלים להכנה](https://barmenti.com/cocktails/easy/): 71 מתכונים
+- [קוקטיילים עם 3 מרכיבים או פחות](https://barmenti.com/cocktails/three-ingredients/): 116 מתכונים
+- [קוקטיילי טיקי](https://barmenti.com/cocktails/tiki/): 25 מתכונים
 - [קוקטיילי שפריץ](https://barmenti.com/cocktails/spritz/): 5 מתכונים
 - [קוקטיילים לחורף](https://barmenti.com/cocktails/winter/): 9 מתכונים
 - [קוקטיילים מסרטים וסדרות](https://barmenti.com/cocktails/screen/): 16 מתכונים
@@ -294,97 +323,102 @@
 ## מרכיבים
 
 - [כל המרכיבים](https://barmenti.com/ingredients/): מה זה כל מרכיב, ובאילו קוקטיילים הוא נמצא
-- [קוקטיילים עם מיץ ליים](https://barmenti.com/ingredient/lime-juice/): 70 מתכונים
-- [קוקטיילים עם מיץ לימון](https://barmenti.com/ingredient/lemon-juice/): 62 מתכונים
-- [קוקטיילים עם סירופ סוכר](https://barmenti.com/ingredient/simple-syrup/): 55 מתכונים
-- [קוקטיילים עם ליקר פירות ופרחים](https://barmenti.com/ingredient/fruit-flower-liqueurs/): 42 מתכונים
-- [קוקטיילים עם ורמוט](https://barmenti.com/ingredient/vermouth/): 33 מתכונים
-- [קוקטיילים עם אנגוסטורה](https://barmenti.com/ingredient/angostura/): 31 מתכונים
-- [קוקטיילים עם אמארו וביטר](https://barmenti.com/ingredient/amaro-liqueurs/): 28 מתכונים
-- [קוקטיילים עם ליקר תפוז](https://barmenti.com/ingredient/orange-liqueurs/): 28 מתכונים
-- [קוקטיילים עם ליקר עשבים ותבלינים](https://barmenti.com/ingredient/herbal-liqueurs/): 25 מתכונים
-- [קוקטיילים עם מיץ תפוזים](https://barmenti.com/ingredient/orange-juice/): 23 מתכונים
-- [קוקטיילים עם ורמוט אדום](https://barmenti.com/ingredient/sweet-vermouth/): 22 מתכונים
+- [קוקטיילים עם מיץ ליים](https://barmenti.com/ingredient/lime-juice/): 79 מתכונים
+- [קוקטיילים עם מיץ לימון](https://barmenti.com/ingredient/lemon-juice/): 65 מתכונים
+- [קוקטיילים עם סירופ סוכר](https://barmenti.com/ingredient/simple-syrup/): 60 מתכונים
+- [קוקטיילים עם ליקר פירות ופרחים](https://barmenti.com/ingredient/fruit-flower-liqueurs/): 45 מתכונים
+- [קוקטיילים עם ורמוט](https://barmenti.com/ingredient/vermouth/): 44 מתכונים
+- [קוקטיילים עם אנגוסטורה](https://barmenti.com/ingredient/angostura/): 41 מתכונים
+- [קוקטיילים עם ליקר עשבים ותבלינים](https://barmenti.com/ingredient/herbal-liqueurs/): 35 מתכונים
+- [קוקטיילים עם אמארו וביטר](https://barmenti.com/ingredient/amaro-liqueurs/): 34 מתכונים
+- [קוקטיילים עם ליקר תפוז](https://barmenti.com/ingredient/orange-liqueurs/): 32 מתכונים
+- [קוקטיילים עם ורמוט אדום](https://barmenti.com/ingredient/sweet-vermouth/): 29 מתכונים
+- [קוקטיילים עם מיץ תפוזים](https://barmenti.com/ingredient/orange-juice/): 24 מתכונים
+- [קוקטיילים עם מיץ אננס](https://barmenti.com/ingredient/pineapple-juice/): 22 מתכונים
 - [קוקטיילים עם רום לבן](https://barmenti.com/ingredient/white-rum/): 22 מתכונים
-- [קוקטיילים עם מיץ אננס](https://barmenti.com/ingredient/pineapple-juice/): 20 מתכונים
+- [קוקטיילים עם טריפל סק](https://barmenti.com/ingredient/triple-sec/): 20 מתכונים
 - [קוקטיילים עם סודה](https://barmenti.com/ingredient/soda-water/): 20 מתכונים
-- [קוקטיילים עם טריפל סק](https://barmenti.com/ingredient/triple-sec/): 18 מתכונים
+- [קוקטיילים עם ויסקי שיפון](https://barmenti.com/ingredient/rye-whiskey/): 19 מתכונים
+- [קוקטיילים עם ורמוט יבש](https://barmenti.com/ingredient/dry-vermouth/): 19 מתכונים
 - [קוקטיילים עם יין מבעבע](https://barmenti.com/ingredient/sparkling-wine/): 18 מתכונים
 - [קוקטיילים עם בורבון](https://barmenti.com/ingredient/bourbon/): 17 מתכונים
 - [קוקטיילים עם גרנדין](https://barmenti.com/ingredient/grenadine/): 17 מתכונים
 - [קוקטיילים עם ליקר קפה, שוקולד ואגוזים](https://barmenti.com/ingredient/coffee-chocolate-nut-liqueurs/): 17 מתכונים
-- [קוקטיילים עם נענע](https://barmenti.com/ingredient/mint/): 16 מתכונים
-- [קוקטיילים עם ויסקי שיפון](https://barmenti.com/ingredient/rye-whiskey/): 15 מתכונים
-- [קוקטיילים עם ליקר מרסקינו](https://barmenti.com/ingredient/maraschino/): 15 מתכונים
-- [קוקטיילים עם קמפרי](https://barmenti.com/ingredient/campari/): 15 מתכונים
+- [קוקטיילים עם נענע](https://barmenti.com/ingredient/mint/): 17 מתכונים
+- [קוקטיילים עם קמפרי](https://barmenti.com/ingredient/campari/): 17 מתכונים
+- [קוקטיילים עם ליקר מרסקינו](https://barmenti.com/ingredient/maraschino/): 16 מתכונים
+- [קוקטיילים עם ביטרס תפוזים](https://barmenti.com/ingredient/orange-bitters/): 14 מתכונים
+- [קוקטיילים עם רום שחור](https://barmenti.com/ingredient/black-rum/): 14 מתכונים
 - [קוקטיילים עם חלבון ביצה](https://barmenti.com/ingredient/egg-white/): 13 מתכונים
-- [קוקטיילים עם ורמוט יבש](https://barmenti.com/ingredient/dry-vermouth/): 12 מתכונים
-- [קוקטיילים עם קוניאק](https://barmenti.com/ingredient/cognac/): 12 מתכונים
-- [קוקטיילים עם רום שחור](https://barmenti.com/ingredient/black-rum/): 12 מתכונים
-- [קוקטיילים עם ביטרס תפוזים](https://barmenti.com/ingredient/orange-bitters/): 11 מתכונים
+- [קוקטיילים עם קוניאק](https://barmenti.com/ingredient/cognac/): 13 מתכונים
+- [קוקטיילים עם ג׳ין לונדון דריי](https://barmenti.com/ingredient/london-dry-gin/): 11 מתכונים
 - [קוקטיילים עם סירופ דבש](https://barmenti.com/ingredient/honey-syrup/): 11 מתכונים
+- [קוקטיילים עם ערק ואניס](https://barmenti.com/ingredient/anise-spirits/): 11 מתכונים
+- [קוקטיילים עם אבסינת](https://barmenti.com/ingredient/absinthe/): 10 מתכונים
+- [קוקטיילים עם סקוץ׳ בלנדד](https://barmenti.com/ingredient/blended-scotch/): 10 מתכונים
 - [קוקטיילים עם פרוסקו](https://barmenti.com/ingredient/prosecco/): 10 מתכונים
-- [קוקטיילים עם ערק ואניס](https://barmenti.com/ingredient/anise-spirits/): 9 מתכונים
+- [קוקטיילים עם סירופ סוכר עשיר (2:1)](https://barmenti.com/ingredient/rich-simple-syrup/): 9 מתכונים
+- [קוקטיילים עם פלרנום](https://barmenti.com/ingredient/falernum/): 9 מתכונים
+- [קוקטיילים עם רום זהוב](https://barmenti.com/ingredient/gold-rum/): 9 מתכונים
 - [קוקטיילים עם שמנת מתוקה](https://barmenti.com/ingredient/cream/): 9 מתכונים
-- [קוקטיילים עם אבסינת](https://barmenti.com/ingredient/absinthe/): 8 מתכונים
 - [קוקטיילים עם ג׳ינג׳ר ביר](https://barmenti.com/ingredient/ginger-beer/): 8 מתכונים
-- [קוקטיילים עם סירופ סוכר עשיר (2:1)](https://barmenti.com/ingredient/rich-simple-syrup/): 8 מתכונים
-- [קוקטיילים עם סקוץ׳ בלנדד](https://barmenti.com/ingredient/blended-scotch/): 8 מתכונים
+- [קוקטיילים עם מיץ אשכוליות](https://barmenti.com/ingredient/grapefruit-juice/): 8 מתכונים
+- [קוקטיילים עם סירופ אורז׳ה (שקדים)](https://barmenti.com/ingredient/orgeat/): 8 מתכונים
+- [קוקטיילים עם שארטרז ירוק](https://barmenti.com/ingredient/green-chartreuse/): 8 מתכונים
 - [קוקטיילים עם שמפניה](https://barmenti.com/ingredient/champagne/): 8 מתכונים
-- [קוקטיילים עם ג׳ין לונדון דריי](https://barmenti.com/ingredient/london-dry-gin/): 7 מתכונים
+- [קוקטיילים עם ביטרס פיישו׳ס](https://barmenti.com/ingredient/peychauds/): 7 מתכונים
+- [קוקטיילים עם בנדיקטין](https://barmenti.com/ingredient/benedictine/): 7 מתכונים
 - [קוקטיילים עם ליים](https://barmenti.com/ingredient/lime/): 7 מתכונים
 - [קוקטיילים עם ליקר קפה](https://barmenti.com/ingredient/coffee-liqueur/): 7 מתכונים
-- [קוקטיילים עם מיץ אשכוליות](https://barmenti.com/ingredient/grapefruit-juice/): 7 מתכונים
 - [קוקטיילים עם קולה](https://barmenti.com/ingredient/cola/): 7 מתכונים
-- [קוקטיילים עם רום זהוב](https://barmenti.com/ingredient/gold-rum/): 7 מתכונים
+- [קוקטיילים עם קרם קוקוס](https://barmenti.com/ingredient/coconut-cream/): 7 מתכונים
 - [קוקטיילים עם רום מיושן](https://barmenti.com/ingredient/aged-rum/): 7 מתכונים
-- [קוקטיילים עם שארטרז ירוק](https://barmenti.com/ingredient/green-chartreuse/): 7 מתכונים
 - [קוקטיילים עם אמרטו](https://barmenti.com/ingredient/amaretto/): 6 מתכונים
 - [קוקטיילים עם יין](https://barmenti.com/ingredient/still-wine/): 6 מתכונים
-- [קוקטיילים עם קרם קוקוס](https://barmenti.com/ingredient/coconut-cream/): 6 מתכונים
+- [קוקטיילים עם קלבדוס](https://barmenti.com/ingredient/calvados/): 6 מתכונים
+- [קוקטיילים עם רום ג׳מייקני כהה](https://barmenti.com/ingredient/jamaican-dark-rum/): 6 מתכונים
+- [קוקטיילים עם רום ג׳מייקני ענברי](https://barmenti.com/ingredient/jamaican-amber-rum/): 6 מתכונים
+- [קוקטיילים עם שארטרז צהוב](https://barmenti.com/ingredient/yellow-chartreuse/): 6 מתכונים
+- [קוקטיילים עם שרי](https://barmenti.com/ingredient/sherry/): 6 מתכונים
 - [קוקטיילים עם אפרול](https://barmenti.com/ingredient/aperol/): 5 מתכונים
-- [קוקטיילים עם ביטרס פיישו׳ס](https://barmenti.com/ingredient/peychauds/): 5 מתכונים
-- [קוקטיילים עם בנדיקטין](https://barmenti.com/ingredient/benedictine/): 5 מתכונים
 - [קוקטיילים עם טבסקו](https://barmenti.com/ingredient/tabasco/): 5 מתכונים
+- [קוקטיילים עם טקילה בלנקו](https://barmenti.com/ingredient/tequila-blanco/): 5 מתכונים
+- [קוקטיילים עם טקילה רפוסדו](https://barmenti.com/ingredient/tequila-reposado/): 5 מתכונים
 - [קוקטיילים עם ליקר אפרסק](https://barmenti.com/ingredient/peach-schnapps/): 5 מתכונים
 - [קוקטיילים עם מיץ חמוציות](https://barmenti.com/ingredient/cranberry-juice/): 5 מתכונים
 - [קוקטיילים עם מיץ עגבניות](https://barmenti.com/ingredient/tomato-juice/): 5 מתכונים
-- [קוקטיילים עם סירופ אורז׳ה (שקדים)](https://barmenti.com/ingredient/orgeat/): 5 מתכונים
 - [קוקטיילים עם ספרייט / 7אפ](https://barmenti.com/ingredient/lemon-lime-soda/): 5 מתכונים
-- [קוקטיילים עם פלרנום](https://barmenti.com/ingredient/falernum/): 5 מתכונים
+- [קוקטיילים עם פרנה ברנקה](https://barmenti.com/ingredient/fernet/): 5 מתכונים
+- [קוקטיילים עם קורסאו תפוזים](https://barmenti.com/ingredient/orange-curacao/): 5 מתכונים
 - [קוקטיילים עם רוטב ווסטרשייר](https://barmenti.com/ingredient/worcestershire/): 5 מתכונים
-- [קוקטיילים עם רום ג׳מייקני כהה](https://barmenti.com/ingredient/jamaican-dark-rum/): 5 מתכונים
-- [קוקטיילים עם רום ג׳מייקני ענברי](https://barmenti.com/ingredient/jamaican-amber-rum/): 5 מתכונים
-- [קוקטיילים עם שרי](https://barmenti.com/ingredient/sherry/): 5 מתכונים
 - [קוקטיילים עם אייריש קרים](https://barmenti.com/ingredient/irish-cream/): 4 מתכונים
+- [קוקטיילים עם ביצה שלמה](https://barmenti.com/ingredient/egg/): 4 מתכונים
 - [קוקטיילים עם ג׳ינג׳ר אייל](https://barmenti.com/ingredient/ginger-ale/): 4 מתכונים
-- [קוקטיילים עם טקילה בלנקו](https://barmenti.com/ingredient/tequila-blanco/): 4 מתכונים
+- [קוקטיילים עם גראן מרנייה](https://barmenti.com/ingredient/grand-marnier/): 4 מתכונים
+- [קוקטיילים עם ויסקי אירי](https://barmenti.com/ingredient/irish-whiskey/): 4 מתכונים
 - [קוקטיילים עם יין אדום](https://barmenti.com/ingredient/red-wine/): 4 מתכונים
 - [קוקטיילים עם לילה בלאן](https://barmenti.com/ingredient/lillet-blanc/): 4 מתכונים
+- [קוקטיילים עם ליקר משמשים](https://barmenti.com/ingredient/apricot-brandy/): 4 מתכונים
 - [קוקטיילים עם סוכר קנים לבן](https://barmenti.com/ingredient/sugar/): 4 מתכונים
 - [קוקטיילים עם סירופ אגבה](https://barmenti.com/ingredient/agave-syrup/): 4 מתכונים
 - [קוקטיילים עם פלפל שחור](https://barmenti.com/ingredient/black-pepper/): 4 מתכונים
-- [קוקטיילים עם קורסאו תפוזים](https://barmenti.com/ingredient/orange-curacao/): 4 מתכונים
-- [קוקטיילים עם קלבדוס](https://barmenti.com/ingredient/calvados/): 4 מתכונים
+- [קוקטיילים עם צ׳ינאר](https://barmenti.com/ingredient/cynar/): 4 מתכונים
 - [קוקטיילים עם קרם דה קסיס](https://barmenti.com/ingredient/creme-de-cassis/): 4 מתכונים
+- [קוקטיילים עם שרי פינו](https://barmenti.com/ingredient/fino-sherry/): 4 מתכונים
 - [קוקטיילים עם תות שדה](https://barmenti.com/ingredient/strawberry/): 4 מתכונים
 - [קוקטיילים עם בלו קוראסאו](https://barmenti.com/ingredient/blue-curacao/): 3 מתכונים
-- [קוקטיילים עם גראן מרנייה](https://barmenti.com/ingredient/grand-marnier/): 3 מתכונים
 - [קוקטיילים עם וודקה בטעמים](https://barmenti.com/ingredient/flavored-vodka/): 3 מתכונים
-- [קוקטיילים עם ויסקי אירי](https://barmenti.com/ingredient/irish-whiskey/): 3 מתכונים
 - [קוקטיילים עם חלב](https://barmenti.com/ingredient/milk/): 3 מתכונים
-- [קוקטיילים עם טקילה רפוסדו](https://barmenti.com/ingredient/tequila-reposado/): 3 מתכונים
 - [קוקטיילים עם ליקר אולספייס](https://barmenti.com/ingredient/allspice-dram/): 3 מתכונים
 - [קוקטיילים עם ליקר דובדבנים](https://barmenti.com/ingredient/cherry-liqueur/): 3 מתכונים
-- [קוקטיילים עם ליקר משמשים](https://barmenti.com/ingredient/apricot-brandy/): 3 מתכונים
+- [קוקטיילים עם מלפפון](https://barmenti.com/ingredient/cucumber/): 3 מתכונים
 - [קוקטיילים עם סוכר דק](https://barmenti.com/ingredient/superfine-sugar/): 3 מתכונים
 - [קוקטיילים עם סוכר חום](https://barmenti.com/ingredient/brown-sugar/): 3 מתכונים
 - [קוקטיילים עם סירופ פסיפלורה](https://barmenti.com/ingredient/passion-fruit-syrup/): 3 מתכונים
-- [קוקטיילים עם פרנה ברנקה](https://barmenti.com/ingredient/fernet/): 3 מתכונים
+- [קוקטיילים עם פירה פסיפלורה](https://barmenti.com/ingredient/passion-fruit-puree/): 3 מתכונים
 - [קוקטיילים עם קוביית סוכר](https://barmenti.com/ingredient/sugar-cube/): 3 מתכונים
 - [קוקטיילים עם רום דמררה](https://barmenti.com/ingredient/demerara-rum/): 3 מתכונים
-- [קוקטיילים עם שארטרז צהוב](https://barmenti.com/ingredient/yellow-chartreuse/): 3 מתכונים
-- [קוקטיילים עם שרי פינו](https://barmenti.com/ingredient/fino-sherry/): 3 מתכונים
+- [קוקטיילים עם רום זהוב פורטו ריקני](https://barmenti.com/ingredient/puerto-rican-gold-rum/): 3 מתכונים
 
 ## עוד
 
