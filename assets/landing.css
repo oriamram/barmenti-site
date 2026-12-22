@@ -160,6 +160,11 @@ h3 {
   display: block;
 }
 
+/* The name's vowel points hang under its line: room for them over the line below. */
+.hero h1 span:first-child {
+  padding-bottom: 0.16em;
+}
+
 .lead {
   margin: 0;
   max-width: 34ch;
@@ -940,4 +945,10 @@ a.chip {
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* The geresh of the name, wherever the name stands as a title: the one letter in Campari. */
+.geresh {
+  color: var(--campari);
+  font-style: normal;
 }
