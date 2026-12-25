@@ -205,6 +205,10 @@
       .bar .track i { display: block; height: 100%; background: var(--brass); border-radius: 4px; transform-origin: right; animation: growx 0.9s var(--ease) both; }
       @keyframes growx { from { transform: scaleX(0); } }
       .bar .v { text-align: end; font-variant-numeric: tabular-nums; color: var(--soft); }
+      /* A row whose value is a percent with its counts (training). */
+      .bar.wide { grid-template-columns: minmax(110px, 38%) 1fr 118px; }
+      .bar.wide .v b { color: var(--cream); }
+      .bar.wide .v small { font-size: 12px; }
 
       /* Downloads vs sign-ups */
       .src .k { color: var(--gold); font-weight: 600; font-size: 14px; }
@@ -552,7 +556,7 @@
           providers: { google: 'Google', apple: 'Apple', email: 'מייל וסיסמה', none: 'אחר' },
           strengthens: { true: 'כן', false: 'לא', none: 'בלי תשובה' },
           // "איך הגעת אלינו?": the same list as `heardFromSources` in the app.
-          heardFrom: { friend: 'חברים', facebook_ad: 'מודעה בפייסבוק', ad: 'פרסומת', other: 'אחר' },
+          heardFrom: { friend: 'חברים', facebook_ad: 'מודעה בפייסבוק', ad: 'פרסומת', menu: 'תפריט במסעדה', other: 'אחר' },
           bases: { gin: 'ג׳ין', vodka: 'וודקה', rum: 'רום', tequila: 'טקילה', mezcal: 'מזקל', whiskey: 'ויסקי', brandy: 'ברנדי וקוניאק', pisco: 'פיסקו', cachaca: 'קשאסה', arak: 'ערק', wine: 'יין ובועות', liqueur: 'ליקר ואפריטיף' },
           days: ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ש׳'],
         };
@@ -640,7 +644,7 @@
         async function loadAll(first) {
           var btn = $('refresh');
           btn.classList.add('spin');
-          var r = await Promise.all([sb.rpc('admin_inbox'), sb.rpc('admin_users'), sb.rpc('admin_catalog'), loadInstalls(), sb.rpc('admin_bars'), sb.rpc('admin_bottles')]);
+          var r = await Promise.all([sb.rpc('admin_inbox'), sb.rpc('admin_users'), sb.rpc('admin_catalog'), loadInstalls(), sb.rpc('admin_bars'), sb.rpc('admin_bottles'), sb.rpc('admin_training_stats')]);
           btn.classList.remove('spin');
           // Downloads (r[3]) may fail on their own; their card says why. The rest must load.
           var bad = r.slice(0, 3).find(function (x) { return x.error; });
@@ -654,6 +658,8 @@
           if (!r[4].error) state.bars = r[4].data;
           state.bottlesError = r[5].error ? r[5].error.message : null;
           if (!r[5].error) state.bottles = r[5].data;
+          state.trainingError = r[6].error ? r[6].error.message : null;
+          if (!r[6].error) state.training = r[6].data;
           $('updated').textContent = 'חי · ' + new Intl.DateTimeFormat('he-IL', { hour: '2-digit', minute: '2-digit' }).format(new Date());
           celebrateNewMembers(before, first);
           renderHero(); renderInbox(); renderUsers(); renderCatalog(); renderClients(); renderBottles();
@@ -996,7 +1002,7 @@
 
           html += '<div class="grid three">';
           html += '<section class="card reveal"><h2 class="t">איך הגיעו אלינו <small>' + heardCount + ' ענו' + (heardGuests ? ' · ' + heardGuests + ' מהם בלי חשבון' : '') + '</small></h2>' + (heardCount
-            ? barList(heard, L.heardFrom, ['friend', 'facebook_ad', 'ad', 'other'])
+            ? barList(heard, L.heardFrom, ['friend', 'facebook_ad', 'ad', 'menu', 'other'])
             : '<div class="empty">אין עדיין תשובות. השאלה מוצגת למי שנכנס לראשונה, עם חשבון או בלי.</div>') + (heardWritten.length
             ? '<div class="muted" style="margin:14px 0 4px">מה כתבו ב״אחר״</div><table><tbody>' + heardWritten.map(function (o) {
                 return '<tr><td>' + esc(o.text) + '</td><td class="n">' + o.count + '</td></tr>';
@@ -1508,6 +1514,43 @@
             : '';
           return '<div class="info" style="margin-top:8px"><span>' + line + '</span></div><div class="actions">' + buttons + '</div>' + box;
         }
+        // Training ("הכשרה") at the clients' bars, from `admin_training_stats` (demo bars left out;
+        // counts only). Two things: how many of the people put on a track finish it, and whether
+        // what was learned stays, which is how often a cocktail is built right from scratch on
+        // the first try, by the days that passed since it was last built. Known and finished are
+        // the app's own rules (`src/training/core/progress.ts`).
+        var BUILD_GAPS = {
+          first: 'בנייה ראשונה', '0': 'שוב באותו יום', '1': 'אחרי יום', '2-3': 'אחרי 2 עד 3 ימים', '4-7': 'אחרי 4 עד 7 ימים',
+          '8-14': 'אחרי 8 עד 14 ימים', '15-30': 'אחרי 15 עד 30 ימים', '31+': 'אחרי יותר מ־30 יום'
+        };
+        function trainingSection() {
+          if (state.trainingError) return '<section class="card reveal" style="margin-top:16px"><h2 class="t">הכשרה</h2><div class="soft">המספרים לא נטענו: ' + esc(state.trainingError) + '</div></section>';
+          var s = state.training;
+          if (!s) return '';
+          if (!s.assigned) return '<section class="card reveal" style="margin-top:16px"><h2 class="t">הכשרה</h2><div class="empty">עוד אף אחד לא משובץ למסלול הכשרה אצל הלקוחות.</div></section>';
+          var share = function (v, of) { return of ? Math.round((v / of) * 100) : 0; };
+          var steps = [
+            ['שובצו למסלול', s.assigned],
+            ['התחילו לתרגל', s.started],
+            ['עברו את כל המבחנים', s.passed_all],
+            ['יודעים את כל הקוקטיילים', s.known_all],
+            ['סיימו את המסלול', s.finished],
+          ];
+          var track = steps.map(function (st, i) {
+            return '<div class="bar wide"><span>' + esc(st[0]) + '</span><span class="track"><i style="width:' + share(st[1], s.assigned) + '%;animation-delay:' + i * 60 + 'ms"></i></span><span class="v"><b>' + st[1] + '</b>' + (i ? ' <small>' + share(st[1], s.assigned) + '%</small>' : '') + '</span></div>';
+          }).join('');
+          var builds = (s.builds || []).map(function (b, i) {
+            return '<div class="bar wide"><span>' + esc(BUILD_GAPS[b.gap] || b.gap) + '</span><span class="track"><i style="width:' + share(b.right, b.total) + '%;animation-delay:' + i * 60 + 'ms"></i></span><span class="v"><b>' + share(b.right, b.total) + '%</b> <small>' + b.right + ' מתוך ' + b.total + '</small></span></div>';
+          }).join('');
+          return '<div class="grid two" style="margin-top:16px">' +
+            '<section class="card reveal"><h2 class="t">הכשרה: מי מסיים מסלול <small>לומדים: ' + s.learners + ' · מסלולים: ' + s.tracks + ' · ברים: ' + s.bars + '</small></h2>' +
+            '<div class="bars">' + track + '</div>' +
+            '<div class="soft" style="margin-top:12px;font-size:14px">מתוך ' + s.assigned + ' שיבוצים (אדם במסלול), ' + s.finished + ' הסתיימו (' + share(s.finished, s.assigned) + '%). מסלול מסתיים כשכל המבחנים עברו וכל הקוקטיילים ב״יודע״. בשבוע האחרון תרגלו ' + s.practiced_week + ' מתוך ' + s.learners + ' הלומדים.</div></section>' +
+            '<section class="card reveal"><h2 class="t">הכשרה: האם הידע נשאר <small>בניות נכונות מאפס, לפי הזמן מהבנייה הקודמת</small></h2>' +
+            (builds ? '<div class="bars">' + builds + '</div>' : '<div class="empty">עוד אין בניות מאפס.</div>') +
+            '<div class="soft" style="margin-top:12px;font-size:14px">נספר הניסיון הראשון בלבד, בלי תיקון טעות ובלי בנייה שנגמר לה הזמן. שורה עם מעט בניות עוד לא אומרת הרבה.</div></section>' +
+            '</div>';
+        }
         function renderClients(force) {
           var root = $('tab-clients');
           if (!state.bars) { root.innerHTML = '<section class="card"><div class="soft">טוען…</div></section>'; return; }
@@ -1521,6 +1564,7 @@
             '<div class="actions" style="margin:16px 0"><button type="button" class="act primary" data-newclient>+ לקוח חדש</button></div>';
           html += state.bars.length ? '<div class="grid">' + state.bars.map(clientCard).join('') + '</div>' :
             (state.editing ? '' : '<section class="card"><div class="empty">עוד אין לקוחות. "לקוח חדש" כדי לרשום מסעדה.</div></section>');
+          html += trainingSection();
           root.innerHTML = html;
           countUp(root, true);
           revealAll();
