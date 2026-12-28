@@ -1444,7 +1444,8 @@
             : d.status === 'disconnected' ? 'נותק ' + ago(d.disconnected_at) : 'נוצר ' + ago(d.created_at);
           var acts = d.status === 'connected'
             ? '<button type="button" class="act" data-disconnect="' + d.id + '" data-name="' + esc(d.name) + '">ניתוק</button>'
-            : '<button type="button" class="act primary" data-newcode="' + d.id + '">קוד חדש</button>';
+            : '<button type="button" class="act primary" data-newcode="' + d.id + '">קוד חדש</button>' +
+              '<button type="button" class="act" data-deletedevice="' + d.id + '" data-name="' + esc(d.name) + '">מחיקה</button>';
           var code = state.code && state.code.device_id === d.id && d.status === 'waiting' ? codeBox(state.code) : '';
           // Its battery as it last reported it; low off its charger is the one red thing on the row.
           var batt = d.status === 'connected' && d.battery != null
@@ -1592,6 +1593,12 @@
             var x = await sb.rpc('admin_disconnect_bar_device', { device_id: b.dataset.disconnect });
             if (x.error) { toast('שגיאה: ' + x.error.message); return; }
             toast('המכשיר נותק'); await reloadBars(); return;
+          }
+          if (b.dataset.deletedevice) {
+            if (!(await ask('למחוק את "' + b.dataset.name + '"?', 'המכשיר יוסר מהרשימה. מה שסומן ומולא דרכו נשאר. אי אפשר לבטל.', 'מחיקה'))) return;
+            var dd = await sb.rpc('admin_delete_bar_device', { device_id: b.dataset.deletedevice });
+            if (dd.error) { toast('שגיאה: ' + dd.error.message); return; }
+            toast('המכשיר נמחק'); await reloadBars(); return;
           }
           if (b.dataset.demo) {
             if (!(await ask('להפוך את "' + b.dataset.name + '" לבר לדוגמה?', 'לבודקי App Review: הקוד הקבוע מחבר אליו מכשיר חדש בכל שימוש, אז רק לבר בלי נתונים של מסעדה אמיתית.', 'קוד קבוע'))) return;
