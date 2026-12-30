@@ -644,7 +644,7 @@
         async function loadAll(first) {
           var btn = $('refresh');
           btn.classList.add('spin');
-          var r = await Promise.all([sb.rpc('admin_inbox'), sb.rpc('admin_users'), sb.rpc('admin_catalog'), loadInstalls(), sb.rpc('admin_bars'), sb.rpc('admin_bottles'), sb.rpc('admin_training_stats')]);
+          var r = await Promise.all([sb.rpc('admin_inbox'), sb.rpc('admin_users'), sb.rpc('admin_catalog'), loadInstalls(), sb.rpc('admin_bars'), sb.rpc('admin_bottles'), sb.rpc('admin_training_stats'), sb.rpc('admin_bar_leads')]);
           btn.classList.remove('spin');
           // Downloads (r[3]) may fail on their own; their card says why. The rest must load.
           var bad = r.slice(0, 3).find(function (x) { return x.error; });
@@ -654,7 +654,7 @@
             return;
           }
           var before = state.users;
-          state.inbox = r[0].data; state.users = r[1].data; state.catalog = r[2].data; state.installs = r[3];
+          state.inbox = r[0].data; state.inbox.leads = r[7].error ? [] : (r[7].data || []); state.users = r[1].data; state.catalog = r[2].data; state.installs = r[3];
           if (!r[4].error) state.bars = r[4].data;
           state.bottlesError = r[5].error ? r[5].error.message : null;
           if (!r[5].error) state.bottles = r[5].data;
@@ -783,7 +783,7 @@
         }
         function renderHero() {
           var u = state.users, c = state.catalog, inbox = state.inbox;
-          var waiting = inbox.reports.filter(function (r) { return r.status === 'new'; }).length + inbox.feedback.filter(function (f) { return f.status === 'new'; }).length;
+          var waiting = inbox.reports.filter(function (r) { return r.status === 'new'; }).length + inbox.feedback.filter(function (f) { return f.status === 'new'; }).length + inbox.leads.filter(function (l) { return l.status === 'new'; }).length;
           var pick = cocktailOfTheDay(c.shelf, israelDay(0));
           if (pick && pick.color) document.documentElement.style.setProperty('--drink', pick.color);
           var next = MILESTONES.find(function (m) { return m > u.total; }) || u.total + 1000;
@@ -828,15 +828,20 @@
           var d = state.inbox;
           var newReports = d.reports.filter(function (r) { return r.status === 'new'; }).length;
           var newFeedback = d.feedback.filter(function (f) { return f.status === 'new'; }).length;
+          var newLeads = d.leads.filter(function (l) { return l.status === 'new'; }).length;
           var badge = $('inbox-badge');
-          badge.textContent = newReports + newFeedback;
-          badge.hidden = newReports + newFeedback === 0;
+          badge.textContent = newReports + newFeedback + newLeads;
+          badge.hidden = newReports + newFeedback + newLeads === 0;
           var reports = d.reports.filter(function (r) { return state.reportFilter === 'all' || r.status === 'new'; });
           var feedback = d.feedback.filter(function (f) { return state.feedbackFilter === 'all' || f.status === 'new'; });
 
           var html = '';
-          if (!newReports && !newFeedback) {
+          if (!newReports && !newFeedback && !newLeads) {
             html += '<section class="card zero reveal"><div class="glass">🍸</div><h3>הבר נקי</h3><div class="soft">אין דיווחים ואין הודעות שמחכים לך. לחיים.</div></section>';
+          }
+          if (d.leads.length) {
+            html += '<section class="reveal"><h2 class="t">ברים שביקשו שנחזור אליהם <small>' + newLeads + ' חדשים · ' + d.leads.length + ' בסך הכל</small></h2>' +
+              '<div class="card">' + d.leads.map(leadItem).join('') + '</div></section>';
           }
           html += '<div class="grid two">';
           html += '<section class="reveal"><h2 class="t">דיווחי טעויות <small>' + newReports + ' חדשים · ' + d.reports.length + ' בסך הכל</small></h2>' +
@@ -872,6 +877,21 @@
             '<div class="meta">' + esc(ago(r.created_at)) + ' · ' + esc(when(r.created_at)) + (r.app_version ? ' · גרסה ' + esc(r.app_version) : '') + '</div>' +
             '<div class="actions">' + acts + '</div></div></div>';
         }
+        // Someone who asked for Barmenti in their bar ("דברו איתי" in the app): call them back.
+        function leadItem(l) {
+          var digits = String(l.phone).replace(/\D/g, '');
+          var wa = digits.charAt(0) === '0' ? '972' + digits.slice(1) : digits;
+          var acts = l.status === 'done'
+            ? '<button class="act" data-lead="' + l.id + '" data-status="new">החזרה לחדש</button>'
+            : '<button class="act primary" data-lead="' + l.id + '" data-status="done">✓ חזרתי אליהם</button>';
+          return '<div class="item' + (l.status === 'new' ? '' : ' done') + '"><div class="body">' +
+            '<div class="head">' + statusTag(l.status, L.feedbackStatus) + '<span class="meta">' + esc(ago(l.created_at)) +
+            (l.platform ? ' · ' + esc(L.platforms[l.platform] || l.platform) : '') + (l.has_account ? ' · עם חשבון' : ' · אורח') + '</span></div>' +
+            '<div class="msg"><b>' + esc(l.bar_name) + '</b> · <a href="tel:' + esc(l.phone) + '" dir="ltr">' + esc(l.phone) + '</a> · ' +
+            '<a href="https://wa.me/' + esc(wa) + '" target="_blank" rel="noopener">וואטסאפ</a></div>' +
+            (l.message ? '<div class="msg">“' + esc(l.message) + '”</div>' : '') +
+            '<div class="actions">' + acts + '</div></div></div>';
+        }
         function feedbackItem(f) {
           var acts = f.status === 'done'
             ? '<button class="act" data-feedback="' + f.id + '" data-status="new">החזרה לחדש</button>'
@@ -886,6 +906,16 @@
           var b = e.target.closest('button');
           if (!b) return;
           if (b.dataset.filter) { state[b.dataset.filter + 'Filter'] = b.dataset.value; renderInbox(); return; }
+          if (b.dataset.lead) {
+            b.disabled = true;
+            var leadId = Number(b.dataset.lead);
+            var saved = await sb.rpc('admin_set_bar_lead_status', { lead_id: leadId, new_status: b.dataset.status });
+            if (saved.error) { b.disabled = false; toast('לא נשמר: ' + saved.error.message); return; }
+            state.inbox.leads.forEach(function (x) { if (x.id === leadId) x.status = b.dataset.status; });
+            if (b.dataset.status === 'done') toast('✓ סומן כטופל');
+            renderInbox(); renderHero();
+            return;
+          }
           var isReport = !!b.dataset.report;
           if (!isReport && !b.dataset.feedback) return;
           b.disabled = true;
@@ -903,7 +933,7 @@
           if (wasWaiting > 0 && waitingCount() === 0) { confetti(); toast('✨ הבר נקי. לחיים!'); }
         });
         function waitingCount() {
-          return state.inbox.reports.filter(function (r) { return r.status === 'new'; }).length + state.inbox.feedback.filter(function (f) { return f.status === 'new'; }).length;
+          return state.inbox.reports.filter(function (r) { return r.status === 'new'; }).length + state.inbox.feedback.filter(function (f) { return f.status === 'new'; }).length + state.inbox.leads.filter(function (l) { return l.status === 'new'; }).length;
         }
 
         // ---------- People ----------
