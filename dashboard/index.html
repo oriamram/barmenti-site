@@ -900,7 +900,10 @@
           return '<div class="item' + (f.status === 'new' ? '' : ' done') + '"><div class="body">' +
             '<div class="head">' + statusTag(f.status, L.feedbackStatus) + '<span class="meta">' + esc(ago(f.created_at)) +
             (f.platform ? ' · ' + esc(L.platforms[f.platform] || f.platform) : '') + (f.app_version ? ' · גרסה ' + esc(f.app_version) : '') + '</span></div>' +
-            '<div class="msg">“' + esc(f.message) + '”</div><div class="actions">' + acts + '</div></div></div>';
+            '<div class="msg">“' + esc(f.message) + '”</div>' +
+            (f.name || f.email ? '<div class="msg">' + (f.name ? '<b>' + esc(f.name) + '</b>' : '') + (f.name && f.email ? ' · ' : '') +
+              (f.email ? '<a href="mailto:' + esc(f.email) + '" dir="ltr">' + esc(f.email) + '</a>' : '') + '</div>' : '') +
+            '<div class="actions">' + acts + '</div></div></div>';
         }
         $('tab-inbox').addEventListener('click', async function (e) {
           var b = e.target.closest('button');
