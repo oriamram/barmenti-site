@@ -171,6 +171,8 @@
       .tag.ok { color: var(--bar); background: var(--good); }
       .msg { margin: 6px 0 8px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 17px; }
       .meta { color: var(--muted); font-size: 13px; }
+      .msg a { color: var(--gold); text-decoration: underline; text-decoration-color: rgba(217, 178, 106, 0.4); text-underline-offset: 3px; }
+      .msg a:hover { text-decoration-color: var(--gold); }
       .actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
       .act { background: var(--card-2); border: 1px solid var(--edge-strong); border-radius: 999px; padding: 4px 14px; font-size: 14px; color: var(--soft); transition: all 0.2s; }
       .act:hover { color: var(--cream); border-color: var(--soft); }
@@ -867,6 +869,12 @@
           var cls = status === 'new' ? 'tag new' : status === 'fixed' || status === 'done' ? 'tag ok' : 'tag';
           return '<span class="' + cls + '">' + esc(labels[status] || status) + '</span>';
         }
+        // Who wrote a report or a feedback message: the name, and the email as a link to answer them.
+        function writer(x) {
+          if (!x.name && !x.email) return '';
+          return '<div class="msg who">' + (x.name ? '<b>' + esc(x.name) + '</b>' : '') + (x.name && x.email ? ' · ' : '') +
+            (x.email ? '<a href="mailto:' + esc(x.email) + '" dir="ltr">' + esc(x.email) + '</a>' : '') + '</div>';
+        }
         function reportItem(r) {
           var acts = r.status === 'new'
             ? '<button class="act primary" data-report="' + r.id + '" data-status="fixed">✓ תוקן</button><button class="act" data-report="' + r.id + '" data-status="rejected">נדחה</button>'
@@ -874,6 +882,7 @@
           return '<div class="item' + (r.status === 'new' ? '' : ' done') + '"><div class="thumb" ' + bg(r.image_url) + '></div><div class="body">' +
             '<div class="head"><span class="name">' + esc(r.cocktail_name || r.cocktail_id) + '</span><span class="tag">' + esc(L.kinds[r.kind] || r.kind) + '</span>' + statusTag(r.status, L.reportStatus) + '</div>' +
             '<div class="msg">' + esc(r.message) + '</div>' +
+            writer(r) +
             '<div class="meta">' + esc(ago(r.created_at)) + ' · ' + esc(when(r.created_at)) + (r.app_version ? ' · גרסה ' + esc(r.app_version) : '') + '</div>' +
             '<div class="actions">' + acts + '</div></div></div>';
         }
@@ -901,8 +910,7 @@
             '<div class="head">' + statusTag(f.status, L.feedbackStatus) + '<span class="meta">' + esc(ago(f.created_at)) +
             (f.platform ? ' · ' + esc(L.platforms[f.platform] || f.platform) : '') + (f.app_version ? ' · גרסה ' + esc(f.app_version) : '') + '</span></div>' +
             '<div class="msg">“' + esc(f.message) + '”</div>' +
-            (f.name || f.email ? '<div class="msg">' + (f.name ? '<b>' + esc(f.name) + '</b>' : '') + (f.name && f.email ? ' · ' : '') +
-              (f.email ? '<a href="mailto:' + esc(f.email) + '" dir="ltr">' + esc(f.email) + '</a>' : '') + '</div>' : '') +
+            writer(f) +
             '<div class="actions">' + acts + '</div></div></div>';
         }
         $('tab-inbox').addEventListener('click', async function (e) {
