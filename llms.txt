@@ -56,7 +56,7 @@
 - [ויסקי הייבול (Whiskey Highball)](https://barmenti.com/cocktail/whiskey-highball/): ויסקי וסודה על הרבה קרח: קליל, יבש ומבעבע. הקור של הכול הוא מה שעושה אותו טוב.
 - [ליצ׳י מרטיני (Lychee Martini)](https://barmenti.com/cocktail/lychee-martini/): וודקה וליצ׳י עם טיפת ליים: פרחוני, עדין ומתקתק. קל לשתייה, ולא חזק במיוחד.
 - [וודקה מרטיני (Vodka Martini)](https://barmenti.com/cocktail/vodka-martini/): וודקה קרה מאוד עם מעט ורמוט: נקי, חלק וחזק. למי שאוהב מרטיני בלי הארומה של הג׳ין.
-- [ביז ניז (Bee's Knees)](https://barmenti.com/cocktail/bees-knees/): ג׳ין, דבש, לימון ותפוז: הדרי, מתקתק ורך. קלאסיקה מתקופת היובש, קלה מאוד לשתייה.
+- [ביז ניז (Bee's Knees)](https://barmenti.com/cocktail/bees-knees/): ג׳ין, דבש ולימון: הדרי, מתקתק ורך. קלאסיקה מתקופת היובש, קלה מאוד לשתייה.
 - [הוריקן (Hurricane)](https://barmenti.com/cocktail/hurricane/): רום כהה, פסיפלורה ולימון: חזק, טרופי וחמוץ־מתוק. הקוקטייל של ניו אורלינס.
 - [טקילה סאוור (Tequila Sour)](https://barmenti.com/cocktail/tequila-sour/): טקילה מיושנת קלות, ליים וסוכר, עם קצף רך: חמוץ, עגול וארומטי.
 - [יין חם מתובל (Mulled Wine)](https://barmenti.com/cocktail/mulled-wine/): יין אדום שמתחמם לאט עם קינמון, ציפורן וכוכבי אניס: חם, מתובל ומתקתק. מכינים סיר: בקבוק יין הוא 6 מנות.
@@ -314,7 +314,7 @@
 - [קוקטיילים מעושנים](https://barmenti.com/cocktails/smoky/): 8 מתכונים
 - [קוקטיילי IBA](https://barmenti.com/cocktails/iba/): 102 מתכונים
 - [קוקטיילים קלים להכנה](https://barmenti.com/cocktails/easy/): 71 מתכונים
-- [קוקטיילים עם 3 מרכיבים או פחות](https://barmenti.com/cocktails/three-ingredients/): 116 מתכונים
+- [קוקטיילים עם 3 מרכיבים או פחות](https://barmenti.com/cocktails/three-ingredients/): 117 מתכונים
 - [קוקטיילי טיקי](https://barmenti.com/cocktails/tiki/): 25 מתכונים
 - [קוקטיילי שפריץ](https://barmenti.com/cocktails/spritz/): 5 מתכונים
 - [קוקטיילים לחורף](https://barmenti.com/cocktails/winter/): 9 מתכונים
@@ -333,7 +333,7 @@
 - [קוקטיילים עם אמארו וביטר](https://barmenti.com/ingredient/amaro-liqueurs/): 34 מתכונים
 - [קוקטיילים עם ליקר תפוז](https://barmenti.com/ingredient/orange-liqueurs/): 32 מתכונים
 - [קוקטיילים עם ורמוט אדום](https://barmenti.com/ingredient/sweet-vermouth/): 29 מתכונים
-- [קוקטיילים עם מיץ תפוזים](https://barmenti.com/ingredient/orange-juice/): 24 מתכונים
+- [קוקטיילים עם מיץ תפוזים](https://barmenti.com/ingredient/orange-juice/): 23 מתכונים
 - [קוקטיילים עם מיץ אננס](https://barmenti.com/ingredient/pineapple-juice/): 22 מתכונים
 - [קוקטיילים עם רום לבן](https://barmenti.com/ingredient/white-rum/): 22 מתכונים
 - [קוקטיילים עם טריפל סק](https://barmenti.com/ingredient/triple-sec/): 20 מתכונים
